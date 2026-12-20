@@ -76,50 +76,59 @@ jobs:
           unzip -l "$APK" > analysis/static/apk-entries.txt || true
 
       - name: Install APK and dump runtime DEX (Android emulator + Frida)
+        id: emulator_dump
+        continue-on-error: true
+        timeout-minutes: 50
         uses: reactivecircus/android-emulator-runner@v2
         env:
           FRIDA_VERSION: ${{ env.FRIDA_VERSION }}
+          # GitHub-hosted Linux runners have no nested KVM; force TCG software CPU
+          # emulation so the emulator can still boot (slower, but functional).
+          ANDROID_I_WANT_MY_TCG: "yes"
         with:
-          api-level: 31
+          api-level: 30
           target: google_apis
           arch: x86_64
           profile: pixel_2
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel on
+          emulator-boot-timeout: 1800
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             set -x
             adb root || true
-            adb wait-for-device
+            timeout 90 adb wait-for-device || true
             adb shell settings put global verifier_verify_adb_installs 0 || true
             adb shell settings put global package_verifier_enable 0 || true
-            adb install -r -t "$APK" || true
-            adb push /tmp/frida-server-x86_64 /data/local/tmp/frida-server
-            adb shell chmod 755 /data/local/tmp/frida-server
+            timeout 180 adb install -r -t "$APK" || true
+            adb push /tmp/frida-server-x86_64 /data/local/tmp/frida-server || true
+            adb shell chmod 755 /data/local/tmp/frida-server || true
             adb shell "nohup /data/local/tmp/frida-server > /data/local/tmp/frida.log 2>&1 &" || true
-            sleep 5
+            sleep 8
             adb shell "ps -A | grep -i frida" || true
             mkdir -p analysis/dexdump
             # Launch the app and give the shell time to decrypt its dex.
-            adb shell monkey -p com.kvenjoy.kdraw -c android.intent.category.LAUNCHER 1 || true
-            sleep 20
+            timeout 60 adb shell monkey -p com.kvenjoy.kdraw -c android.intent.category.LAUNCHER 1 || true
+            sleep 25
             adb shell "dumpsys activity activities | grep -i kvenjoy | head -5" || true
             adb shell pidof com.kvenjoy.kdraw || true
             # frida-dexdump: try attach to running process first, then spawn.
             PID=$(adb shell pidof com.kvenjoy.kdraw | tr -d '\r')
             if [ -n "$PID" ]; then
-              frida-dexdump -U -p "$PID" -o analysis/dexdump || true
+              timeout 240 frida-dexdump -U -p "$PID" -o analysis/dexdump || true
             fi
             if ! ls analysis/dexdump/*.dex >/dev/null 2>&1; then
-              frida-dexdump -U -d 8 -f com.kvenjoy.kdraw -o analysis/dexdump || true
+              timeout 300 frida-dexdump -U -d 8 -f com.kvenjoy.kdraw -o analysis/dexdump || true
             fi
-            # Fallback: dump /proc/<pid>/maps referenced dex files from the app's data dir.
+            # Fallback: collect app data listing and logcat for post-mortem.
             adb shell "run-as com.kvenjoy.kdraw ls -R /data/data/com.kvenjoy.kdraw 2>/dev/null" > analysis/dexdump/run-as-list.txt || true
             adb shell "ls -l /data/app/*kvenjoy*/ 2>/dev/null" > analysis/dexdump/data-app-list.txt || true
             mkdir -p analysis/logcat
             adb logcat -d > analysis/logcat/logcat.txt || true
+            adb shell "cat /data/local/tmp/frida.log" > analysis/logcat/frida.log 2>&1 || true
             ls -la analysis/dexdump analysis/logcat || true
 
       - name: Decompile dumped DEX (jadx)
+        if: always()
         run: |
           set -uxo pipefail
           mkdir -p analysis/jadx
@@ -173,6 +182,7 @@ jobs:
           cat analysis/SUMMARY.md
 
       - name: Upload analysis artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: kdraw-decompile-${{ github.run_number }}
