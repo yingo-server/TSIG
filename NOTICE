@@ -1,0 +1,36 @@
+TSIG — Transmuting Stone into Gold
+Copyright 2026 yingo-server and TSIG contributors
+
+This product includes software and assets from third parties:
+
+1. Lawnicons — https://github.com/LawnchairLauncher/lawnicons
+   License: Apache License 2.0
+   Files: app/assets/icons/lawnicons/*.svg
+
+2. Font Awesome Free — https://fontawesome.com
+   License: Icons CC BY 4.0; Fonts SIL OFL 1.1; Code MIT
+   Used via the flutter package `font_awesome_flutter`.
+
+3. Material Design Icons — https://pictogrammers.com/library/mdi/
+   License: Apache License 2.0
+   Used via the flutter package `material_design_icons_flutter`.
+
+4. Flutter and Dart — https://flutter.dev
+   License: BSD-3-Clause
+
+5. Reference research (no code copied unless noted; see docs/whitepaper/CREDIBILITY.md):
+   - CNCDraw — https://github.com/jiangmuran/CNCDraw
+   - writing-machine — https://github.com/firefly55510/writing-machine
+   - kdraw-gfont-tools — https://github.com/ZLF0621/kdraw-gfont-tools
+   - gfont-print-studio — https://github.com/ankunding2006/gfont-print-studio
+   - kvenjoy_utils — https://github.com/yingyinbuzz/kvenjoy_utils
+   - GRBL — https://github.com/gnea/grbl
+   - Marlin — https://github.com/MarlinFirmware/Marlin
+   - EiBotBoard / AxiDraw — https://evil-mad.github.io/EggBot/
+
+6. Sample APK `samples/kdraw-1.9.2.apk` is included solely for interoperability
+   research and is the property of its respective rights holder. It is not
+   redistributed in any release package of the TSIG application.
+
+TSIG is an independent project and is not affiliated with or endorsed by
+Kvenjoy (奎享科技), the KDraw product, or any firmware vendor.

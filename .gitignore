@@ -1,0 +1,29 @@
+# Flutter / Dart
+app/.dart_tool/
+app/.packages
+app/.pub-cache/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/android/.gradle/
+app/ios/Pods/
+app/macos/Pods/
+app/linux/flutter/ephemeral/
+app/windows/flutter/ephemeral/
+app/macos/Flutter/ephemeral/
+app/**/GeneratedPluginRegistrant.*
+*.iml
+.idea/
+.vscode/
+
+# CI analysis outputs (published as artifacts, not committed)
+analysis/*
+!analysis/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
