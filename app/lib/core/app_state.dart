@@ -5,13 +5,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../device/device_service.dart';
-import '../gfont/gfont_codec.dart';
-import '../gfont/gfont_models.dart';
-import '../layout/layout_engine.dart';
-import '../planner/path_planner.dart';
-import '../protocol/machine_models.dart';
-import '../tfont/tfont_codec.dart';
+import 'device/device_service.dart';
+import 'gfont/gfont_codec.dart';
+import 'gfont/gfont_models.dart';
+import 'layout/layout_engine.dart';
+import 'planner/path_planner.dart';
+import 'protocol/machine_models.dart';
+import 'tfont/tfont_codec.dart';
 
 class LoadedFont {
   final String fileName;

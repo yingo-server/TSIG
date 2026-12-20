@@ -7,9 +7,9 @@ import 'package:flutter/foundation.dart';
 import '../planner/path_planner.dart';
 import '../transport/transport.dart';
 import '../transport/transport_factory.dart';
-import 'dialects.dart';
-import 'job_streamer.dart';
-import 'machine_models.dart';
+import '../protocol/dialects.dart';
+import '../protocol/job_streamer.dart';
+import '../protocol/machine_models.dart';
 
 enum DevicePhase { disconnected, connecting, handshaking, ready, running, paused, error }
 

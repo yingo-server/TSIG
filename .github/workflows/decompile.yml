@@ -39,9 +39,6 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install host tools (apktool, jadx, frida)
         run: |
           set -euxo pipefail
