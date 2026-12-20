@@ -77,6 +77,8 @@ flutter build apk --release  # Android
 
 没有硬件也能玩：机器页内置 **Mock GRBL / Marlin / K_AT / EBB 模拟器**，握手、状态轮询、流式发送、错误注入一应俱全。
 
+> 本地构建小贴士：Android 构建如遇 `flutter_libserialport` 的旧 Gradle `jcenter()`，把插件 `android/build.gradle` 中的 `jcenter()` 替换为 `mavenCentral()`（CI 已自动处理）；macOS 构建需 `brew install automake libtool` 以编译 libserialport。
+
 ### 字库探针
 
 ```bash
