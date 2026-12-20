@@ -112,7 +112,11 @@ class JobStreamer {
     if (!_running || _paused || _aborted) return;
     switch (mode) {
       case StreamMode.lineAck:
-        if (_inFlight.isEmpty && _next < lines.length) _sendLine(lines[_next++]);
+        if (_inFlight.isEmpty && _next < lines.length) {
+          final line = lines[_next++];
+          _inFlight.add(line);
+          _sendLine(line);
+        }
       case StreamMode.characterCounting:
         while (_next < lines.length) {
           final line = lines[_next];
