@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_libserialport/flutter_libserialport.dart' as lsp;
 
+import '../protocol/machine_models.dart';
 import 'transport.dart';
 
 class TcpTransport implements Transport {

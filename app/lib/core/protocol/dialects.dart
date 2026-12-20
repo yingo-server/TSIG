@@ -231,7 +231,7 @@ class GrblDialect implements FirmwareDialect {
   }
 }
 
-class MarlinDialect implements FirmwareDialect {
+class MarlinDialect extends FirmwareDialect {
   @override
   FirmwareFamily get family => FirmwareFamily.marlin;
 
@@ -380,7 +380,7 @@ class KatDialect extends MarlinDialect {
   List<String> penDownLines(MachineProfile p) => ['G1G90 E6 F4000'];
 }
 
-class EbbDialect implements FirmwareDialect {
+class EbbDialect extends FirmwareDialect {
   static const int mmToSteps = 100;
   static const int maxStepsPerSec = 25000;
 

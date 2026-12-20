@@ -288,7 +288,7 @@ class GFontCodec {
         final raw = f.content;
         if (raw is! List<int>) continue;
         try {
-          glyphs[cp] = _parseGlyph(Uint8List.fromList(raw), readPriority: true, forcedCode: cp);
+          glyphs[cp] = _parseGlyph(_Reader(Uint8List.fromList(raw)), readPriority: true, forcedCode: cp);
         } catch (e) {
           warnings.add('条目 ${f.name} 解析失败：$e');
         }
