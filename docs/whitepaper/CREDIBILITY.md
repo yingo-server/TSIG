@@ -93,7 +93,14 @@ cd app && flutter test
 | gfont 探针（CI） | ✅ | 5 个内置字库解析成功（v5/v6；元数据与字形数见 gfont 规范 §2.3） |
 | 模拟器启动（API 24, TCG） | ✅ | GitHub 托管 runner 无 KVM，使用 `ANDROID_I_WANT_MY_TCG=yes`；启动约 2–3 分钟 |
 | 安装 APK + 拉起 App | ✅ | `adb install` 成功，`SplashActivity` 进入任务栈，进程 PID 可见 |
-| Frida 动态 DEX 转储 | ⚠️ 未成功 | 360 加固 + Android 7 x86_64 镜像的注入兼容性限制；已实现三种回退：自定义内存扫描器、frida-dexdump attach、spawn。日志与落盘文件见 artifact `analysis/dexdump/`、`analysis/logcat/` |
-| jadx 反编译 | ✅（壳） | 动态转储为空时回退到 APK 壳 DEX，产出 5 个 Java 文件 |
+| Frida 动态 DEX 转储 | ✅ | 自定义内存扫描器（`tools/frida_dex_dump.py` + `frida_dex_dump.js`，Frida 16.2.x）成功扫出 **24 个 DEX 镜像**（最大约 10.1 MB），落盘至 `analysis/dexdump/mem_*.dex` |
+| jadx 反编译 | ✅ | 从内存 DEX 反编译出 **2089 个 Java 文件**（`analysis/jadx`）。部分内存快照有 checksum 告警（进程并发修改/GC），jadx 仍读取了可解析部分 |
 
-**结论**：CI 已稳定完成"静态解包 + 字体解析 + 模拟器运行 + 反编译回退"全链路；真实业务 DEX 的运行时转储受加固保护限制，属于已知局限。TSIG 的 gfont 规范与协议白皮书因此采用"样本二进制（A）+ 多开源实现交叉（B）+ 明确标注的扩展（C）"三级证据体系，而不是依赖单一动态转储结果。
+**关键实现点（可复现）**：
+
+1. 该 APK 使用 360 加固（`com.stub.StubApp` + `libjiagu*.so`），壳 DEX 只有 4 个类；真实业务 DEX 在启动后由 native 层解密并映射到内存。
+2. GitHub 托管 Linux runner 无嵌套 KVM，模拟器需 `ANDROID_I_WANT_MY_TCG=yes` 走 TCG 软件仿真；选择 API 24 AOSP x86_64 镜像可稳定启动（API 30/31 在 TCG 下 system_server 会发生 watchdog/DeadSystem）。
+3. reactivecircus/android-emulator-runner 的 `script` 会按行用 `/usr/bin/sh -c` 逐条执行，因此多行脚本必须放进 `tools/emulator_dump.sh`，由 action 单行调用。
+4. `frida-dexdump` 在该镜像上因 `unable to find libdl.so in the target process` 无法 attach，因此实现了不依赖 libdl 的纯内存扫描器：枚举 `r--`/`rw-` 映射、`Memory.scanSync` 匹配 `dex\n0` 魔数、读取头部 `file_size`、`Memory.readByteArray` 回传并在 host 侧落盘。
+
+**结论**：CI 已完整跑通「静态解包 → 字体解析 → 模拟器运行 → Frida 内存 DEX 转储 → jadx 反编译」链路，核心逻辑（2089 个 Java 文件）可在 Actions artifact 中下载复核。TSIG 的 gfont 规范与协议白皮书仍采用“样本二进制（A）+ 多开源实现交叉（B）+ 明确标注的扩展（C）”三级证据体系。

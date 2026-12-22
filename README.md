@@ -92,8 +92,8 @@ python3 tools/gfont_convert.py in.gfont out.tfont    # 转随机访问 tfont
 `decompile.yml` 在 GitHub Actions 中完成所有重操作，本地不跑：
 
 1. `apktool` 解包资源与 Manifest；
-2. Android 模拟器（KVM）+ Frida 运行 App，`frida-dexdump` 从内存转储真实 DEX（绕过 360 加固的静态加密壳）；
-3. `jadx` 反编译为 Java 源码；
+2. Android 模拟器（TCG 软件仿真，API 24）+ Frida 运行 App，用自研内存扫描器从进程转储真实 DEX（绕过 360 加固的静态加密壳）；
+3. `jadx` 反编译为 Java 源码（实测 24 个内存 DEX → 2089 个 Java 文件）；
 4. 产物（`analysis/apktool`、`analysis/jadx`、`analysis/dexdump`）打包为 workflow artifact，并把摘要写入 `analysis/SUMMARY.md`。
 
 > 反编译结果仅用于互操作性与协议兼容研究；参见 [可信度与来源](docs/whitepaper/CREDIBILITY.md)。
