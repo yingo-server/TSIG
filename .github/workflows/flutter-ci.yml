@@ -133,7 +133,9 @@ jobs:
           PY
       - name: Build
         working-directory: app
-        run: ${{ matrix.build }}
+        shell: bash
+        run: |
+          ${{ matrix.build }} || (echo "first build attempt failed; retrying in 20s"; sleep 20; ${{ matrix.build }})
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:

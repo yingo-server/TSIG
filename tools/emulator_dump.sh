@@ -21,7 +21,7 @@ adb shell "pm list packages | grep kvenjoy" || true
 echo "== preparing frida-server"
 adb push /tmp/frida-server-x86_64 /data/local/tmp/frida-server || true
 adb shell chmod 755 /data/local/tmp/frida-server || true
-adb shell "/data/local/tmp/frida-server -D" || adb shell "nohup /data/local/tmp/frida-server > /data/local/tmp/frida.log 2>&1 &" || true
+adb shell "nohup /data/local/tmp/frida-server > /data/local/tmp/frida.log 2>&1 &" || true
 sleep 8
 adb shell "ps -A | grep -i frida" | tee analysis/dexdump/frida-ps.txt || true
 
