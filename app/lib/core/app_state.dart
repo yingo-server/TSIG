@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -65,9 +66,12 @@ class AppState extends ChangeNotifier {
 
   Future<void> init() async {
     if (_initialized) return;
+    // Render immediately with the built-in font; never block runApp() on local
+    // storage or platform plugins (some web/test environments never answer).
     await loadBuiltinFont();
+    recompute();
     try {
-      final prefs = await SharedPreferences.getInstance();
+      final prefs = await SharedPreferences.getInstance().timeout(const Duration(seconds: 3));
       final savedText = prefs.getString('tsig.text');
       if (savedText != null && savedText.isNotEmpty) text = savedText;
       final savedProfile = prefs.getString('tsig.profile');

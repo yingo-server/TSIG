@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'app/tsig_app.dart';
 import 'core/app_state.dart';
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final state = AppState();
-  await state.init();
+  // Start rendering first: init() loads the demo font and preferences
+  // asynchronously and notifies listeners when ready.
   runApp(TsigApp(state: state));
+  state.init();
 }
