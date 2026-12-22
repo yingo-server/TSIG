@@ -1,13 +1,21 @@
-import 'dart:math' as math;
+/// TSIG FontLab — MD3E font library, metadata, health and glyph preview.
+library;
 
 import 'package:file_selector/file_selector.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../app/theme.dart';
 import '../../core/app_state.dart';
 import '../../core/gfont/gfont_models.dart';
-import '../../widgets/tsig_widgets.dart';
+import '../../ui/domain/glyph_view.dart';
+import '../../ui/feedback/tsig_feedback.dart';
+import '../../ui/foundation/tsig_buttons.dart';
+import '../../ui/foundation/tsig_surface.dart';
+import '../../ui/inputs/tsig_inputs.dart';
+import '../../ui/layout/tsig_layout.dart';
+import '../../ui/tokens/tsig_tokens.dart';
+import '../../ui/tokens/tsig_tones.dart';
+import '../toolbox/tool_catalog.dart';
 
 class FontLabPage extends StatefulWidget {
   const FontLabPage({super.key});
@@ -18,6 +26,7 @@ class FontLabPage extends StatefulWidget {
 
 class _FontLabPageState extends State<FontLabPage> {
   final TextEditingController _glyphText = TextEditingController(text: '点石成金TSIG');
+  int _glyphPage = 0;
 
   @override
   void dispose() {
@@ -29,340 +38,365 @@ class _FontLabPageState extends State<FontLabPage> {
     final state = context.read<AppState>();
     try {
       final file = await openFile(
-        acceptedTypeGroups: const [
-          XTypeGroup(label: 'gfont / tfont 字库', extensions: ['gfont', 'tfont']),
-        ],
+        acceptedTypeGroups: const [XTypeGroup(label: 'gfont / tfont 字库', extensions: ['gfont', 'tfont'])],
       );
       if (file == null) return;
       final bytes = await file.readAsBytes();
       final ok = await state.importFont(file.name, bytes);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(ok ? '已导入 ${file.name}' : (state.lastError ?? '导入失败'))),
-      );
+      if (ok) {
+        showTsigSuccess(context, '已导入 ${file.name}');
+      } else {
+        showTsigError(context, state.lastError ?? '导入失败');
+      }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('导入失败：$e')));
+      showTsigError(context, '导入失败：$e');
     }
+  }
+
+  void _openTool(BuildContext context, String id) {
+    final tools = buildTsigTools();
+    final entry = tools.firstWhere((t) => t.id == id);
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: entry.builder));
   }
 
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
-    final theme = Theme.of(context);
-    final fonts = state.fonts;
+    final window = TsigBreakpoints.of(MediaQuery.sizeOf(context).width);
+    final wide = window == TsigWindowSize.expanded || window == TsigWindowSize.large || window == TsigWindowSize.extraLarge;
     final selected = state.selectedFont;
-    return LayoutBuilder(builder: (context, c) {
-      final wide = c.maxWidth >= 900;
-      final list = _buildFontList(context, state);
-      final detail = selected == null
-          ? const Center(child: Padding(padding: EdgeInsets.all(24), child: Text('还没有字库，点击「导入字库」添加 .gfont / .tfont')))
-          : _buildDetail(context, state, selected);
-      return SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                const TsigIcon(TsigIcons.fontlab, size: 20, color: TsigColors.gold),
-                const SizedBox(width: 8),
-                Text('字库工坊', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-                const Spacer(),
-                FilledButton.icon(
-                  onPressed: _importFont,
-                  icon: const TsigIcon(TsigIcons.upload, size: 16),
-                  label: const Text('导入字库'),
+    return SingleChildScrollView(
+      padding: TsigInsets.page(window),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: TsigSizes.contentMax),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TsigPageHeader(
+                title: '字库工坊',
+                subtitle: '${state.fonts.length} 个已加载字库 · gfont v3–v8 + enjoy · tfont',
+                leading: Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(color: Theme.of(context).colorScheme.tertiaryContainer, borderRadius: TsigShapes.rLg),
+                  alignment: Alignment.center,
+                  child: Icon(Icons.font_download_outlined, size: TsigSizes.iconLg, color: Theme.of(context).colorScheme.onTertiaryContainer),
                 ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            if (wide)
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(width: 300, child: list),
-                  const SizedBox(width: 14),
-                  Expanded(child: detail),
+                actions: [
+                  TsigOutlinedButton(label: '体检', icon: Icons.monitor_heart_outlined, size: TsigButtonSize.small, onPressed: () => _openTool(context, 'font-health')),
+                  TsigFilledButton(label: '导入字库', icon: Icons.file_open_outlined, size: TsigButtonSize.small, onPressed: _importFont),
                 ],
-              )
-            else ...[
-              list,
-              const SizedBox(height: 12),
-              detail,
+              ),
+              if (state.fonts.isEmpty)
+                const TsigEmptyState(
+                  icon: Icons.font_download_outlined,
+                  title: '还没有字库',
+                  body: '导入 .gfont（KDraw 单线字库）或 .tfont（TSIG 随机访问字库）开始。',
+                )
+              else if (wide)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(width: 360, child: _fontList(context, state)),
+                    TsigSpace.hLg,
+                    Expanded(child: selected == null ? const SizedBox.shrink() : _fontDetail(context, state, selected)),
+                  ],
+                )
+              else ...[
+                _fontList(context, state),
+                if (selected != null) ...[TsigSpace.vLg, _fontDetail(context, state, selected)],
+              ],
             ],
-          ],
+          ),
         ),
-      );
-    });
+      ),
+    );
   }
 
-  Widget _buildFontList(BuildContext context, AppState state) {
+  Widget _fontList(BuildContext context, AppState state) {
     final theme = Theme.of(context);
-    if (state.fonts.isEmpty) return const SizedBox.shrink();
-    return SectionCard(
+    final scheme = theme.colorScheme;
+    return TsigSectionCard(
       title: '字库列表',
-      subtitle: '${state.fonts.length} 个已加载（内置演示字库 + 用户导入）',
-      icon: TsigIcons.layers,
+      subtitle: '按加载顺序自动回退补字',
+      trailing: TsigPill('${state.fonts.length}', tone: TsigTone.primary),
       child: Column(
         children: [
-          for (var i = 0; i < state.fonts.length; i++)
+          for (var i = 0; i < state.fonts.length; i++) ...[
+            if (i > 0) const Divider(),
+            _FontListTile(
+              index: i,
+              selected: i == state.selectedFontIndex,
+              onTap: () => context.read<AppState>().selectFont(i),
+            ),
+          ],
+          if (state.fonts.isEmpty)
             Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Material(
-                color: i == state.selectedFontIndex
-                    ? TsigColors.gold.withValues(alpha: 0.16)
-                    : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
-                borderRadius: BorderRadius.circular(12),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(12),
-                  onTap: () => context.read<AppState>().selectFont(i),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                    child: Row(
-                      children: [
-                        IconBadge(i == state.selectedFontIndex ? TsigIcons.family : TsigIcons.layers, size: 34),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(state.fonts[i].displayName,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
-                              Text(
-                                '${state.fonts[i].fileName} · ${state.fonts[i].font.length} 字 · v${state.fonts[i].font.meta.version}',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
+              padding: const EdgeInsets.all(TsigSpace.lg),
+              child: Text('暂无字库', style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
             ),
         ],
       ),
     );
   }
 
-  Widget _buildDetail(BuildContext context, AppState state, LoadedFont selected) {
+  Widget _fontDetail(BuildContext context, AppState state, LoadedFont selected) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final font = selected.font;
     final meta = font.meta;
     final missing = font.missingIn(state.text);
     final unique = state.text.runes.where((c) => c != 0x20 && c != 0x0A && c != 0x0D).toSet();
-    final coverage = unique.isEmpty ? 100.0 : (unique.length - missing.length) / unique.length * 100;
-
-    Widget metaRow(String k, String v) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 3),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(width: 92, child: Text(k, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.55)))),
-              Expanded(child: SelectableText(v, style: theme.textTheme.bodyMedium)),
-            ],
-          ),
-        );
-
+    final coverage = unique.isEmpty ? 1.0 : (unique.length - missing.length) / unique.length;
+    final sampleChars = _glyphText.text.runes.toList();
+    final pageSize = 12;
+    final pages = (sampleChars.length / pageSize).ceil();
+    final safePage = _glyphPage.clamp(0, pages == 0 ? 0 : pages - 1);
+    final visible = sampleChars.skip(safePage * pageSize).take(pageSize).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionCard(
-          title: meta.name.isEmpty ? selected.fileName : meta.name,
-          subtitle: '${selected.fileName} · ${selected.format} · ${font.length} 字形',
-          icon: TsigIcons.fontlab,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+        TsigCard(
+          variant: TsigCardVariant.tonal,
+          tone: TsigTone.tertiary,
+          padding: TsigSpace.xl,
+          child: Row(
             children: [
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  StatusPill('v${meta.version}', color: TsigColors.gold),
-                  StatusPill(meta.container, color: TsigColors.jade),
-                  StatusPill(meta.typeName, color: const Color(0xFF7FA6C9)),
-                  StatusPill('boundary ${meta.boundary}', color: TsigColors.gold),
-                  StatusPill('覆盖 ${coverage.toStringAsFixed(1)}%', color: missing.isEmpty ? TsigColors.jade : TsigColors.cinnabar),
-                ],
-              ),
-              const SizedBox(height: 12),
-              metaRow('名称', meta.name),
-              metaRow('作者', meta.author.isEmpty ? '—' : meta.author),
-              metaRow('描述', meta.description.isEmpty ? '—' : meta.description),
-              metaRow('vendor', meta.vendor.isEmpty ? '—' : meta.vendor),
-              metaRow('声明字数', '${meta.declaredGlyphs}'),
-              metaRow('实际字形', '${font.length}'),
-              metaRow('密码字段', meta.password.isEmpty ? '—' : meta.password),
-              if (meta.uuid.isNotEmpty) metaRow('UUID', meta.uuid),
-              if (font.warnings.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: TsigColors.cinnabar.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: TsigColors.cinnabar.withValues(alpha: 0.3)),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('解析提示', style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w800, color: TsigColors.cinnabar)),
-                      const SizedBox(height: 4),
-                      for (final w in font.warnings.take(8))
-                        Text('· $w', style: theme.textTheme.bodySmall),
-                    ],
-                  ),
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(color: scheme.surface, borderRadius: TsigShapes.rXl),
+                alignment: Alignment.center,
+                child: Text(
+                  String.fromCharCode(_firstGlyph(font) ?? 0x5B57),
+                  style: theme.textTheme.headlineMediumEmphasized,
                 ),
-              ],
+              ),
+              TsigSpace.hLg,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(meta.name.isEmpty ? selected.fileName : meta.name, style: theme.textTheme.headlineSmallEmphasized),
+                    TsigSpace.vXs,
+                    Text(
+                      '${meta.author.isEmpty ? '未知作者' : meta.author} · ${selected.fileName}',
+                      style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                    ),
+                    TsigSpace.vMd,
+                    Wrap(
+                      spacing: TsigSpace.sm,
+                      runSpacing: TsigSpace.sm,
+                      children: [
+                        TsigPill('v${meta.version}', tone: TsigTone.primary),
+                        TsigPill(meta.container, tone: TsigTone.secondary),
+                        TsigPill(selected.format.toUpperCase(), tone: TsigTone.tertiary),
+                        TsigPill('${font.length} 字形', tone: TsigTone.neutral),
+                        TsigPill('覆盖 ${(coverage * 100).toStringAsFixed(0)}%', tone: missing.isEmpty ? TsigTone.tertiary : TsigTone.warning),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        SectionCard(
-          title: '字形体检',
-          subtitle: '按当前书写内容检查缺字与字形',
-          icon: TsigIcons.mdiHealth,
+        TsigSpace.vLg,
+        TsigMetricGrid(
+          minItemWidth: 150,
+          children: [
+            TsigStatCard(label: '字形总数', value: '${font.length}', icon: Icons.font_download_outlined, tone: TsigTone.primary),
+            TsigStatCard(label: '声明字数', value: '${meta.declaredGlyphs}', icon: Icons.format_list_numbered, tone: TsigTone.secondary),
+            TsigStatCard(label: '解析警告', value: '${font.warnings.length}', icon: Icons.warning_amber_rounded, tone: font.warnings.isEmpty ? TsigTone.tertiary : TsigTone.warning),
+            TsigStatCard(label: '当前缺字', value: '${missing.length}', icon: Icons.report_problem_outlined, tone: missing.isEmpty ? TsigTone.tertiary : TsigTone.danger),
+          ],
+        ),
+        TsigSpace.vLg,
+        TsigSectionCard(
+          title: '元数据',
+          subtitle: '来自加密头（gfont v5+）或 tfont 头部',
+          child: TsigKeyValueList(
+            items: [
+              ('名称', meta.name.isEmpty ? '—' : meta.name),
+              ('作者', meta.author.isEmpty ? '—' : meta.author),
+              ('描述', meta.description.isEmpty ? '—' : meta.description),
+              ('vendor', meta.vendor.isEmpty ? '—' : meta.vendor),
+              ('type', '${meta.typeName} (${meta.fontType})'),
+              ('boundary', '${meta.boundary}'),
+              ('password', meta.password.isEmpty ? '—' : meta.password),
+              if (meta.uuid.isNotEmpty) ('uuid', meta.uuid),
+              ('文件', selected.fileName),
+            ],
+          ),
+        ),
+        TsigSpace.vLg,
+        TsigSectionCard(
+          title: '当前文本体检',
+          subtitle: missing.isEmpty ? '全部字符都有字形' : '以下字符当前字库无法绘制',
+          trailing: TsigPill('${(coverage * 100).toStringAsFixed(0)}%', tone: missing.isEmpty ? TsigTone.tertiary : TsigTone.warning),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (missing.isEmpty)
-                const Row(
-                  children: [
-                    Icon(Icons.check_circle_outline, color: TsigColors.jade, size: 18),
-                    SizedBox(width: 6),
-                    Text('当前内容全部有字，可放心书写。'),
-                  ],
-                )
-              else ...[
-                Text('缺少 ${missing.length} 个字符：', style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
-                const SizedBox(height: 6),
+              TsigProgressRow(
+                label: '覆盖 ${unique.length - missing.length} / ${unique.length}',
+                value: coverage,
+                trailing: '${(coverage * 100).toStringAsFixed(1)}%',
+              ),
+              if (missing.isNotEmpty) ...[
+                TsigSpace.vMd,
                 Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    for (final cp in missing.take(64)) Chip(label: Text(String.fromCharCode(cp))),
-                    if (missing.length > 64) Chip(label: Text('+${missing.length - 64}')),
-                  ],
+                  spacing: TsigSpace.sm,
+                  runSpacing: TsigSpace.sm,
+                  children: [for (final cp in missing.take(80)) Chip(label: Text(String.fromCharCode(cp)))],
                 ),
               ],
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(child: Text('字形预览（输入文字查看笔画）', style: theme.textTheme.bodySmall)),
-                ],
-              ),
-              const SizedBox(height: 6),
-              TextField(
-                controller: _glyphText,
-                decoration: tsigInput('预览字符', hint: '例如：点石成金 TSIG'),
-                onChanged: (_) => setState(() {}),
-              ),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  for (final cp in _glyphText.text.runes.take(12))
-                    _GlyphThumb(font: font, codepoint: cp),
-                ],
-              ),
             ],
           ),
         ),
+        if (font.warnings.isNotEmpty) ...[
+          TsigSpace.vLg,
+          for (final w in font.warnings.take(6)) ...[
+            TsigBanner(message: w, title: '解析警告', tone: TsigTone.warning),
+            TsigSpace.vSm,
+          ],
+        ],
+        TsigSpace.vLg,
+        TsigSectionCard(
+          title: '字形预览',
+          subtitle: '输入字符查看笔画、包围盒与网格',
+          trailing: TsigPill('${sampleChars.length} 字符', tone: TsigTone.neutral),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TsigTextField(
+                label: '预览字符',
+                hint: '例如：点石成金 TSIG',
+                controller: _glyphText,
+                prefixIcon: Icons.text_fields,
+                onChanged: (_) => setState(() => _glyphPage = 0),
+              ),
+              TsigSpace.vMd,
+              if (pages > 1)
+                Row(
+                  children: [
+                    const Spacer(),
+                    IconButton(tooltip: '上一页', onPressed: safePage > 0 ? () => setState(() => _glyphPage = safePage - 1) : null, icon: const Icon(Icons.chevron_left)),
+                    Text('${safePage + 1} / $pages'),
+                    IconButton(tooltip: '下一页', onPressed: safePage < pages - 1 ? () => setState(() => _glyphPage = safePage + 1) : null, icon: const Icon(Icons.chevron_right)),
+                  ],
+                ),
+              Wrap(
+                spacing: TsigSpace.md,
+                runSpacing: TsigSpace.md,
+                children: [
+                  for (final cp in visible)
+                    SizedBox(
+                      width: 112,
+                      child: Column(
+                        children: [
+                          if (font.glyphs[cp] != null)
+                            GlyphView(glyph: font.glyphs[cp], size: 104, showGuides: true)
+                          else
+                            MissingGlyphBox(cp, size: 104),
+                          TsigSpace.vXs,
+                          Text(String.fromCharCode(cp), style: theme.textTheme.titleSmallEmphasized),
+                          Text(
+                            font.glyphs[cp] == null
+                                ? 'U+${cp.toRadixString(16).toUpperCase()}'
+                                : '${font.glyphs[cp]!.strokes.length} 笔 · ${font.glyphs[cp]!.rawPointCount} 点',
+                            style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+              if (visible.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.all(TsigSpace.xl),
+                  child: Center(child: Text('输入字符后显示字形预览')),
+                ),
+            ],
+          ),
+        ),
+        TsigSpace.vLg,
+        TsigButtonBar(children: [
+          TsigOutlinedButton(label: '打开字库体检', icon: Icons.monitor_heart_outlined, onPressed: () => _openTool(context, 'font-health')),
+          TsigOutlinedButton(label: '字形画廊', icon: Icons.grid_view_outlined, onPressed: () => _openTool(context, 'glyph-gallery')),
+          TsigOutlinedButton(label: '字体对比', icon: Icons.compare_arrows, onPressed: () => _openTool(context, 'font-compare')),
+        ]),
       ],
     );
   }
+
+  int? _firstGlyph(GFont font) {
+    if (font.glyphs.isEmpty) return null;
+    final keys = font.glyphs.keys.toList()..sort();
+    for (final cp in keys) {
+      if (cp >= 0x4E00 && cp <= 0x9FFF) return cp;
+    }
+    return keys.first;
+  }
 }
 
-class _GlyphThumb extends StatelessWidget {
-  final GFont font;
-  final int codepoint;
-  const _GlyphThumb({required this.font, required this.codepoint});
+class _FontListTile extends StatelessWidget {
+  final int index;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _FontListTile({required this.index, required this.selected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    final glyph = font.glyphs[codepoint];
+    final state = context.watch<AppState>();
+    if (index >= state.fonts.length) return const SizedBox.shrink();
+    final loaded = state.fonts[index];
     final theme = Theme.of(context);
-    return Container(
-      width: 108,
-      padding: const EdgeInsets.all(6),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: TsigColors.gold.withValues(alpha: 0.25)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            width: 86,
-            height: 86,
-            child: glyph == null
-                ? Center(
-                    child: Text(String.fromCharCode(codepoint),
-                        style: const TextStyle(color: TsigColors.cinnabar, fontSize: 28)),
-                  )
-                : CustomPaint(painter: _GlyphPainter(glyph)),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            glyph == null
-                ? '缺字 U+${codepoint.toRadixString(16).toUpperCase()}'
-                : '${glyph.strokes.length} 笔 · ${glyph.rawPointCount} 点',
-            style: theme.textTheme.bodySmall?.copyWith(fontSize: 10),
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
+    final scheme = theme.colorScheme;
+    return InkWell(
+      borderRadius: TsigShapes.rMd,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: TsigSpace.sm, vertical: TsigSpace.sm),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: selected ? scheme.primaryContainer : scheme.surfaceContainerHighest,
+                borderRadius: TsigShapes.rMd,
+              ),
+              alignment: Alignment.center,
+              child: Icon(
+                selected ? Icons.font_download : Icons.font_download_outlined,
+                size: TsigSizes.iconSm,
+                color: selected ? scheme.onPrimaryContainer : scheme.onSurfaceVariant,
+              ),
+            ),
+            TsigSpace.hMd,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(loaded.displayName, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyLargeEmphasized),
+                  Text(
+                    '${loaded.format.toUpperCase()} · ${loaded.font.length} 字 · v${loaded.font.meta.version}${loaded.builtin ? ' · 内置' : ''}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
+            if (selected) Icon(Icons.check_circle, color: scheme.primary, size: TsigSizes.iconMd),
+          ],
+        ),
       ),
     );
   }
-}
-
-class _GlyphPainter extends CustomPainter {
-  final GGlyph glyph;
-  _GlyphPainter(this.glyph);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final b = glyph.bounds;
-    if (b == null) return;
-    const pad = 8.0;
-    final w = math.max(b.width, 1e-6);
-    final h = math.max(b.height, 1e-6);
-    final scale = math.min((size.width - pad * 2) / w, (size.height - pad * 2) / h);
-    final dx = (size.width - w * scale) / 2 - b.minX * scale;
-    final dy = (size.height - h * scale) / 2 - b.minY * scale;
-    final paint = Paint()
-      ..color = TsigColors.ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    final guide = Paint()
-      ..color = TsigColors.cinnabar.withValues(alpha: 0.18)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.8;
-    canvas.drawRect(Rect.fromLTWH(pad, pad, size.width - pad * 2, size.height - pad * 2), guide);
-    canvas.drawLine(Offset(size.width / 2, pad), Offset(size.width / 2, size.height - pad), guide);
-    canvas.drawLine(Offset(pad, size.height / 2), Offset(size.width - pad, size.height / 2), guide);
-    for (final st in glyph.strokes) {
-      if (st.points.isEmpty) continue;
-      final first = st.points.first;
-      final path = Path()..moveTo(first.x * scale + dx, first.y * scale + dy);
-      for (var i = 1; i < st.points.length; i++) {
-        final p = st.points[i];
-        path.lineTo(p.x * scale + dx, p.y * scale + dy);
-      }
-      canvas.drawPath(path, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _GlyphPainter oldDelegate) => oldDelegate.glyph != glyph;
 }

@@ -1,8 +1,17 @@
-import 'package:flutter/material.dart';
+/// Toolbox home — searchable, categorized MD3E tool grid.
+library;
 
-import '../../app/theme.dart';
-import '../../widgets/tsig_widgets.dart';
-import 'tools.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../../core/app_state.dart';
+import '../../ui/foundation/tsig_surface.dart';
+import '../../ui/inputs/tsig_inputs.dart';
+import '../../ui/layout/tsig_layout.dart';
+import '../../ui/tokens/tsig_tokens.dart';
+import '../../ui/tokens/tsig_tones.dart';
+import 'tool_catalog.dart';
+import 'tool_registry.dart';
 
 class ToolboxPage extends StatefulWidget {
   const ToolboxPage({super.key});
@@ -13,7 +22,8 @@ class ToolboxPage extends StatefulWidget {
 
 class _ToolboxPageState extends State<ToolboxPage> {
   final TextEditingController _search = TextEditingController();
-  late final List<ToolEntry> _tools = buildToolRegistry();
+  late final List<TsigToolEntry> _tools = buildTsigTools();
+  String _category = '全部';
 
   @override
   void dispose() {
@@ -21,114 +31,161 @@ class _ToolboxPageState extends State<ToolboxPage> {
     super.dispose();
   }
 
-  List<ToolEntry> get _filtered {
-    final q = _search.text.trim().toLowerCase();
-    if (q.isEmpty) return _tools;
-    return _tools.where((t) {
-      return t.title.toLowerCase().contains(q) ||
-          t.subtitle.toLowerCase().contains(q) ||
-          t.group.toLowerCase().contains(q) ||
-          t.keywords.any((k) => k.toLowerCase().contains(q));
-    }).toList();
+  List<TsigToolEntry> get _filtered {
+    final q = _search.text.trim();
+    return _tools.where((t) => (_category == '全部' || t.category == _category) && t.matches(q)).toList();
   }
 
   @override
   Widget build(BuildContext context) {
+    final state = context.watch<AppState>();
     final theme = Theme.of(context);
-    final tools = _filtered;
-    final groups = <String, List<ToolEntry>>{};
-    for (final t in tools) {
-      groups.putIfAbsent(t.group, () => []).add(t);
+    final scheme = theme.colorScheme;
+    final filtered = _filtered;
+    final groups = <String, List<TsigToolEntry>>{};
+    for (final t in filtered) {
+      groups.putIfAbsent(t.category, () => []).add(t);
     }
+    final categories = kToolCategories.where((c) => c == '全部' || _tools.any((t) => t.category == c)).toList();
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
+      padding: TsigInsets.page(TsigBreakpoints.of(MediaQuery.sizeOf(context).width)),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: TsigSizes.contentMax),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const TsigIcon(TsigIcons.toolbox, size: 20, color: TsigColors.gold),
-              const SizedBox(width: 8),
-              Text('工具箱', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-              const Spacer(),
-              StatusPill('${_tools.length} 件工具 · 包罗万象', color: TsigColors.gold),
+              TsigPageHeader(
+                title: '工具箱',
+                subtitle: '${_tools.length} 件工具 · 排版、字库、G-code、机器、MD3E 参考',
+                leading: Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(color: scheme.tertiaryContainer, borderRadius: TsigShapes.rLg),
+                  alignment: Alignment.center,
+                  child: Icon(Icons.handyman_outlined, size: TsigSizes.iconLg, color: scheme.onTertiaryContainer),
+                ),
+                actions: [
+                  TsigPill('MD3E', tone: TsigTone.primary),
+                  TsigPill('${state.fonts.length} 字库', tone: TsigTone.secondary),
+                ],
+              ),
+              TsigSearchField(
+                controller: _search,
+                hint: '搜索工具：纸张、G-code、单位、春联、GRBL、MD3E…',
+                onChanged: (_) => setState(() {}),
+                onClear: () {
+                  _search.clear();
+                  setState(() {});
+                },
+              ),
+              TsigSpace.vMd,
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (final cat in categories) ...[
+                      ChoiceChip(
+                        label: Text(cat),
+                        selected: _category == cat,
+                        onSelected: (_) => setState(() => _category = cat),
+                      ),
+                      TsigSpace.hSm,
+                    ],
+                  ],
+                ),
+              ),
+              TsigSpace.vLg,
+              if (filtered.isEmpty)
+                const TsigEmptyState(
+                  icon: Icons.search_off,
+                  title: '没有匹配的工具',
+                  body: '试试「纸张」「G-code」「距离」或切换分类。',
+                ),
+              for (final group in groups.entries) ...[
+                Row(
+                  children: [
+                    Text(group.key, style: theme.textTheme.titleSmallEmphasized?.copyWith(color: scheme.primary)),
+                    TsigSpace.hSm,
+                    TsigPill('${group.value.length}', tone: TsigTone.neutral),
+                    const Expanded(child: Divider(indent: TsigSpace.md)),
+                  ],
+                ),
+                TsigSpace.vMd,
+                LayoutBuilder(builder: (context, c) {
+                  final cols = c.maxWidth >= 1180 ? 4 : (c.maxWidth >= 820 ? 3 : (c.maxWidth >= 520 ? 2 : 1));
+                  return GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: group.value.length,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: cols,
+                      mainAxisSpacing: TsigSpace.md,
+                      crossAxisSpacing: TsigSpace.md,
+                      childAspectRatio: cols == 1 ? 3.9 : (cols == 2 ? 2.25 : 1.95),
+                    ),
+                    itemBuilder: (context, i) => _ToolCard(tool: group.value[i]),
+                  );
+                }),
+                TsigSpace.vLg,
+              ],
+              const TsigToolIntro(
+                text: '所有工具都是本地计算，不会上传文本、字体或机器配置。带「MD3E」分类的工具可以查看 TSIG 的设计系统与组件实现。',
+                chips: [('离线', TsigTone.neutral), ('本地计算', TsigTone.primary), ('MD3E', TsigTone.tertiary)],
+              ),
+              TsigSpace.vLg,
             ],
           ),
-          const SizedBox(height: 10),
-          TextField(
-            controller: _search,
-            decoration: tsigInput('搜索工具', hint: '纸张、G-code、单位、春联、GRBL…', prefix: Icons.search),
-            onChanged: (_) => setState(() {}),
-          ),
-          if (tools.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(32),
-              child: Center(child: Text('没有匹配的工具，换个关键词试试。')),
-            ),
-          for (final entry in groups.entries) ...[
-            const SizedBox(height: 16),
-            Text(entry.key, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800, color: TsigColors.gold)),
-            const SizedBox(height: 8),
-            LayoutBuilder(builder: (context, c) {
-              final cols = c.maxWidth >= 1100 ? 4 : (c.maxWidth >= 760 ? 3 : (c.maxWidth >= 480 ? 2 : 1));
-              return GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: entry.value.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: cols,
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: cols == 1 ? 3.6 : (cols == 2 ? 2.0 : 1.9),
-                ),
-                itemBuilder: (context, i) => _ToolTile(entry: entry.value[i]),
-              );
-            }),
-          ],
-          const SizedBox(height: 20),
-        ],
+        ),
       ),
     );
   }
 }
 
-class _ToolTile extends StatelessWidget {
-  final ToolEntry entry;
-  const _ToolTile({required this.entry});
+class _ToolCard extends StatelessWidget {
+  final TsigToolEntry tool;
+  const _ToolCard({required this.tool});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: entry.builder)),
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Row(
+    final scheme = theme.colorScheme;
+    final roles = TsigTones.of(context, tool.tone);
+    return TsigCard(
+      onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: tool.builder)),
+      padding: TsigSpace.md,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              IconBadge(entry.icon, size: 46),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(entry.title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
-                    const SizedBox(height: 3),
-                    Text(
-                      entry.subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.62)),
-                    ),
-                  ],
-                ),
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(color: roles.container, borderRadius: TsigShapes.rMd),
+                alignment: Alignment.center,
+                child: Icon(tool.icon, size: TsigSizes.iconMd, color: roles.onContainer),
               ),
-              Icon(Icons.chevron_right, color: theme.colorScheme.onSurface.withValues(alpha: 0.35)),
+              const Spacer(),
+              Icon(Icons.arrow_outward, size: TsigSizes.iconSm, color: scheme.onSurfaceVariant),
             ],
           ),
-        ),
+          const Spacer(),
+          Text(tool.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleMediumEmphasized),
+          TsigSpace.vXs,
+          Text(
+            tool.subtitle,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, height: 1.35),
+          ),
+          TsigSpace.vSm,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: TsigSpace.sm, vertical: 2),
+            decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: TsigShapes.rSm),
+            child: Text(tool.category, style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+          ),
+        ],
       ),
     );
   }

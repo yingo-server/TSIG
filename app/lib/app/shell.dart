@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+/// TSIG adaptive shell — Material 3 Expressive navigation.
+library;
+
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_state.dart';
@@ -9,6 +12,10 @@ import '../features/machine/machine_page.dart';
 import '../features/more/more_page.dart';
 import '../features/studio/studio_page.dart';
 import '../features/toolbox/toolbox_page.dart';
+import '../ui/foundation/tsig_surface.dart';
+import '../ui/layout/tsig_layout.dart';
+import '../ui/tokens/tsig_tokens.dart';
+import '../ui/tokens/tsig_tones.dart';
 import '../widgets/tsig_widgets.dart';
 import 'theme.dart';
 
@@ -22,131 +29,275 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _index = 0;
 
-  static const _labels = ['首页', '创作台', '字库', '机器', '工具箱'];
-  static const _icons = [
-    TsigIcons.house,
-    TsigIcons.studio,
-    TsigIcons.fontlab,
-    TsigIcons.machine,
-    TsigIcons.toolbox,
+  static const _items = <_ShellItem>[
+    _ShellItem('首页', Icons.dashboard_outlined, Icons.dashboard),
+    _ShellItem('创作台', Icons.brush_outlined, Icons.brush),
+    _ShellItem('字库', Icons.font_download_outlined, Icons.font_download),
+    _ShellItem('机器', Icons.print_outlined, Icons.print),
+    _ShellItem('工具箱', Icons.handyman_outlined, Icons.handyman),
   ];
 
-  void _go(int i) => setState(() => _index = i.clamp(0, 4).toInt());
+  void _go(int index) {
+    if (index == _index) return;
+    setState(() => _index = index.clamp(0, _items.length - 1));
+  }
 
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
-    return LayoutBuilder(builder: (context, c) {
-      final wide = c.maxWidth >= 760;
-      final pages = [
-        HomePage(onNavigate: _go),
-        const StudioPage(),
-        const FontLabPage(),
-        const MachinePage(),
-        const ToolboxPage(),
-      ];
-      final body = IndexedStack(index: _index, children: pages);
-      final appBar = AppBar(
-        titleSpacing: wide ? 16 : 8,
-        title: Row(
-          children: [
-            const BrandMark(size: 32),
-            const SizedBox(width: 10),
-            Text('TSIG', style: kSerifTitle.copyWith(fontSize: 20, letterSpacing: 2)),
-            const SizedBox(width: 10),
-            if (wide)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  border: Border.all(color: TsigColors.cinnabar.withValues(alpha: 0.7)),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: const Text('点石成金', style: TextStyle(color: TsigColors.cinnabar, fontSize: 11, fontWeight: FontWeight.w700)),
-              ),
-            const Spacer(),
-            Flexible(
-              child: Text(
-                _labels[_index],
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 14, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          ListenableBuilder(
-            listenable: state.device,
-            builder: (context, _) {
-              final d = state.device;
-              final color = switch (d.phase) {
-                DevicePhase.ready => TsigColors.jade,
-                DevicePhase.running => TsigColors.gold,
-                DevicePhase.paused => TsigColors.goldDeep,
-                DevicePhase.error => TsigColors.cinnabar,
-                _ => Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.45),
-              };
-              return Padding(
-                padding: const EdgeInsets.only(right: 4),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(999),
-                  onTap: () => _go(3),
-                  child: StatusPill(d.phaseLabel, color: color),
-                ),
-              );
-            },
-          ),
-          IconButton(
-            tooltip: '更多与关于',
-            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MorePage())),
-            icon: const TsigIcon(TsigIcons.gear, size: 18),
-          ),
-          const SizedBox(width: 4),
-        ],
-      );
+    final pages = <Widget>[
+      HomePage(onNavigate: _go),
+      const StudioPage(),
+      const FontLabPage(),
+      const MachinePage(),
+      const ToolboxPage(),
+    ];
 
-      if (wide) {
-        final extended = c.maxWidth >= 1300;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final windowSize = TsigBreakpoints.of(constraints.maxWidth);
+        final useRail = windowSize != TsigWindowSize.compact;
+        final extendedRail = windowSize == TsigWindowSize.large || windowSize == TsigWindowSize.extraLarge;
+
         return Scaffold(
-          appBar: appBar,
+          appBar: _buildAppBar(context, state),
           body: Row(
             children: [
-              NavigationRail(
-                extended: extended,
-                minExtendedWidth: 180,
-                selectedIndex: _index,
-                onDestinationSelected: _go,
-                labelType: extended ? NavigationRailLabelType.none : NavigationRailLabelType.all,
-                destinations: [
-                  for (var i = 0; i < _labels.length; i++)
-                    NavigationRailDestination(
-                      icon: TsigIcon(_icons[i], size: 22),
-                      selectedIcon: TsigIcon(_icons[i], size: 22, color: TsigColors.gold),
-                      label: Text(_labels[i]),
-                    ),
-                ],
+              if (useRail)
+                _ShellRail(
+                  items: _items,
+                  selectedIndex: _index,
+                  extended: extendedRail,
+                  onSelect: _go,
+                ),
+              if (useRail) const VerticalDivider(width: 1),
+              Expanded(
+                child: IndexedStack(
+                  index: _index,
+                  children: [for (final p in pages) p],
+                ),
               ),
-              const VerticalDivider(width: 1),
-              Expanded(child: body),
+            ],
+          ),
+          bottomNavigationBar: useRail
+              ? null
+              : NavigationBar(
+                  selectedIndex: _index,
+                  onDestinationSelected: _go,
+                  destinations: [
+                    for (final item in _items)
+                      NavigationDestination(
+                        icon: Icon(item.icon),
+                        selectedIcon: Icon(item.selectedIcon),
+                        label: item.label,
+                      ),
+                  ],
+                ),
+        );
+      },
+    );
+  }
+
+  AppBar _buildAppBar(BuildContext context, AppState state) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return AppBar(
+      titleSpacing: TsigSpace.lg,
+      title: Row(
+        children: [
+          const BrandMark(size: 34),
+          TsigSpace.hMd,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'TSIG',
+                style: theme.textTheme.titleLargeEmphasized?.copyWith(letterSpacing: 1.6),
+              ),
+              Text(
+                '点石成金 · Transmuting Stone into Gold',
+                style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant, letterSpacing: 0.4),
+              ),
+            ],
+          ),
+        ],
+      ),
+      actions: [
+        ListenableBuilder(
+          listenable: state.device,
+          builder: (context, _) {
+            final device = state.device;
+            final stateValue = switch (device.phase) {
+              DevicePhase.ready => TsigState.success,
+              DevicePhase.running => TsigState.running,
+              DevicePhase.paused => TsigState.warning,
+              DevicePhase.error => TsigState.error,
+              _ => TsigState.offline,
+            };
+            return Padding(
+              padding: const EdgeInsets.only(right: TsigSpace.xs),
+              child: InkWell(
+                borderRadius: TsigShapes.rPill,
+                onTap: () => _go(3),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: TsigSpace.xs, vertical: TsigSpace.xs),
+                  child: TsigStatePill(stateValue, label: device.phaseLabel),
+                ),
+              ),
+            );
+          },
+        ),
+        IconButton(
+          tooltip: '快速前往',
+          onPressed: () => _openQuickSwitcher(context, state),
+          icon: const Icon(Icons.search),
+        ),
+        IconButton(
+          tooltip: '更多与关于',
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MorePage())),
+          icon: const Icon(Icons.more_horiz),
+        ),
+        TsigSpace.hSm,
+      ],
+    );
+  }
+
+  Future<void> _openQuickSwitcher(BuildContext context, AppState state) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (ctx) {
+        final theme = Theme.of(ctx);
+        return FractionallySizedBox(
+          heightFactor: 0.72,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(TsigSpace.xl, 0, TsigSpace.xl, TsigSpace.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('快速前往', style: theme.textTheme.headlineSmallEmphasized),
+                    TsigSpace.vXs,
+                    Text('在模块、连接与常用操作之间跳转', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.symmetric(horizontal: TsigSpace.lg),
+                  children: [
+                    for (var i = 0; i < _items.length; i++)
+                      ListTile(
+                        leading: Icon(_items[i].icon),
+                        title: Text(_items[i].label),
+                        trailing: const Icon(Icons.chevron_right),
+                        shape: const RoundedRectangleBorder(borderRadius: TsigShapes.rMd),
+                        onTap: () {
+                          Navigator.of(ctx).pop();
+                          _go(i);
+                        },
+                      ),
+                    const Divider(),
+                    ListTile(
+                      leading: Icon(state.profile.firmware == FirmwareFamily.grbl ? Icons.memory : Icons.settings_input_component),
+                      title: Text('机器配置 · ${state.profile.name}'),
+                      subtitle: Text('${state.profile.firmware.title} · ${state.profile.transport.title}'),
+                      trailing: const Icon(Icons.chevron_right),
+                      shape: const RoundedRectangleBorder(borderRadius: TsigShapes.rMd),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        _go(3);
+                      },
+                    ),
+                    ListTile(
+                      leading: const Icon(Icons.article_outlined),
+                      title: const Text('通信协议白皮书'),
+                      subtitle: const Text('docs/whitepaper/TSIG-Protocol-Whitepaper.md'),
+                      shape: const RoundedRectangleBorder(borderRadius: TsigShapes.rMd),
+                      onTap: () => Navigator.of(ctx).pop(),
+                    ),
+                    ListTile(
+                      leading: const Icon(Icons.info_outline),
+                      title: const Text('关于 TSIG'),
+                      shape: const RoundedRectangleBorder(borderRadius: TsigShapes.rMd),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MorePage()));
+                      },
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         );
-      }
-      return Scaffold(
-        appBar: appBar,
-        body: body,
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _index,
-          onDestinationSelected: _go,
-          destinations: [
-            for (var i = 0; i < _labels.length; i++)
-              NavigationDestination(
-                icon: TsigIcon(_icons[i], size: 21),
-                selectedIcon: TsigIcon(_icons[i], size: 21, color: TsigColors.gold),
-                label: _labels[i],
-              ),
-          ],
+      },
+    );
+  }
+}
+
+class _ShellItem {
+  final String label;
+  final IconData icon;
+  final IconData selectedIcon;
+  const _ShellItem(this.label, this.icon, this.selectedIcon);
+}
+
+class _ShellRail extends StatelessWidget {
+  final List<_ShellItem> items;
+  final int selectedIndex;
+  final bool extended;
+  final ValueChanged<int> onSelect;
+
+  const _ShellRail({
+    required this.items,
+    required this.selectedIndex,
+    required this.extended,
+    required this.onSelect,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Surface(
+      color: scheme.surfaceContainer,
+      child: NavigationRail(
+        extended: extended,
+        minWidth: 80,
+        minExtendedWidth: TsigSizes.navRailExtended,
+        selectedIndex: selectedIndex,
+        onDestinationSelected: onSelect,
+        labelType: extended ? NavigationRailLabelType.none : NavigationRailLabelType.all,
+        groupAlignment: -0.85,
+        leading: Padding(
+          padding: EdgeInsets.symmetric(vertical: TsigSpace.lg, horizontal: extended ? TsigSpace.lg : 0),
+          child: extended
+              ? Row(
+                  children: [
+                    const BrandMark(size: 30),
+                    TsigSpace.hSm,
+                    Text(
+                      '点石成金',
+                      style: Theme.of(context).textTheme.titleSmallEmphasized,
+                    ),
+                  ],
+                )
+              : const BrandMark(size: 30),
         ),
-      );
-    });
+        destinations: [
+          for (final item in items)
+            NavigationRailDestination(
+              icon: Icon(item.icon),
+              selectedIcon: Icon(item.selectedIcon),
+              label: Text(item.label),
+            ),
+        ],
+      ),
+    );
   }
 }
