@@ -61,6 +61,15 @@
         var r = e && e.reason;
         show('unhandled rejection: ' + (r && r.stack ? r.stack : r));
       });
+      try {
+        ['error', 'warn'].forEach(function (k) {
+          var orig = console[k].bind(console);
+          console[k] = function () {
+            try { show(k + ': ' + Array.prototype.map.call(arguments, String).join(' ')); } catch (_) {}
+            orig.apply(console, arguments);
+          };
+        });
+      } catch (_) {}
       window.__tsigShowError = show;
     })();
   </script>
