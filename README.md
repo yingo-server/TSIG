@@ -64,6 +64,13 @@ TSIG/
 └── .github/workflows/       decompile.yml（CI 反编译）· flutter-ci.yml（多平台构建）
 ```
 
+## 下载
+
+- [Android APK](https://github.com/yingo-server/TSIG/releases/download/v0.1.0/TSIG-v0.1.0-android.apk)
+- [Linux 桌面版](https://github.com/yingo-server/TSIG/releases/download/v0.1.0/TSIG-v0.1.0-linux.zip)
+- [Windows 桌面版](https://github.com/yingo-server/TSIG/releases/download/v0.1.0/TSIG-v0.1.0-windows.zip)
+- macOS 版由 CI 构建（见 Actions artifacts）
+
 ## 快速开始
 
 ```bash
