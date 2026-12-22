@@ -62,7 +62,7 @@
         show('unhandled rejection: ' + (r && r.stack ? r.stack : r));
       });
       try {
-        ['error', 'warn'].forEach(function (k) {
+        ['error', 'warn', 'log'].forEach(function (k) {
           var orig = console[k].bind(console);
           console[k] = function () {
             try { show(k + ': ' + Array.prototype.map.call(arguments, String).join(' ')); } catch (_) {}
