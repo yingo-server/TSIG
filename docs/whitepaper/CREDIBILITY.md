@@ -84,3 +84,16 @@ cd app && flutter test
 - kvenjoy_utils: https://github.com/yingyinbuzz/kvenjoy_utils
 
 所有第三方实现的知识产权归其作者所有；TSIG 仅引用其公开结论并标注来源。
+
+## 6. CI 实测记录（2026-12-22）
+
+| 项目 | 结果 | 说明 |
+|---|---|---|
+| apktool 解包 | ✅ | 资源、Manifest、字体样本全部解出 |
+| gfont 探针（CI） | ✅ | 5 个内置字库解析成功（v5/v6；元数据与字形数见 gfont 规范 §2.3） |
+| 模拟器启动（API 24, TCG） | ✅ | GitHub 托管 runner 无 KVM，使用 `ANDROID_I_WANT_MY_TCG=yes`；启动约 2–3 分钟 |
+| 安装 APK + 拉起 App | ✅ | `adb install` 成功，`SplashActivity` 进入任务栈，进程 PID 可见 |
+| Frida 动态 DEX 转储 | ⚠️ 未成功 | 360 加固 + Android 7 x86_64 镜像的注入兼容性限制；已实现三种回退：自定义内存扫描器、frida-dexdump attach、spawn。日志与落盘文件见 artifact `analysis/dexdump/`、`analysis/logcat/` |
+| jadx 反编译 | ✅（壳） | 动态转储为空时回退到 APK 壳 DEX，产出 5 个 Java 文件 |
+
+**结论**：CI 已稳定完成"静态解包 + 字体解析 + 模拟器运行 + 反编译回退"全链路；真实业务 DEX 的运行时转储受加固保护限制，属于已知局限。TSIG 的 gfont 规范与协议白皮书因此采用"样本二进制（A）+ 多开源实现交叉（B）+ 明确标注的扩展（C）"三级证据体系，而不是依赖单一动态转储结果。
