@@ -86,13 +86,13 @@ jobs:
           # emulation so the emulator can still boot (slower, but functional).
           ANDROID_I_WANT_MY_TCG: "yes"
         with:
-          api-level: 30
-          target: google_apis
+          api-level: 24
+          target: default
           arch: x86_64
           profile: pixel_2
           disable-animations: false
           emulator-boot-timeout: 1800
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 2048
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 3072
           script: |
             set -x
             mkdir -p analysis/dexdump analysis/logcat
