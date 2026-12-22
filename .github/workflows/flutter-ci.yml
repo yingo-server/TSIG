@@ -59,7 +59,7 @@ jobs:
         include:
           - platform: web
             os: ubuntu-latest
-            build: flutter build web --release --base-href /TSIG/
+            build: flutter build web --release --base-href /TSIG/ --no-web-resources-cdn
             artifact: build/web
           - platform: linux
             os: ubuntu-latest
@@ -167,7 +167,7 @@ jobs:
           flutter create --project-name tsig --org com.tsig --platforms=web .
           if [ -f web_custom/index.html ]; then cp web_custom/index.html web/index.html; fi
           flutter pub get
-          flutter build web --release --base-href /TSIG/
+          flutter build web --release --base-href /TSIG/ --no-web-resources-cdn
       - uses: actions/configure-pages@v5
         with:
           enablement: true
