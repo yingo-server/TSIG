@@ -19,9 +19,6 @@ env:
   APK: samples/kdraw-1.9.2.apk
   APKTOOL_VERSION: "2.9.3"
   JADX_VERSION: "1.5.1"
-  # Frida 16.x still injects into Android 7 (API 24) x86_64 images; 17.x fails
-  # with "unable to find libdl.so in the target process" on this image.
-  FRIDA_VERSION: "16.2.1"
 
 jobs:
   decompile:
@@ -53,7 +50,11 @@ jobs:
           unzip -q /tmp/jadx.zip -d tools/bin/jadx
           chmod +x tools/bin/jadx/bin/jadx
           python -m pip install --upgrade pip
-          python -m pip install "frida==16.2.1" "frida-tools==12.4.5" "frida-dexdump==2.0.1"
+          # Frida 16.x still injects into Android 7 (API 24) x86_64 images; 17.x fails
+          # with "unable to find libdl.so in the target process" on this image.
+          python -m pip install "frida>=16.2.2,<17" "frida-tools==13.5.0" "frida-dexdump==2.0.1"
+          FRIDA_VERSION=$(python -c "import frida; print(frida.__version__)")
+          echo "FRIDA_VERSION=$FRIDA_VERSION" >> "$GITHUB_ENV"
           curl -fsSL --retry 5 --retry-delay 3 -o /tmp/frida-server.xz \
             "https://github.com/frida/frida/releases/download/${FRIDA_VERSION}/frida-server-${FRIDA_VERSION}-android-x86_64.xz"
           unxz -f /tmp/frida-server.xz
@@ -82,7 +83,6 @@ jobs:
         timeout-minutes: 50
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          FRIDA_VERSION: ${{ env.FRIDA_VERSION }}
           # GitHub-hosted Linux runners have no nested KVM; force TCG software CPU
           # emulation so the emulator can still boot (slower, but functional).
           ANDROID_I_WANT_MY_TCG: "yes"
