@@ -8,6 +8,12 @@ on:
       - "branding/**"
       - "samples/**"
       - "analysis/**"
+      - "README.md"
+      - "CHANGELOG.md"
+      - "NOTICE"
+      - "LICENSE"
+      - "tools/**"
+      - ".github/workflows/decompile.yml"
   pull_request:
   workflow_dispatch:
 
