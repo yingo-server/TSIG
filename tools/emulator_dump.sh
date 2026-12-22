@@ -21,7 +21,7 @@ adb shell "pm list packages | grep kvenjoy" || true
 echo "== preparing frida-server"
 adb push /tmp/frida-server-x86_64 /data/local/tmp/frida-server || true
 adb shell chmod 755 /data/local/tmp/frida-server || true
-adb shell "nohup /data/local/tmp/frida-server > /data/local/tmp/frida.log 2>&1 &" || true
+adb shell "/data/local/tmp/frida-server -D" || adb shell "nohup /data/local/tmp/frida-server > /data/local/tmp/frida.log 2>&1 &" || true
 sleep 8
 adb shell "ps -A | grep -i frida" | tee analysis/dexdump/frida-ps.txt || true
 
@@ -34,6 +34,8 @@ adb shell pidof com.kvenjoy.kdraw | tee analysis/dexdump/pid.txt || true
 
 PID="$(adb shell pidof com.kvenjoy.kdraw | tr -d '\r' | head -1)"
 if [ -n "$PID" ]; then
+  echo "== custom Frida memory scanner pid=$PID"
+  timeout 200 python3 tools/frida_dex_dump.py "$PID" analysis/dexdump || true
   echo "== frida-dexdump attach pid=$PID"
   timeout 240 frida-dexdump -U -p "$PID" -o analysis/dexdump || true
 else
@@ -42,7 +44,7 @@ fi
 
 if ! ls analysis/dexdump/*.dex >/dev/null 2>&1; then
   echo "== frida-dexdump spawn"
-  timeout 300 frida-dexdump -U -d 8 -f com.kvenjoy.kdraw -o analysis/dexdump || true
+  timeout 300 frida-dexdump -U -f com.kvenjoy.kdraw -o analysis/dexdump || true
 fi
 
 echo "== post-mortem dumps"
