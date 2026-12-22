@@ -14,7 +14,7 @@ TSIG（点石成金）是一套面向写字机、笔式绘图机与 CNC 雕刻�
 - 固件兼容层：GRBL 一等公民；同一契约接入 Marlin、K_AT、EBB(AxiDraw)、Raw；串口 / TCP / WebSocket / Mock。
 - 创作台：多字体混排、字号/行距/字距/抖动、分页/分栏/格子、实时笔画预览。
 - 工具箱：纸张库、模板与文案、文本统计、G-code 分析器、轨迹模拟器、时间估算、笔画排序优化、单位换算、坐标变换、固件矩阵……
-- 全平台：Flutter 单代码库 → Android / iOS / Windows / macOS / Linux / Web。
+- 全平台：Flutter 单代码库 → Android / iOS / Windows / macOS / Linux。
 
 ## 短文案（社交平台）
 
@@ -33,5 +33,5 @@ TSIG（点石成金）是一套面向写字机、笔式绘图机与 CNC 雕刻�
 - [x] CI 反编译（apktool / 模拟器 / Frida / jadx）
 - [x] Flutter 多平台构建矩阵
 - [x] 品牌手册与宣传文案
-- [ ] GitHub Pages 演示（CI 自动部署）
-- [ ] Release 附件（Web / Android / Linux / Windows / macOS）
+- [ ] 原生端真机验收（Android / 桌面）
+- [x] Release 附件（Android APK / Linux / Windows；macOS 后续补）

@@ -28,7 +28,7 @@
 └──────────┬──────────────────────────────────────────────────────────────────────────┘
            │
 ┌──────────┴──────────── 平台适配层（lib/platform 条件导入） ───────────────────────────┐
-│ serial_io.dart (flutter_libserialport)  ·  serial_web.dart (stub / WebSerial 预留)     │
+│ serial_io.dart (flutter_libserialport)  ·  transport_stub.dart (非 IO 平台回退)        │
 │ file_io.dart (file_selector)            ·  log_io.dart (沙箱文件)                      │
 └─────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -38,7 +38,7 @@
 - `features/*` 可以依赖 `core/app` 与 `core/models`；不得直接 import `transport` 实现。
 - `core/protocol` 不得 import `flutter/*`；不得 import `transport` 实现，只依赖 `Transport` 接口与 `DeviceEvent`。
 - `core/gfont`、`core/planner`、`core/layout` 不得依赖 `protocol`。
-- 平台适配文件只能被 `transport/factory.dart` 通过**条件导入**引用（Web 构建不打包 `dart:io` 串口实现）。
+- 平台适配文件只能被 `transport/factory.dart` 通过**条件导入**引用（非 IO 平台不打包 `dart:io` 串口实现）。
 - 任何 `core` 模块必须可在 `flutter test`（纯 VM）中运行；UI 测试不是协议测试的前提。
 
 ## 2. 模块契约
@@ -53,7 +53,7 @@
 | `font_loader.dart` | 文件/字节加载、缓存、缩放入口 `pointScale()` |
 | `font_health.dart` | 缺字报告、重复码点、坏 ZIP、空字形、包围盒统计 |
 
-> **实现说明**：Flutter 端 ZIP 解码使用 `archive` 包（纯 Dart，Web 可用）；Python 探针使用标准库 `zipfile` 作为交叉验证。
+> **实现说明**：Flutter 端 ZIP 解码使用 `archive` 包（纯 Dart）；Python 探针使用标准库 `zipfile` 作为交叉验证。
 
 ### 2.2 layout（`lib/core/layout/`）
 
@@ -99,11 +99,11 @@ abstract class Transport {
 |---|---|---|
 | `MockTransport` | 全部 | 内置设备仿真器；测试/演示默认 |
 | `TcpTransport` | IO 平台（Android/iOS/桌面） | `Socket.connect`；`setOption(socketOptionTcpNoDelay, true)` |
-| `WebSocketTransport` | 全部（含 Web） | `web_socket_channel`；二进制帧用于 TSIG-OFF |
+| `WebSocketTransport` | 全部原生平台 | `web_socket_channel`；二进制帧用于 TSIG-OFF |
 | `SerialTransport` | Android/桌面 | 条件导入 `flutter_libserialport`；列出端口、115200 8N1 |
 | `UdpDiscovery` | IO 平台 | 47808 广播发现；不承载作业 |
 
-> Web 构建：`SerialTransport` 由 `serial_web.dart` 提供 stub，`open()` 抛出 `UnsupportedError('Web 请使用 WebSocket 桥接或 TCP')`；`TcpTransport` 在 Web 上同样由条件导入替换为 stub。UI 在 Web 上只显示可用的连接方式。
+> 非 IO 平台（如测试环境）由 `transport_stub.dart` 提供回退：`open()` 抛出 `TransportException`；原生平台使用真实 TCP/串口实现。
 
 ### 2.6 应用服务（`lib/core/app/`）
 
@@ -151,7 +151,6 @@ class ToolEntry {
 - `MachineProfile` JSON：`id/name/firmware/transport/baud/host/port/pen{...}/geometry{invertX,invertY,swapXY,offsetX,offsetY}/speeds{draw,jog,z}/startGcode/endGcode`。
 - 字体：`fonts/<hash>.gfont|.tfont` + `fonts/index.json`（名称、作者、版本、字形数、导入时间）。
 - 作业历史：`history.json`（最多 200 条，文本截断）；日志可选写 `logs/`.
-- Web：`shared_preferences`（localStorage）+ 内存字体表；无文件系统 API；用户通过文件选择器导入。
 - 所有路径使用 `path` 拼接并限制在应用目录；禁止 `..` 越界。
 
 ## 5. 构建与 CI
@@ -159,7 +158,7 @@ class ToolEntry {
 | 工作流 | 触发 | 内容 |
 |---|---|---|
 | `decompile.yml` | 手动 / 修改 `samples/` 或 workflow | apktool → Android 模拟器 + Frida `frida-dexdump` → jadx → artifact；摘要写 `analysis/SUMMARY.md` |
-| `flutter-ci.yml` | push / PR | `flutter analyze`、`flutter test`、build web + linux + apk；上传 artifact；main 分支发布 Pages 演示 |
+| `flutter-ci.yml` | push / PR | `flutter analyze`、`flutter test`、build linux + android + windows + macos；上传构建 artifact |
 | `release.yml`（可选） | tag | 构建并创建 GitHub Release |
 
 ## 6. 测试策略

@@ -32,7 +32,7 @@ TSIG 是一套面向 **奎享 KDraw / GRBL 写字机 / 笔式绘图机** 的开�
 - **说得通机器**：统一的 `FirmwareDialect` 兼容层 —— **GRBL 为一等公民**，同一契约接入 Marlin / K_AT / EBB(AxiDraw) / Raw。传输覆盖串口、TCP、UDP 发现、WebSocket 与 Mock 模拟器。
 - **发得比谁都快**：字符计数（character-counting）批发送、ACK 窗口、RTT 统计、行级重发、断点续写；比逐行等待的发送器减少大量往返空等。
 - **装得下创作**：春联、请柬、奖状、信纸、明信片、日历……以及 G-code 分析器、轨迹模拟器、字库体检、单位换算、纸张库等**包罗万象的工具箱**。
-- **跑在每一块屏幕上**：Flutter 单代码库 → Android / iOS / Windows / macOS / Linux / Web，手机、平板、桌面自适应布局。
+- **跑在每一块屏幕上**：Flutter 单代码库 → Android / iOS / Windows / macOS / Linux，手机、平板、桌面自适应布局。
 
 > 品牌：**点石成金 / Transmuting Stone into Gold**。墨黑、宣纸白、鎏金三色；图标体系由 **Lawnicons**（模块）、**Font Awesome**（动作）与 **Material Design Icons**（工具细项）共同构成。
 
@@ -42,7 +42,6 @@ TSIG 是一套面向 **奎享 KDraw / GRBL 写字机 / 笔式绘图机** 的开�
 |---|---|---|---|
 | _桌面端自适应三栏_ | _gfont 元数据 / 字形 / 体检_ | _GRBL 兼容层 / 点动 / 控制台_ | _注册表驱动的工具网格_ |
 
-- 演示站（GitHub Pages）：`https://yingo-server.github.io/TSIG/`（由 CI 自动发布）
 - 最新构建：见 [Releases](https://github.com/yingo-server/TSIG/releases)
 
 ## 仓库结构
@@ -70,7 +69,7 @@ TSIG/
 ```bash
 cd app
 flutter pub get
-flutter run -d chrome        # Web 预览
+flutter run -d linux         # 桌面预览
 flutter run -d linux         # 桌面
 flutter build apk --release  # Android
 ```

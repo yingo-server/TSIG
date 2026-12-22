@@ -14,7 +14,7 @@
 | L1 引擎层 | `core/layout` · `core/planner` · `core/gcode` | 排版、路径规划、G-code 生成 | 分页/分栏/网格、笔画排序、方言无关中间指令 |
 | L2 协议层 | `core/protocol` · `core/transport` | 方言兼容层、传输抽象 | GRBL / Marlin / K_AT / EBB / Raw，Serial/TCP/UDP/WS/Mock |
 | L3 服务层 | `core/device` · `core/job` · `core/store` | 设备状态机、流式作业、本地资产库 | 字符计数流控、断点续写、配置/历史/字体库 |
-| L4 体验层 | `features/*` · `widgets/*` | 自适应界面、工具箱、创作工坊 | 手机/平板/桌面/Web 四套断点布局 |
+| L4 体验层 | `features/*` · `widgets/*` | 自适应界面、工具箱、创作工坊 | 手机/平板/桌面三套断点布局 |
 | L5 生态层 | `docs/*` · `.github/workflows/*` | 白皮书、CI 反编译、发布与宣发 | 可复现分析流水线、多平台构建产物 |
 
 ## 1. 创作与排版（Studio）
@@ -160,7 +160,7 @@
 
 | 功能 | 说明 | 优先级 | 状态 |
 |---|---|---|---|
-| 全平台 | Android / iOS / Windows / macOS / Linux / Web | P0 | ●（CI 构建） |
+| 全平台 | Android / iOS / Windows / macOS / Linux | P0 | ●（CI 构建） |
 | 自适应布局 | 手机底部导航 + 抽屉；平板双栏；桌面 NavigationRail + 多面板 | P0 | ● |
 | 主题 | 墨黑 / 宣纸白 / 鎏金；明暗主题；高对比 | P0 | ● |
 | 多语言 | 简体中文、English；预留日文/繁体 | P0 | ◐ |
@@ -173,9 +173,9 @@
 | 功能 | 说明 | 优先级 | 状态 |
 |---|---|---|---|
 | CI 反编译 | GitHub Actions：apktool + jadx + Android 模拟器 + Frida dex dump | P0 | ● |
-| CI 多平台构建 | Flutter Web/Linux/Android/Windows/macOS 构建产物 | P0 | ● |
+| CI 多平台构建 | Flutter Linux/Android/Windows/macOS 构建产物 | P0 | ● |
 | 自动化测试 | gfont 单测、协议解析单测、Mock 设备 e2e | P0 | ● |
-| 发布 | GitHub Release + Pages 演示 | P1 | ◐ |
+| 发布 | GitHub Release 多平台构建附件 | P1 | ◐ |
 | 协议白皮书 | 完整通信规范 + 可信度分级 + 参考资料 | P0 | ● |
 | 宣发素材 | Banner、Logo、截图、一页纸介绍 | P1 | ◐ |
 

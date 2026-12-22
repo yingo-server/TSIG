@@ -16,7 +16,7 @@
 - 固件兼容层：`FirmwareDialect` 契约 + GRBL（一等公民）、Marlin、K_AT、EBB、Raw。
 - 行协议解析：`ok` / `error:N` / `ALARM:N` / `<...>` 状态 / `Resend:N` / `paper ready` / EBB。
 - 流式发送：GRBL 字符计数（127 字节预算）、逐行 ACK、定时模式、检查点、暂停/恢复/停止、重发统计。
-- 传输：Mock 仿真器、TCP、WebSocket、串口（flutter_libserialport）、Web 条件导入。
+- 传输：Mock 仿真器、TCP、WebSocket、串口（flutter_libserialport）、平台条件导入。
 - 设备服务：握手、状态轮询、点动、回原点、设原点、抬/落笔测试、设置同步、遥测、控制台。
 
 ### 界面与品牌
@@ -28,6 +28,6 @@
 
 ### 工程
 - `decompile.yml`：apktool + Android 模拟器 + Frida dexdump + jadx，产物 artifact。
-- `flutter-ci.yml`：analyze / test / Web·Linux·Android·Windows·macOS 构建 / Pages 演示。
+- `flutter-ci.yml`：analyze / test / Linux·Android·Windows·macOS 构建 / 构建产物 artifact。
 - 文档：通信协议白皮书、gfont 格式规范、可信度与来源、架构设计、功能总表。
 - 测试：gfont/TEA/tfont 单测、方言编译、行解析、字符计数预算、排版分页与路径规划单测。

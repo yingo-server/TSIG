@@ -41,7 +41,7 @@
 ## 4. 应用图标
 
 - 自适应图标前景：`branding/logo.svg` 中央圆环与"石→金"；背景：墨黑纯色。
-- Web favicon：同 Logo；可离线由 SVG 生成。
+- 桌面/移动图标：由 `branding/logo.svg` 导出各尺寸 PNG（Android 自适应图标、Windows ico、macOS icns）。
 
 ## 5. 仓库宣发
 
@@ -54,4 +54,4 @@
   > 写字机上位机，终于不只是一个"发送 G-code 的窗口"。  
   > TSIG 点石成金：读 gfont、排好版、算好路、连上 GRBL，再把春联、信纸、请柬和 G-code 分析器一起装进你的手机和桌面。  
   > Transmuting Stone into Gold.
-- **演示入口**：GitHub Pages 构建 Web 版；README 顶部放 Banner + 徽章 + 演示链接。
+- **演示入口**：优先使用原生 Android / 桌面客户端；README 顶部放 Banner + 徽章 + 下载链接。
