@@ -104,6 +104,7 @@ jobs:
         run: flutter create --project-name tsig --org com.tsig --platforms=android,ios,linux,macos,windows,web .
       - name: Apply custom web index (error overlay)
         working-directory: app
+        shell: bash
         run: if [ -f web_custom/index.html ]; then cp web_custom/index.html web/index.html; fi
       - name: Pub get
         working-directory: app
