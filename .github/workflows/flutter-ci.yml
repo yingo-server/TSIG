@@ -102,6 +102,9 @@ jobs:
       - name: Generate platform scaffolding
         working-directory: app
         run: flutter create --project-name tsig --org com.tsig --platforms=android,ios,linux,macos,windows,web .
+      - name: Apply custom web index (error overlay)
+        working-directory: app
+        run: if [ -f web_custom/index.html ]; then cp web_custom/index.html web/index.html; fi
       - name: Pub get
         working-directory: app
         run: flutter pub get
@@ -140,9 +143,8 @@ jobs:
 
   pages:
     if: always() && github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: build
-    continue-on-error: true
     runs-on: ubuntu-latest
+    continue-on-error: true
     permissions:
       pages: write
       id-token: write
@@ -151,17 +153,25 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: subosito/flutter-action@v2
         with:
-          name: tsig-web-${{ github.run_number }}
-          path: site
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Build web for Pages
+        working-directory: app
+        run: |
+          flutter create --project-name tsig --org com.tsig --platforms=web .
+          if [ -f web_custom/index.html ]; then cp web_custom/index.html web/index.html; fi
+          flutter pub get
+          flutter build web --release --base-href /TSIG/
       - uses: actions/configure-pages@v5
         with:
           enablement: true
         continue-on-error: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: app/build/web
       - id: deployment
         uses: actions/deploy-pages@v4
         continue-on-error: true
