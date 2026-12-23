@@ -13,6 +13,8 @@ import 'tools/system_tools.dart';
 import 'tools/template_tool.dart';
 import 'tools/text_stats_tool.dart';
 import 'tools/generated_tools.dart';
+import 'tools/knowledge_tools.dart';
+import 'tools/generated_tools2.dart';
 
 const List<String> kToolCategories = [
   '全部',
@@ -317,6 +319,8 @@ List<TsigToolEntry> buildTsigTools() {
       builder: _motionLab,
     ),
     ...buildGeneratedTools(),
+    ...buildKnowledgeTools(),
+    ...buildGeneratedTools2(),
   ];
 }
 
