@@ -29,12 +29,13 @@ TSIG 是一套面向 **奎享 KDraw / GRBL 写字机 / 笔式绘图机** 的开�
 
 - **读得懂字库**：完整解析 `.gfont`（v3/v5/v6/v7/v8 与明文 `enjoy` 容器），支持 TEA-CBC 头解密、ZIP 字形、贝塞尔控制点、写回与转换；同时支持自研随机访问 `.tfont`。
 - **画得出好字**：排版、分页、分栏、网格、字间距、行距、随机抖动、旋转镜像、多字体混排，即时笔画预览。
+- **看得见的 MD3E**：40,000 行 Flutter 代码、10 层 `lib/ui` 设计系统；弹簧动效（`Springs.expressive*`）、`LoadingIndicator`、28 dp 弹层、全圆按钮；约 420 件工具箱工具全部使用 Material 3 Expressive 原生组件。
 - **说得通机器**：统一的 `FirmwareDialect` 兼容层 —— **GRBL 为一等公民**，同一契约接入 Marlin / K_AT / EBB(AxiDraw) / Raw。传输覆盖串口、TCP、UDP 发现、WebSocket 与 Mock 模拟器。
 - **发得比谁都快**：字符计数（character-counting）批发送、ACK 窗口、RTT 统计、行级重发、断点续写；比逐行等待的发送器减少大量往返空等。
 - **装得下创作**：春联、请柬、奖状、信纸、明信片、日历……以及 G-code 分析器、轨迹模拟器、字库体检、单位换算、纸张库等**包罗万象的工具箱**。
 - **跑在每一块屏幕上**：Flutter 单代码库 → Android / iOS / Windows / macOS / Linux，手机、平板、桌面自适应布局。
 
-> 品牌：**点石成金 / Transmuting Stone into Gold**。墨黑、宣纸白、鎏金三色；图标体系由 **Lawnicons**（模块）、**Font Awesome**（动作）与 **Material Design Icons**（工具细项）共同构成。
+> 品牌：**点石成金 / Transmuting Stone into Gold**。界面只使用 **Material 3 Expressive（MD3E）**：`material_ui` + `ColorScheme.fromSeed(seed #C9A227, expressive)` + `Typography.material2025` + `StyleVariant.material3Expressive`；图标体系由 **Lawnicons**（模块）、**Font Awesome**（动作）与 **Material Design Icons**（工具细项）共同构成。
 
 ## 截图与演示
 
@@ -117,7 +118,8 @@ TSIG 通信白皮书把每条结论标注为三级：
 ## 参与贡献
 
 - 有新固件？实现 `FirmwareDialect` 并在 `docs/whitepaper` 增加方言章节。
-- 有新工具？在 `lib/features/toolbox/registry.dart` 注册即可出现在工具箱。
+- 有新工具？在 `lib/features/toolbox/tool_catalog.dart` 注册即可出现在工具箱。
+- 改样式？只改 `lib/ui/tokens/` 与 `app/theme.dart`；页面不写裸色值、裸字号、裸圆角。
 - 有字库样本？欢迎提交到 `samples/` 并补一条 gfont 测试用例。
 
 ## 许可证与致谢
