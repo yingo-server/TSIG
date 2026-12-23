@@ -15,6 +15,11 @@ import 'tools/text_stats_tool.dart';
 import 'tools/generated_tools.dart';
 import 'tools/knowledge_tools.dart';
 import 'tools/generated_tools2.dart';
+import 'tools/generated_tools3.dart';
+import 'tools/generated_tools4.dart';
+import '../projects/projects_page.dart';
+import '../guides/guides.dart';
+import '../settings/settings_page.dart';
 
 const List<String> kToolCategories = [
   '全部',
@@ -321,6 +326,17 @@ List<TsigToolEntry> buildTsigTools() {
     ...buildGeneratedTools(),
     ...buildKnowledgeTools(),
     ...buildGeneratedTools2(),
+    ...buildGeneratedTools3(),
+    ...buildGeneratedTools4(),
+    TsigToolEntry(id: 'projects', title: '作品工程', subtitle: '保存、载入与复制本地作品工程', category: '创作模板', icon: Icons.folder_copy_outlined, tone: TsigTone.primary, keywords: const ['工程', '项目', '保存', '工程文件'], builder: _projects),
+    TsigToolEntry(id: 'protocol-doc', title: '通信协议白皮书', subtitle: '七层模型、方言、流控与 TSIG-OFF', category: '参考与帮助', icon: Icons.article_outlined, tone: TsigTone.primary, keywords: const ['白皮书', '协议', 'TSIG-OFF', 'GRBL'], builder: _protocolDoc),
+    TsigToolEntry(id: 'gfont-doc', title: 'gfont 格式规范', subtitle: 'v3–v8、TEA-CBC、ZIP 字形、enjoy、tfont', category: '参考与帮助', icon: Icons.font_download_outlined, tone: TsigTone.secondary, keywords: const ['gfont', '格式', '规范', 'TEA', 'tfont'], builder: _gfontDoc),
+    TsigToolEntry(id: 'brand-guide', title: '品牌与 MD3E', subtitle: '点石成金 · 设计原则与图标体系', category: 'MD3E', icon: Icons.auto_awesome, tone: TsigTone.tertiary, keywords: const ['品牌', '点石成金', 'MD3E', '设计'], builder: _brand),
+    TsigToolEntry(id: 'changelog', title: '更新记录', subtitle: 'v0.1.0 第一炉金', category: '参考与帮助', icon: Icons.list_alt_outlined, tone: TsigTone.tertiary, keywords: const ['更新', '版本', 'changelog'], builder: _changelog),
+    TsigToolEntry(id: 'license', title: '许可与第三方组件', subtitle: 'Apache / CC / OFL / MIT / BSD', category: '参考与帮助', icon: Icons.verified_outlined, tone: TsigTone.neutral, keywords: const ['许可', '协议', '开源', '第三方'], builder: _license),
+    TsigToolEntry(id: 'onboarding', title: '新手指引', subtitle: '四步了解点石成金', category: '参考与帮助', icon: Icons.explore_outlined, tone: TsigTone.primary, keywords: const ['新手', '引导', '介绍'], builder: _onboarding),
+    TsigToolEntry(id: 'settings', title: '设置', subtitle: '外观、创作台、机器、协议与数据', category: '参考与帮助', icon: Icons.tune, tone: TsigTone.secondary, keywords: const ['设置', '偏好', '主题', '语言'], builder: _settings),
+
   ];
 }
 
@@ -352,3 +368,12 @@ Widget _gallery(BuildContext context) => const ComponentGalleryToolPage();
 Widget _themeRoles(BuildContext context) => const ThemeRolesToolPage();
 Widget _typography(BuildContext context) => const TypographyToolPage();
 Widget _motionLab(BuildContext context) => const MotionLabToolPage();
+
+Widget _projects(BuildContext context) => const ProjectsPage();
+Widget _protocolDoc(BuildContext context) => const ProtocolDocPage();
+Widget _gfontDoc(BuildContext context) => const GfontDocPage();
+Widget _brand(BuildContext context) => const BrandGuidePage();
+Widget _changelog(BuildContext context) => const ChangelogPage();
+Widget _license(BuildContext context) => const LicensePage();
+Widget _onboarding(BuildContext context) => const OnboardingPage();
+Widget _settings(BuildContext context) => const SettingsPage();

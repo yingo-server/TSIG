@@ -11,6 +11,7 @@ import '../features/fontlab/fontlab_page.dart';
 import '../features/home/home_page.dart';
 import '../features/machine/machine_page.dart';
 import '../features/more/more_page.dart';
+import '../features/settings/settings_page.dart';
 import '../features/studio/studio_page.dart';
 import '../features/toolbox/toolbox_page.dart';
 import '../ui/foundation/tsig_surface.dart';
@@ -153,6 +154,11 @@ class _AppShellState extends State<AppShell> {
           tooltip: '快速前往',
           onPressed: () => _openQuickSwitcher(context, state),
           icon: const Icon(Icons.search),
+        ),
+        IconButton(
+          tooltip: '设置',
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsPage())),
+          icon: const Icon(Icons.settings_outlined),
         ),
         IconButton(
           tooltip: '更多与关于',
