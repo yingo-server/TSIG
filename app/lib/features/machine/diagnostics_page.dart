@@ -8,9 +8,11 @@ import '../../core/app_state.dart';
 import '../../core/device/device_service.dart';
 import '../../core/protocol/machine_models.dart';
 import '../../ui/charts/tsig_charts.dart';
+import '../../ui/charts/tsig_charts_extra.dart';
 import '../../ui/data/tsig_data.dart';
 import '../../ui/feedback/tsig_feedback.dart';
 import '../../ui/foundation/tsig_buttons.dart';
+import '../../ui/components/tsig_advanced.dart';
 import '../../ui/foundation/tsig_surface.dart';
 import '../../ui/layout/tsig_layout.dart';
 import '../../ui/tokens/tsig_tokens.dart';
@@ -375,6 +377,8 @@ class _TimingCard extends StatelessWidget {
             ],
             caption: '粗略分解：ACK 速率越高，RTT 等待占比越小。',
           ),
+          TsigSpace.vMd,
+          TsigComparisonRow(label: 'ACK 速率对比', baseline: 25, value: device.ackRate, unit: ' 行/s', tone: TsigTone.tertiary),
           TsigSpace.vMd,
           TsigSparkline(
             values: [device.ackRate, device.ackRate * 0.9, device.ackRate * 1.1, device.ackRate * 0.95, device.ackRate, device.ackRate * 1.05],

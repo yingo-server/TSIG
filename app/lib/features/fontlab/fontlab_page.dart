@@ -16,6 +16,7 @@ import '../../ui/layout/tsig_layout.dart';
 import '../../ui/tokens/tsig_tokens.dart';
 import '../../ui/tokens/tsig_tones.dart';
 import '../toolbox/tool_catalog.dart';
+import 'font_specimen_page.dart';
 import '../toolbox/tool_registry.dart';
 
 class FontLabPage extends StatefulWidget {
@@ -88,6 +89,7 @@ class _FontLabPageState extends State<FontLabPage> {
                 ),
                 actions: [
                   TsigOutlinedButton(label: '体检', icon: Icons.monitor_heart_outlined, size: TsigButtonSize.small, onPressed: () => _openTool(context, 'font-health')),
+                  TsigOutlinedButton(label: '样张', icon: Icons.article_outlined, size: TsigButtonSize.small, onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const FontSpecimenPage()))),
                   TsigFilledButton(label: '导入字库', icon: Icons.file_open_outlined, size: TsigButtonSize.small, onPressed: _importFont),
                 ],
               ),

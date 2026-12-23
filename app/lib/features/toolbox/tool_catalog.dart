@@ -22,6 +22,7 @@ import '../projects/projects_page.dart';
 import '../guides/guides.dart';
 import '../settings/settings_page.dart';
 import '../machine/diagnostics_page.dart';
+import '../fontlab/font_specimen_page.dart';
 
 const List<String> kToolCategories = [
   '全部',
@@ -331,6 +332,7 @@ List<TsigToolEntry> buildTsigTools() {
     ...buildGeneratedTools3(),
     ...buildGeneratedTools4(),
     ...buildGeneratedTools5(),
+    TsigToolEntry(id: 'font-specimen', title: '字体样张', subtitle: '单字放大、短句样张与结构统计', category: '字库与字体', icon: Icons.article_outlined, tone: TsigTone.secondary, keywords: const ['样张', '字体', '单字', '结构'], builder: _specimen),
     TsigToolEntry(id: 'diagnostics', title: '机器诊断', subtitle: '自检项、吞吐、建议与诊断报告', category: '机器与固件', icon: Icons.monitor_heart_outlined, tone: TsigTone.tertiary, keywords: const ['诊断', '自检', '健康', '吞吐', 'RTT'], builder: _diagnostics),
     TsigToolEntry(id: 'projects', title: '作品工程', subtitle: '保存、载入与复制本地作品工程', category: '创作模板', icon: Icons.folder_copy_outlined, tone: TsigTone.primary, keywords: const ['工程', '项目', '保存', '工程文件'], builder: _projects),
     TsigToolEntry(id: 'protocol-doc', title: '通信协议白皮书', subtitle: '七层模型、方言、流控与 TSIG-OFF', category: '参考与帮助', icon: Icons.article_outlined, tone: TsigTone.primary, keywords: const ['白皮书', '协议', 'TSIG-OFF', 'GRBL'], builder: _protocolDoc),
@@ -383,3 +385,5 @@ Widget _onboarding(BuildContext context) => const OnboardingPage();
 Widget _settings(BuildContext context) => const SettingsPage();
 
 Widget _diagnostics(BuildContext context) => const DiagnosticsPage();
+
+Widget _specimen(BuildContext context) => const FontSpecimenPage();
