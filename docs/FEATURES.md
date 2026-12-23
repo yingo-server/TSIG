@@ -14,7 +14,7 @@
 | L1 引擎层 | `core/layout` · `core/planner` · `core/gcode` | 排版、路径规划、G-code 生成 | 分页/分栏/网格、笔画排序、方言无关中间指令 |
 | L2 协议层 | `core/protocol` · `core/transport` | 方言兼容层、传输抽象 | GRBL / Marlin / K_AT / EBB / Raw，Serial/TCP/UDP/WS/Mock |
 | L3 服务层 | `core/device` · `core/job` · `core/store` | 设备状态机、流式作业、本地资产库 | 字符计数流控、断点续写、配置/历史/字体库 |
-| L4 体验层 | `features/*` · `widgets/*` | 自适应界面、工具箱、创作工坊 | 手机/平板/桌面三套断点布局 |
+| L4 体验层 | `ui/*` · `features/*` | **MD3E 设计系统**、组件库（tokens / motion / foundation / inputs / feedback / layout / data / components / charts / domain）、~420 件工具、创作台、机器控制、设置与文档 | 手机/平板/桌面三套断点布局；40k 行 Flutter 代码 |
 | L5 生态层 | `docs/*` · `.github/workflows/*` | 白皮书、CI 反编译、发布与宣发 | 可复现分析流水线、多平台构建产物 |
 
 ## 1. 创作与排版（Studio）

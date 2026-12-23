@@ -170,3 +170,55 @@ class ToolEntry {
 ## 7. 路线图对应
 
 功能总表（`docs/FEATURES.md`）中的 ◐ 项在后续迭代补齐；新增模块必须遵守 §1.1 依赖规则，并在 `docs/ARCHITECTURE.md` 登记契约。
+
+---
+
+## 九、MD3E 展示层（UI 架构）
+
+> 设计系统：**Material Design 3 Expressive only**（`material_ui` 1.14.0，`ThemeData.useMaterial3 + Typography.material2025 + StyleVariant.material3Expressive`）。
+
+### 9.1 目录
+
+| 目录 | 行数（约） | 职责 |
+|---|---|---|
+| `lib/ui/tokens/` | 500 | MD3E 间距 4/8/12/16/24/32、形状 4/8/12/16/28/pill、动效时长、窗口尺寸类（compact/medium/expanded/large/extraLarge）、色调映射 `TsigTones`（primary/secondary/tertiary/error → neutral/primary/secondary/tertiary/success/warning/info/danger） |
+| `lib/ui/motion/` | 250 | `TsigMotion`（`Springs.expressive*`、`Easing.emphasized*`、`FadeForwardsPageTransitionsBuilder`）、`TsigReveal`、`TsigStaggeredReveal`、`TsigPressable`、`TsigFadeSwitcher` |
+| `lib/ui/foundation/` | 700 | `TsigCard`（filled/outlined/elevated/tonal）、`TsigSectionCard`、`TsigPill`、`TsigStatCard`、`TsigMetricGrid`、`TsigEmptyState`/`TsigErrorState`/`TsigLoadingState`、`TsigProgressRow`、`TsigKeyValueList`、`TsigBanner`、`TsigActionTile`、`TsigListCard`；`TsigFilledButton`/`Outlined`/`Text`/`Elevated`、`TsigIconAction`、`TsigFab`、`TsigButtonBar` |
+| `lib/ui/inputs/` | 500 | `TsigTextField`、`TsigSearchField`（MD3 `SearchBar`）、`TsigSliderField`、`TsigNumberField`、`TsigDropdownField`、`TsigSwitchField`、`TsigCheckboxField`、`TsigSegmentedField`、`TsigFilterChipBar`、`TsigFormSection`、`TsigChoiceTile` |
+| `lib/ui/feedback/` | 250 | `showTsigSnack`（tone SnackBar）、`showTsigConfirmDialog`、`showTsigSheet`（28 dp 圆角 + drag handle）、`showTsigLoadingDialog`、`TsigInlineAlert` |
+| `lib/ui/layout/` | 400 | `TsigPageScaffold`、`TsigContentFrame`、`TsigResponsiveBuilder`、`TsigPageHeader`、`TsigBreadcrumbs`、`TsigTabBody`、`TsigBottomActionBar`、`TsigIconBox`、`TsigToolbarAction` |
+| `lib/ui/data/` | 500 | `TsigCodeBlock`、`TsigLogView`、`TsigMeterRow`、`TsigBarMeter`、`TsigStepBar`、`TsigTimeline`、`TsigDataTable`、`TsigTagList`、`TsigTelemetryTile` |
+| `lib/ui/components/` | 480 | `TsigChoiceFilter`、`TsigPropertyRow`、`TsigSectionHeader`、`TsigStepperField`、`TsigNotice`、`TsigToggleCard`、`TsigProgressRibbon`、`TsigDateChip`、`TsigPagerBar`、`TsigTagChips`、`TsigPropertyList` |
+| `lib/ui/charts/` | 700 | `TsigHorizontalBars`、`TsigRatioMeter`、`TsigHistogram`、`TsigStackedBar`、`TsigSparkline`、`TsigStatusMatrix`、`TsigKpiRow`、`TsigComparisonRow`、`TsigBreakdownList`、`TsigMetaChips`、`TsigMetricsCard`、`TsigStateDot`（全部基于 Material 容器与进度条，无 `CustomPainter`） |
+| `lib/ui/domain/` | 150 | `GlyphView`、`GlyphStrokePainter`（字形数据渲染，不是 UI 装饰）、`MissingGlyphBox` |
+
+### 9.2 页面
+
+| 页面 | 位置 | 主要 MD3E 组件 |
+|---|---|---|
+| 首页 Dashboard | `features/home/home_page.dart` | Hero 渐变容器（primaryContainer / 28 dp）、MetricGrid、Quick actions、Studio snapshot、System snapshot、StepBar、Timeline |
+| 创作台 Studio | `features/studio/` | 自适应双栏（Inspector 400 dp）、页面预览（InteractiveViewer）、4 个面板（字体/排版/页面/输出）、SegmentedButton、Slider 组 |
+| 字库工坊 FontLab | `features/fontlab/` | 字库列表、元数据卡、字形预览网格、`FontSpecimenPage`（单字样张 + 短句样张 + 结构直方图） |
+| 机器控制 Machine | `features/machine/` | 连接表单、遥测 MetricGrid、点动九宫格、控制按钮组、控制台 `TsigLogView`、`DiagnosticsPage`（自检/建议/吞吐/报告） |
+| 工具箱 Toolbox | `features/toolbox/` | Search bar、分类 ChoiceChip、按分类分组的响应式工具卡网格（~420 件工具） |
+| 作品工程 Projects | `features/projects/` | 工程列表、保存/载入/复制/删除、预览缩略 |
+| 设置 Settings | `features/settings/` | 7 个分类页（常规/外观/创作台/机器/协议/数据/关于）、色彩角色卡、表面色阶示例、滑块与开关组 |
+| 指南与文档 Guides | `features/guides/` | Onboarding 4 屏 PageView、协议白皮书、gfont 规范、品牌 MD3E、更新记录、许可 |
+| 更多 More | `features/more/` | 工作区摘要、设计系统入口、文档索引、帮助入口 |
+
+### 9.3 规则（强制）
+
+1. **只使用 Material 3 Expressive**：所有颜色来自 `ColorScheme` 或 `TsigTones`；任何页面不得写裸 `Color(0x…)`、`Colors.*`。
+2. **只使用 MD3E 形状**：`TsigShapes` 的 4/8/12/16/28/pill 刻度；所有按钮为 `StadiumBorder()`，弹层 28 dp。
+3. **只使用 MD3E 字阶**：`textTheme.*` 或 `*Emphasized` 变体；不写裸 `fontSize`。
+4. **只使用 MD3E 动效**：`Springs.expressive*` / `Easing.emphasized*`；页面转场 `FadeForwardsPageTransitionsBuilder`；禁止隐式 `Animated*` 绕过分档。
+5. **不使用自定义装饰绘制**：`lib/ui/**` 不允许 `CustomPainter`（唯一例外是 `GlyphStrokePainter` 与 `PagePreview`，用于字体字形 / 页面缩略数据渲染）。
+6. **响应式**：`TsigBreakpoints`（600/840/1200/1600）→ `NavigationBar` / `NavigationRail` / 双栏 / 多栏。
+7. **无障碍**：图标按钮必须具备 tooltip；触控目标 ≥ 48 dp；状态不仅用颜色表达（同时带文字/图标）。
+8. **可访问文案**：错误提示说明“哪一步没成 + 下一步能做什么”。
+
+### 9.4 代码规模
+
+- Flutter 总计约 **40,000 行**（68 个 Dart 文件）。
+- UI 层（`lib/ui` + `features` + `app` + `widgets` + `data`）约 **36,000 行**。
+- 工具箱总数约 **420 件**：内置页面（纸张/模板/文本统计/字库体检/字形画廊/字体对比/G-code 分析/轨迹模拟/时间估算/笔画排序/分块/单行检查/TSIG-OFF/作业摘要/单位/坐标/固件矩阵/笔控预设/轴校准/快捷键/FAQ/关于/组件画廊/主题角色/字阶/动效实验室/图标参考/术语表/技巧/G-code 完整速查/字体样张/诊断/工程/设置/指南）+ 生成式计算器/参考速查/核对清单。

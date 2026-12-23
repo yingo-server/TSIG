@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.1.0 · Unreleased — MD3E 重制
+
+### 展示层（MD3E）
+- 依赖迁移 `material_ui`，`Typography.material2025`、`StyleVariant.material3Expressive`（全部按钮族/FAB/IconButton）、`ColorScheme.fromSeed(DynamicSchemeVariant.expressive)`。
+- 新增 `lib/ui/` 设计系统 10 个子层：tokens、motion、foundation、inputs、feedback、layout、data、components、charts、domain（约 4,500 行）。
+- 全部 11 个页面重写：首页 Dashboard、创作台、字库工坊、字体样张、机器控制、机器诊断、工具箱、作品工程、设置、指南、更多。
+- 工具箱扩展至约 420 件：生成式计算器 200+、参考速查 50+、核对清单 35+，全部 MD3E 组件实现。
+- Flutter 代码规模约 40,000 行（68 文件），UI 相关约 36,000 行。
+
+### 协议与文档
+- 白皮书补充 MD3E 展示层架构、可信度分级与 CI 实测记录。
+
+---
+
 ## v0.1.0 — 2026-12-20 · 第一炉金
 
 ### 字库
