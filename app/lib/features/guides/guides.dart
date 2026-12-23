@@ -204,7 +204,7 @@ class ProtocolDocPage extends StatelessWidget {
     ),
     (
       'GRBL 方言',
-      '握手：读取 Grbl 横幅并发送 $$。笔控：Servo/Laser M3 S{power} 与 M5，Stepper G1 G90 Z，Servo_bachin M3 S{up/down}。状态：? 返回 <State|MPos:x,y,z|FS:...>。实时命令：! 暂停、~ 继续、0x18 软复位（仅在显式强制复位时）。'
+      '握手：读取 Grbl 横幅并发送 \$\$。笔控：Servo/Laser M3 S{power} 与 M5，Stepper G1 G90 Z，Servo_bachin M3 S{up/down}。状态：? 返回 <State|MPos:x,y,z|FS:...>。实时命令：! 暂停、~ 继续、0x18 软复位（仅在显式强制复位时）。'
     ),
     (
       'Marlin / K_AT 方言',
@@ -351,7 +351,7 @@ class BrandGuidePage extends StatelessWidget {
                 TsigCard(
                   variant: TsigCardVariant.tonal,
                   tone: TsigTone.primary,
-                  padding: TsigSpace.xl,
+                  padding: const EdgeInsets.all(TsigSpace.xl),
                   child: Column(
                     children: [
                       const BrandMark(size: 88),

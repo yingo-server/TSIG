@@ -278,7 +278,7 @@ class _IconGalleryToolPageState extends State<IconGalleryToolPage> {
               final ref = items[i];
               final scheme = Theme.of(context).colorScheme;
               return TsigCard(
-                padding: TsigSpace.sm,
+                padding: const EdgeInsets.all(TsigSpace.sm),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

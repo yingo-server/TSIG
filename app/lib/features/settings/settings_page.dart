@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_state.dart';
+import '../../core/layout/layout_engine.dart';
 import '../../core/protocol/machine_models.dart';
 import '../../ui/feedback/tsig_feedback.dart';
 import '../../ui/foundation/tsig_buttons.dart';
@@ -598,7 +599,7 @@ class _SettingsPageState extends State<SettingsPage> {
         TsigCard(
           variant: TsigCardVariant.tonal,
           tone: TsigTone.primary,
-          padding: TsigSpace.xl,
+          padding: const EdgeInsets.all(TsigSpace.xl),
           child: Column(
             children: [
               Icon(Icons.auto_awesome, size: 56, color: Theme.of(context).colorScheme.primary),

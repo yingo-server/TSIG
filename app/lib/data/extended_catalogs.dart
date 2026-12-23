@@ -67,9 +67,7 @@ const List<TsigTip> kTsigTips = [
   TsigTip('机器', '延时调优', '墨量充足时降低抬落笔延时；起笔不实时增加落笔延时。'),
   TsigTip('协议', '字符计数', 'GRBL 1.1 的 RX 缓冲为 128 字节，保留 1 字节，发送预算 127 字节。'),
   TsigTip('协议', '预算归还', '收到 ok 后按 FIFO 队首行的字节数归还预算，而不是按最后发送行。'),
-  TsigTip('协议', '换行符', '每行预算包含换行符；GRBL/EBB 使用 
-，Marlin/K_AT 使用 
-。'),
+  TsigTip('协议', '换行符', '每行预算包含换行符；GRBL/EBB 使用 \r\n，Marlin/K_AT 使用 \n。'),
   TsigTip('协议', 'Resend', 'Marlin 的 Resend:N 需要回退到第 N 行重发，连续失败应中止并提示。'),
   TsigTip('协议', '状态轮询', 'GRBL 状态查询 500 ms 一次；作业中可缩短，空闲可拉长。'),
   TsigTip('协议', 'TSIG-OFF', '二进制帧扩展必须经 HELLO 协商；未协商时回退文本行协议。'),
