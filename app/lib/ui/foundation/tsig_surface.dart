@@ -250,7 +250,7 @@ class TsigStatCard extends StatelessWidget {
     final roles = TsigTones.of(context, tone);
     return TsigCard(
       onTap: onTap,
-      padding: const EdgeInsets.all(TsigSpace.cardCompact),
+      padding: TsigSpace.cardCompact,
       variant: TsigCardVariant.filled,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
