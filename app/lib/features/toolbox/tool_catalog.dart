@@ -12,6 +12,7 @@ import 'tools/paper_tool.dart';
 import 'tools/system_tools.dart';
 import 'tools/template_tool.dart';
 import 'tools/text_stats_tool.dart';
+import 'tools/generated_tools.dart';
 
 const List<String> kToolCategories = [
   '全部',
@@ -22,6 +23,9 @@ const List<String> kToolCategories = [
   '创作模板',
   '参考与帮助',
   'MD3E',
+  '计算工具',
+  '参考速查',
+  '清单工具',
 ];
 
 List<TsigToolEntry> buildTsigTools() {
@@ -312,6 +316,7 @@ List<TsigToolEntry> buildTsigTools() {
       keywords: ['MD3E', '动效', '弹簧', 'LoadingIndicator'],
       builder: _motionLab,
     ),
+    ...buildGeneratedTools(),
   ];
 }
 
