@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../core/app_state.dart';
 import '../../core/gfont/gfont_models.dart';
 import '../../ui/charts/tsig_charts.dart';
+import '../../ui/components/tsig_advanced.dart';
 import '../../ui/data/tsig_data.dart';
 import '../../ui/domain/glyph_view.dart';
 import '../../ui/foundation/tsig_buttons.dart';
@@ -16,6 +17,7 @@ import '../../ui/layout/tsig_layout.dart';
 import '../../ui/tokens/tsig_tokens.dart';
 import '../../ui/tokens/tsig_tones.dart';
 import '../toolbox/tool_catalog.dart';
+import '../toolbox/tool_registry.dart';
 
 class FontSpecimenPage extends StatefulWidget {
   const FontSpecimenPage({super.key});
