@@ -396,7 +396,7 @@ class _ProjectCard extends StatelessWidget {
       spec: project.toTextSpec(),
     );
     return TsigCard(
-      padding: TsigSpace.md,
+      padding: const EdgeInsets.all(TsigSpace.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

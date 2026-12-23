@@ -695,7 +695,7 @@ class _PaperSheetsToolPageState extends State<PaperSheetsToolPage> {
               ),
               TsigStatCard(
                 label: '最佳张数',
-                value: (max_fn((v0 / v2).floor() * (v1 / v3).floor(), (v0 / v3).floor() * (v1 / v2).floor())).toStringAsFixed(0),
+                value: (max_fn(((v0 / v2).floor() * (v1 / v3).floor()).toDouble(), ((v0 / v3).floor() * (v1 / v2).floor()).toDouble())).toStringAsFixed(0),
                 unit: '张',
                 icon: Icons.content_cut,
                 tone: TsigTone.tertiary,

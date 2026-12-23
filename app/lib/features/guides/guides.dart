@@ -470,8 +470,8 @@ class ChangelogPage extends StatelessWidget {
   }
 }
 
-class LicensePage extends StatelessWidget {
-  const LicensePage({super.key});
+class TsigLicensePage extends StatelessWidget {
+  const TsigLicensePage({super.key});
 
   @override
   Widget build(BuildContext context) {
