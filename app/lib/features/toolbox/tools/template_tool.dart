@@ -146,7 +146,7 @@ class _TemplateCard extends StatelessWidget {
     final previewLines = template.text.split('\n').where((l) => l.trim().isNotEmpty).take(4).toList();
     return TsigCard(
       onTap: onApply,
-      padding: TsigSpace.lg,
+      padding: const EdgeInsets.all(TsigSpace.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

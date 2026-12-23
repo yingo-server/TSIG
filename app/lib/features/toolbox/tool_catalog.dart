@@ -25,7 +25,7 @@ const List<String> kToolCategories = [
 ];
 
 List<TsigToolEntry> buildTsigTools() {
-  return const [
+  return [
     // 排版与纸张
     TsigToolEntry(
       id: 'paper',
@@ -225,7 +225,7 @@ List<TsigToolEntry> buildTsigTools() {
       title: '笔控预设',
       subtitle: '舵机 / 激光 / 步进 / 风扇 / EBB',
       category: '机器与固件',
-      icon: Icons.pen_outlined,
+      icon: Icons.draw_outlined,
       tone: TsigTone.primary,
       keywords: ['笔控', '舵机', '激光', '步进', '预设'],
       builder: _penPreset,

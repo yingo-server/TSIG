@@ -635,7 +635,7 @@ class _CalibrationToolPageState extends State<CalibrationToolPage> {
           TsigSpace.vLg,
           const TsigToolIntro(
             text: '先回原点，发送 G0 X100 F1000（或你选择的距离），用尺子测量实际位移填入。校准后记得保存机器设置；X/Y 轴通常分别校准。',
-            chips: [('GRBL $100/$101', TsigTone.primary), ('谨慎写入', TsigTone.warning)],
+            chips: [('GRBL \$100/\$101', TsigTone.primary), ('谨慎写入', TsigTone.warning)],
           ),
         ],
       ),
@@ -668,7 +668,7 @@ class PenPresetToolPage extends StatelessWidget {
     return TsigToolScaffold(
       title: '笔控预设',
       subtitle: '按固件与笔控类型套用抬落笔参数',
-      icon: Icons.pen_outlined,
+      icon: Icons.draw_outlined,
       tone: TsigTone.primary,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -727,7 +727,7 @@ class PenPresetToolPage extends StatelessWidget {
                                 ? Icons.air
                                 : p.$2 == PenKind.stepper || p.$2 == PenKind.eStepper
                                     ? Icons.height
-                                    : Icons.pen_outlined,
+                                    : Icons.draw_outlined,
                         color: Theme.of(context).colorScheme.onSecondaryContainer,
                       ),
                     ),
@@ -779,7 +779,7 @@ class AboutToolPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           TsigCard(
-            padding: TsigSpace.xl,
+            padding: const EdgeInsets.all(TsigSpace.xl),
             child: Column(
               children: [
                 Container(

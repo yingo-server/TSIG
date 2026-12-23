@@ -295,17 +295,20 @@ class TsigFab extends StatelessWidget {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(square ? TsigShapes.lg : TsigShapes.xl),
     );
-    final style = FloatingActionButton.styleFrom(
-      shape: shape,
-      backgroundColor: scheme.primaryContainer,
-      foregroundColor: scheme.onPrimaryContainer,
-    );
     if (label == null) {
-      return FloatingActionButton(onPressed: onPressed, style: style, child: Icon(icon));
+      return FloatingActionButton(
+        onPressed: onPressed,
+        shape: shape,
+        backgroundColor: scheme.primaryContainer,
+        foregroundColor: scheme.onPrimaryContainer,
+        child: Icon(icon),
+      );
     }
     return FloatingActionButton.extended(
       onPressed: onPressed,
-      style: style,
+      shape: shape,
+      backgroundColor: scheme.primaryContainer,
+      foregroundColor: scheme.onPrimaryContainer,
       icon: Icon(icon),
       label: Text(label!),
     );

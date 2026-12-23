@@ -57,7 +57,7 @@ class MorePage extends StatelessWidget {
               TsigCard(
                 variant: TsigCardVariant.tonal,
                 tone: TsigTone.primary,
-                padding: TsigSpace.xl,
+                padding: const EdgeInsets.all(TsigSpace.xl),
                 child: Row(
                   children: [
                     const BrandMark(size: 76),

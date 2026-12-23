@@ -118,7 +118,7 @@ class TsigToolIntro extends StatelessWidget {
     final theme = Theme.of(context);
     return TsigCard(
       variant: TsigCardVariant.outlined,
-      padding: TsigSpace.lg,
+      padding: const EdgeInsets.all(TsigSpace.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

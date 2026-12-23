@@ -5,6 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_state.dart';
+import '../../core/protocol/machine_models.dart';
+import '../../ui/data/tsig_data.dart';
+import '../../ui/foundation/tsig_buttons.dart';
 import '../../core/device/device_service.dart';
 import '../../ui/foundation/tsig_surface.dart';
 import '../../ui/layout/tsig_layout.dart';
@@ -240,7 +243,7 @@ class _Hero extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: scheme.primaryContainer,
-        borderRadius: TsigShapes.bXl,
+        borderRadius: TsigShapes.rXl,
       ),
       padding: EdgeInsets.all(wide ? TsigSpace.xxl : TsigSpace.lg),
       child: wide
@@ -261,6 +264,8 @@ class _Hero extends StatelessWidget {
 }
 
 class _HeroBadge extends StatelessWidget {
+  const _HeroBadge();
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -275,7 +280,7 @@ class _HeroBadge extends StatelessWidget {
         children: [
           Icon(Icons.auto_awesome, color: scheme.primary, size: TsigSizes.iconLg),
           TsigSpace.vSm,
-          Text('Transmuting\nStone into Gold', style: theme.textTheme.titleSmallEmphasized, height: 1.2),
+          Text('Transmuting\nStone into Gold', style: theme.textTheme.titleSmallEmphasized?.copyWith(height: 1.2)),
           TsigSpace.vXs,
           Text('纸短情长\n落笔成金', style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, height: 1.4)),
         ],
@@ -468,7 +473,7 @@ class _ModuleCard extends StatelessWidget {
     final roles = TsigTones.of(context, spec.tone);
     return TsigCard(
       onTap: onTap,
-      padding: TsigSpace.md,
+      padding: const EdgeInsets.all(TsigSpace.md),
       child: Row(
         children: [
           Container(

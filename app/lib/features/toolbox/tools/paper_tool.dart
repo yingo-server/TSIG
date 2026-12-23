@@ -182,10 +182,10 @@ class _PaperCard extends StatelessWidget {
       selected: selected,
       onTap: onApply,
       variant: selected ? TsigCardVariant.tonal : TsigCardVariant.filled,
-      padding: TsigSpace.md,
+      padding: const EdgeInsets.all(TsigSpace.md),
       child: Row(
         children: [
-          _PaperGlyph(width: paper.widthMm, height: paper.heightMm, landscape: landscape),
+          _PaperGlyph(widthMm: paper.widthMm, heightMm: paper.heightMm, landscape: landscape),
           TsigSpace.hMd,
           Expanded(
             child: Column(

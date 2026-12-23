@@ -239,7 +239,7 @@ class _GlyphGalleryToolPageState extends State<GlyphGalleryToolPage> {
               final cp = slice[i];
               final glyph = font.glyphs[cp]!;
               return TsigCard(
-                padding: TsigSpace.sm,
+                padding: const EdgeInsets.all(TsigSpace.sm),
                 child: Column(
                   children: [
                     Expanded(child: GlyphView(glyph: glyph, size: 92, showGuides: false)),

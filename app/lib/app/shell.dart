@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../core/app_state.dart';
 import '../core/device/device_service.dart';
+import '../core/protocol/machine_models.dart';
 import '../features/fontlab/fontlab_page.dart';
 import '../features/home/home_page.dart';
 import '../features/machine/machine_page.dart';
@@ -264,7 +265,7 @@ class _ShellRail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Surface(
+    return Material(
       color: scheme.surfaceContainer,
       child: NavigationRail(
         extended: extended,

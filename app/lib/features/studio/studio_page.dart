@@ -7,6 +7,8 @@ import 'package:provider/provider.dart';
 
 import '../../core/app_state.dart';
 import '../../core/layout/layout_engine.dart';
+import '../../core/protocol/machine_models.dart';
+import '../toolbox/tool_registry.dart';
 import '../../data/paper_catalog.dart';
 import '../../data/template_catalog.dart';
 import '../../ui/feedback/tsig_feedback.dart';
@@ -211,7 +213,7 @@ class _StudioPageState extends State<StudioPage> {
         ),
         TsigSpace.vMd,
         TsigCard(
-          padding: TsigSpace.md,
+          padding: const EdgeInsets.all(TsigSpace.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

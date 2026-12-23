@@ -16,6 +16,7 @@ import '../../ui/layout/tsig_layout.dart';
 import '../../ui/tokens/tsig_tokens.dart';
 import '../../ui/tokens/tsig_tones.dart';
 import '../toolbox/tool_catalog.dart';
+import '../toolbox/tool_registry.dart';
 
 class FontLabPage extends StatefulWidget {
   const FontLabPage({super.key});
@@ -162,7 +163,7 @@ class _FontLabPageState extends State<FontLabPage> {
         TsigCard(
           variant: TsigCardVariant.tonal,
           tone: TsigTone.tertiary,
-          padding: TsigSpace.xl,
+          padding: const EdgeInsets.all(TsigSpace.xl),
           child: Row(
             children: [
               Container(

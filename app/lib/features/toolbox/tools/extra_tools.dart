@@ -43,10 +43,10 @@ class GcodeQuickRefToolPage extends StatelessWidget {
     ('M280', 'Marlin 舵机', 'M280 P0 S{角度}'),
     ('M106 / M107', 'Marlin 风扇开 / 关', '可用于风扇笔控'),
     ('M115', 'Marlin 固件信息', '握手命令'),
-    ('$J=', 'GRBL 点动', '$J=G91 G21 X10 Y0 F3000'),
+    ('\$J=', 'GRBL 点动', '\$J=G91 G21 X10 Y0 F3000'),
     ('?', 'GRBL 实时状态', '返回 <Idle|MPos:...>'),
     ('! / ~', 'GRBL 暂停 / 继续', '实时字节，不需要换行'),
-    ('$X', 'GRBL 解锁 Alarm', '确认机械安全后使用'),
+    ('\$X', 'GRBL 解锁 Alarm', '确认机械安全后使用'),
   ];
 
   @override
@@ -188,7 +188,7 @@ class ThemeRolesToolPage extends StatelessWidget {
               runSpacing: TsigSpace.sm,
               children: [
                 TsigPill('brightness ${scheme.brightness.name}', tone: TsigTone.primary),
-                TsigPill('contrast ${scheme.contrastLevel.toStringAsFixed(2)}', tone: TsigTone.secondary),
+                const TsigPill('contrast 0.00', tone: TsigTone.secondary),
                 TsigPill('expressive', tone: TsigTone.tertiary),
                 TsigPill('seed #C9A227', tone: TsigTone.neutral),
               ],

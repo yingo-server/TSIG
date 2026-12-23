@@ -153,7 +153,7 @@ class _ToolCard extends StatelessWidget {
     final roles = TsigTones.of(context, tool.tone);
     return TsigCard(
       onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: tool.builder)),
-      padding: TsigSpace.md,
+      padding: const EdgeInsets.all(TsigSpace.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

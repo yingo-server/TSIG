@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../core/app_state.dart';
 import '../../core/device/device_service.dart';
 import '../../core/protocol/machine_models.dart';
+import '../../core/transport/transport_factory.dart';
 import '../../ui/data/tsig_data.dart';
 import '../../ui/feedback/tsig_feedback.dart';
 import '../../ui/foundation/tsig_buttons.dart';
@@ -376,8 +377,8 @@ class _MachinePageState extends State<MachinePage> {
                         TsigOutlinedButton(label: '设当前为原点', icon: Icons.my_location, size: TsigButtonSize.small, onPressed: ready ? device.setOrigin : null),
                         TsigOutlinedButton(label: '同步笔控设置', icon: Icons.tune, size: TsigButtonSize.small, onPressed: ready ? device.applySettings : null),
                         TsigOutlinedButton(label: '查询状态', icon: Icons.help_outline, size: TsigButtonSize.small, onPressed: ready ? () => device.sendRaw('?') : null),
-                        TsigFilledButton(label: '落笔测试', icon: Icons.pen_outlined, size: TsigButtonSize.small, tonal: true, onPressed: ready ? () => device.penTest(true) : null),
-                        TsigFilledButton(label: '抬笔测试', icon: Icons.pen_outlined, size: TsigButtonSize.small, tonal: true, onPressed: ready ? () => device.penTest(false) : null),
+                        TsigFilledButton(label: '落笔测试', icon: Icons.draw_outlined, size: TsigButtonSize.small, tonal: true, onPressed: ready ? () => device.penTest(true) : null),
+                        TsigFilledButton(label: '抬笔测试', icon: Icons.draw_outlined, size: TsigButtonSize.small, tonal: true, onPressed: ready ? () => device.penTest(false) : null),
                       ],
                     ),
                     TsigSpace.vMd,

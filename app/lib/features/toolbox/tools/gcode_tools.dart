@@ -217,7 +217,7 @@ class _GcodeAnalyzerToolPageState extends State<GcodeAnalyzerToolPage> {
             title: '细节',
             rows: [
               TsigResultRow(label: '平均进给', value: '${stats.averageFeed.toStringAsFixed(0)} mm/min', icon: Icons.speed),
-              TsigResultRow(label: '抬落笔指令', value: '${stats.penCommands}', icon: Icons.pen_outlined),
+              TsigResultRow(label: '抬落笔指令', value: '${stats.penCommands}', icon: Icons.draw_outlined),
               TsigResultRow(label: 'G4 延时', value: '${stats.dwells}', icon: Icons.hourglass_bottom),
               TsigResultRow(label: '无法识别', value: '${stats.errors}', icon: Icons.report_problem_outlined, tone: stats.errors > 0 ? TsigTone.danger : TsigTone.neutral),
               TsigResultRow(label: '其他指令', value: '${stats.unknown}', icon: Icons.help_outline),
@@ -307,7 +307,7 @@ class _GcodeViewerToolPageState extends State<GcodeViewerToolPage> {
           ),
           TsigSpace.vMd,
           TsigCard(
-            padding: TsigSpace.md,
+            padding: const EdgeInsets.all(TsigSpace.md),
             child: AspectRatio(
               aspectRatio: 1.5,
               child: Container(
