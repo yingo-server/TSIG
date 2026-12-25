@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../../domain/layout/layout_engine.dart';
+import '../../core/dto.dart';
 
 /// Domain preview of a laid-out page (paper, grid, glyph strokes). All colours
 /// come from the MD3E [ColorScheme]; no decorative custom drawing.

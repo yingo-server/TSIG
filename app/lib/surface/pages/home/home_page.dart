@@ -5,15 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../controller/workspace_controller.dart';
-import '../../../domain/protocol/machine_models.dart';
+import '../../types.dart';
 import '../../view/data/tsig_data.dart';
 import '../../view/foundation/tsig_buttons.dart';
-import '../../../domain/machine/device_service.dart';
 import '../../view/foundation/tsig_surface.dart';
 import '../../view/layout/tsig_layout.dart';
 import '../../view/tokens/tsig_tokens.dart';
 import '../../view/tokens/tsig_tones.dart';
-import '../studio/page_preview.dart';
+import '../../view/domain/page_preview.dart';
 import '../toolbox/tool_catalog.dart';
 import '../toolbox/tool_registry.dart';
 import '../../view/brand/tsig_brand.dart';

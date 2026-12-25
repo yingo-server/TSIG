@@ -2,7 +2,7 @@ name: Flutter CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, refactor/ogl-layers]
     paths-ignore:
       - "docs/**"
       - "branding/**"
@@ -44,6 +44,10 @@ jobs:
       - name: Pub get
         working-directory: app
         run: flutter pub get
+      - name: Layer gates (kernel/base/domain/surface)
+        run: |
+          python3 tools/layer_audit.py --fatal
+          python3 tools/surface_audit.py --fatal
       - name: Analyze
         working-directory: app
         run: flutter analyze --no-fatal-infos --no-fatal-warnings

@@ -4,7 +4,7 @@ library;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../domain/settings/settings_models.dart';
+import '../types.dart';
 import '../controller/projects_controller.dart';
 import '../controller/settings_controller.dart';
 import '../controller/workspace_controller.dart';

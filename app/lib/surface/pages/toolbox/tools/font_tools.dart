@@ -5,14 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../controller/workspace_controller.dart';
-import '../../../../domain/font/gfont_models.dart';
-import '../../../../domain/layout/layout_engine.dart';
+import '../../../types.dart';
 import '../../../view/domain/glyph_view.dart';
 import '../../../view/foundation/tsig_surface.dart';
 import '../../../view/inputs/tsig_inputs.dart';
 import '../../../view/tokens/tsig_tokens.dart';
 import '../../../view/tokens/tsig_tones.dart';
-import '../../studio/page_preview.dart';
+import '../../../view/domain/page_preview.dart';
 import '../tool_registry.dart';
 
 class FontHealthToolPage extends StatelessWidget {

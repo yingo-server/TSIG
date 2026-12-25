@@ -5,9 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../controller/workspace_controller.dart';
-import '../../../../domain/layout/layout_engine.dart';
+import '../../../types.dart';
 import '../../../view/catalogs/template_catalog.dart';
-import '../../../view/feedback/tsig_feedback.dart';
+import '../../../controller/feedback.dart';
 import '../../../view/foundation/tsig_surface.dart';
 import '../../../view/inputs/tsig_inputs.dart';
 import '../../../view/tokens/tsig_tokens.dart';

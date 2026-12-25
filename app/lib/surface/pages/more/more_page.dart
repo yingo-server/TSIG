@@ -5,8 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../controller/workspace_controller.dart';
-import '../../../domain/protocol/machine_models.dart';
-import '../../view/feedback/tsig_feedback.dart';
+import '../../types.dart';
+import '../../controller/feedback.dart';
 import '../../view/foundation/tsig_buttons.dart';
 import '../../view/foundation/tsig_surface.dart';
 import '../../view/layout/tsig_layout.dart';

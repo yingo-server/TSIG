@@ -6,12 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../controller/workspace_controller.dart';
-import '../../../domain/layout/layout_engine.dart';
-import '../../../domain/protocol/machine_models.dart';
+import '../../types.dart';
 import '../toolbox/tool_registry.dart';
 import '../../view/catalogs/paper_catalog.dart';
 import '../../view/catalogs/template_catalog.dart';
-import '../../view/feedback/tsig_feedback.dart';
+import '../../controller/feedback.dart';
 import '../../view/foundation/tsig_buttons.dart';
 import '../../view/foundation/tsig_surface.dart';
 import '../../view/inputs/tsig_inputs.dart';
@@ -19,7 +18,7 @@ import '../../view/layout/tsig_layout.dart';
 import '../../view/tokens/tsig_tokens.dart';
 import '../../view/tokens/tsig_tones.dart';
 import '../machine/machine_page.dart';
-import 'page_preview.dart';
+import '../../view/domain/page_preview.dart';
 
 class StudioPage extends StatefulWidget {
   const StudioPage({super.key});

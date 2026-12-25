@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../controller/workspace_controller.dart';
-import '../../../domain/font/gfont_models.dart';
+import '../../types.dart';
 import '../../view/charts/tsig_charts.dart';
 import '../../view/components/tsig_advanced.dart';
 import '../../view/data/tsig_data.dart';

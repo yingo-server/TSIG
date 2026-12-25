@@ -10,13 +10,7 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
-import '../../domain/domain_bridge.dart';
-import '../../domain/font/font_repository.dart';
-import '../../domain/font/gfont_models.dart';
-import '../../domain/layout/layout_engine.dart';
-import '../../domain/layout/path_planner.dart';
-import '../../domain/machine/device_service.dart';
-import '../../domain/protocol/machine_models.dart';
+import '../types.dart';
 
 class WorkspaceController extends ChangeNotifier {
   final DomainBridge _domain;

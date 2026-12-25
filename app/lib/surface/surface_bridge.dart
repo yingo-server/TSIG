@@ -20,17 +20,21 @@ class SurfaceBridge {
   final SettingsController settings;
   final WorkspaceController workspace;
   final ProjectsController projects;
+  final DomainBridge domain;
   final bool durable;
 
   SurfaceBridge({
     required this.settings,
     required this.workspace,
     required this.projects,
+    required this.domain,
     required this.durable,
   });
 
   static SurfaceBridge of(KernelBridgeRegistry bridges) =>
       bridges.resolve<SurfaceBridge>(ModuleLayer.surface.key);
+
+  Future<List<String>> listSerialPorts() => domain.listSerialPorts();
 
   Brightness brightnessFor(Brightness systemBrightness) => switch (settings.settings.themeMode) {
         TsigThemeMode.light => Brightness.light,
@@ -51,6 +55,9 @@ class SurfaceBridge {
   Future<void> loadAll() async {
     await settings.load();
     workspace.setAutoSave(settings.settings.autoSave);
+    settings.addListener(() {
+      workspace.setAutoSave(settings.settings.autoSave);
+    });
     await Future.wait([
       workspace.init(),
       projects.load(),
@@ -76,11 +83,12 @@ class SurfaceModule extends TsigModule {
   Future<void> onRegister(KernelContext context) async {
     final base = BaseBridge.of(context.bridges);
     final domain = DomainBridge.of(context.bridges);
-    final settings = SettingsController(repo: domain.settings);
+    final settings = SettingsController(domain: domain);
     _bridge = SurfaceBridge(
       settings: settings,
       workspace: WorkspaceController(domain: domain),
-      projects: ProjectsController(repo: domain.projects),
+      projects: ProjectsController(domain: domain),
+      domain: domain,
       durable: base.durable,
     );
     context.bridges.register(ModuleLayer.surface.key, _bridge!);

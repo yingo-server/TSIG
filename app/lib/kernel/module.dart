@@ -1,7 +1,7 @@
 /// L0 内核 · 模块契约、层级与内核上下文。
 library;
 
-import 'bridges.dart';
+import 'di.dart';
 import 'di.dart';
 
 /// 模块层级（依赖只能向下：surface → domain → base → kernel）。

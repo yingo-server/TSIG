@@ -3,17 +3,16 @@ library;
 
 import 'package:flutter/foundation.dart';
 
-import '../../domain/settings/settings_models.dart';
-import '../../domain/settings/settings_repository.dart';
+import '../types.dart';
 
 class SettingsController extends ChangeNotifier {
-  final SettingsRepository _repo;
+  final DomainBridge _domain;
   TsigSettings _settings;
   bool _loaded = false;
   String? _lastError;
 
-  SettingsController({required SettingsRepository repo, TsigSettings initial = const TsigSettings()})
-      : _repo = repo,
+  SettingsController({required DomainBridge domain, TsigSettings initial = const TsigSettings()})
+      : _domain = domain,
         _settings = initial;
 
   TsigSettings get settings => _settings;
@@ -22,7 +21,7 @@ class SettingsController extends ChangeNotifier {
 
   Future<void> load() async {
     try {
-      _settings = await _repo.load();
+      _settings = await _domain.settings.load();
       _lastError = null;
     } catch (e) {
       _lastError = '设置读取失败：$e';
@@ -35,7 +34,7 @@ class SettingsController extends ChangeNotifier {
     _settings = next;
     notifyListeners();
     try {
-      await _repo.save(next);
+      await _domain.settings.save(next);
       _lastError = null;
     } catch (e) {
       _lastError = '设置保存失败：$e';

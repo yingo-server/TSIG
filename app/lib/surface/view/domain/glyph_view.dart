@@ -5,7 +5,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../../domain/font/gfont_models.dart';
+import '../../core/dto.dart';
 
 class GlyphView extends StatelessWidget {
   final GGlyph? glyph;

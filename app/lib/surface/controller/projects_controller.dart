@@ -3,19 +3,16 @@ library;
 
 import 'package:flutter/foundation.dart';
 
-import '../../domain/layout/layout_engine.dart';
-import '../../domain/projects/project_models.dart';
-import '../../domain/projects/project_repository.dart';
-import '../../domain/settings/settings_models.dart';
+import '../types.dart';
 import 'workspace_controller.dart';
 
 class ProjectsController extends ChangeNotifier {
-  final ProjectRepository _repo;
+  final DomainBridge _domain;
   List<TsigProject> _items = const [];
   bool _loaded = false;
   String? _lastError;
 
-  ProjectsController({required ProjectRepository repo}) : _repo = repo;
+  ProjectsController({required DomainBridge domain}) : _domain = domain;
 
   List<TsigProject> get items => List.unmodifiable(_items);
   bool get isLoaded => _loaded;
@@ -23,7 +20,7 @@ class ProjectsController extends ChangeNotifier {
 
   Future<void> load() async {
     try {
-      _items = await _repo.loadAll();
+      _items = await _domain.projects.loadAll();
       _lastError = null;
     } catch (e) {
       _lastError = '工程读取失败：$e';
@@ -57,7 +54,7 @@ class ProjectsController extends ChangeNotifier {
       updatedAt: now,
     );
     try {
-      _items = await _repo.upsert(project);
+      _items = await _domain.projects.upsert(project);
       _lastError = null;
     } catch (e) {
       _lastError = '工程保存失败：$e';
@@ -68,7 +65,7 @@ class ProjectsController extends ChangeNotifier {
   Future<void> duplicate(TsigProject project) async {
     final copy = project.copyWith(name: '${project.name} 副本', updatedAt: DateTime.now());
     try {
-      _items = await _repo.upsert(TsigProject(
+      _items = await _domain.projects.upsert(TsigProject(
         id: 'p${DateTime.now().microsecondsSinceEpoch}',
         name: copy.name,
         note: copy.note,
@@ -96,7 +93,7 @@ class ProjectsController extends ChangeNotifier {
 
   Future<void> delete(String id) async {
     try {
-      _items = await _repo.delete(id);
+      _items = await _domain.projects.delete(id);
       _lastError = null;
     } catch (e) {
       _lastError = '工程删除失败：$e';

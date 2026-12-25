@@ -5,8 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../controller/workspace_controller.dart';
-import '../../domain/machine/device_service.dart';
-import '../../domain/protocol/machine_models.dart';
+import '../types.dart';
 import 'fontlab/fontlab_page.dart';
 import 'home/home_page.dart';
 import 'machine/machine_page.dart';

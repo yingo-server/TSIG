@@ -9,8 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../controller/workspace_controller.dart';
-import '../../../../domain/layout/path_planner.dart';
-import '../../../../domain/protocol/machine_models.dart';
+import '../../../types.dart';
 import '../../../view/data/tsig_data.dart';
 import '../../../view/foundation/tsig_buttons.dart';
 import '../../../view/foundation/tsig_surface.dart';
