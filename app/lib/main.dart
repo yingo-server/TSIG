@@ -1,15 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'app/tsig_app.dart';
-import 'core/app_state.dart';
+import 'base/base_bridge.dart';
+import 'domain/domain_bridge.dart';
+import 'kernel/kernel.dart';
+import 'surface/pages/app.dart';
+import 'surface/surface_bridge.dart';
 
-void main() {
-  print('TSIG main: start');
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final state = AppState();
-  // Start rendering first: init() loads the demo font and preferences
-  // asynchronously and notifies listeners when ready.
-  runApp(TsigApp(state: state));
-  print('TSIG main: runApp done');
-  state.init();
+  final kernel = Kernel([
+    BaseModule(),
+    DomainModule(),
+    SurfaceModule(),
+  ]);
+  await kernel.boot();
+  final bridge = SurfaceBridge.of(kernel.bridges);
+  runApp(TsigApp(bridge: bridge));
 }

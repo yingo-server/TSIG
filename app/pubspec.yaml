@@ -16,6 +16,7 @@ dependencies:
   flutter_svg: ^2.6.0
   file_selector: ^1.1.0
   shared_preferences: ^2.5.6
+  path_provider: ^2.1.5
   web_socket_channel: ^3.0.3
   flutter_libserialport: ^0.6.0
   archive: ^4.7.1

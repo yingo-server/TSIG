@@ -2,12 +2,12 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tsig/core/gfont/gfont_codec.dart';
-import 'package:tsig/core/layout/layout_engine.dart';
-import 'package:tsig/core/planner/path_planner.dart';
-import 'package:tsig/core/protocol/dialects.dart';
-import 'package:tsig/core/protocol/job_streamer.dart';
-import 'package:tsig/core/protocol/machine_models.dart';
+import 'package:tsig/domain/font/gfont_codec.dart';
+import 'package:tsig/domain/layout/layout_engine.dart';
+import 'package:tsig/domain/layout/path_planner.dart';
+import 'package:tsig/domain/protocol/dialects.dart';
+import 'package:tsig/domain/protocol/job_streamer.dart';
+import 'package:tsig/domain/protocol/machine_models.dart';
 
 void main() {
   late final font = GFontCodec.parse(

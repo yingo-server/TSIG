@@ -2,10 +2,10 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tsig/core/gfont/gfont_codec.dart';
-import 'package:tsig/core/gfont/gfont_models.dart';
-import 'package:tsig/core/gfont/tea_cipher.dart';
-import 'package:tsig/core/tfont/tfont_codec.dart';
+import 'package:tsig/domain/font/gfont_codec.dart';
+import 'package:tsig/domain/font/gfont_models.dart';
+import 'package:tsig/domain/font/tea_cipher.dart';
+import 'package:tsig/domain/font/tfont_codec.dart';
 
 void main() {
   late Uint8List demoBytes;
