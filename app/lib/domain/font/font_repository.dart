@@ -172,9 +172,9 @@ class FontRepository {
     await _writeIndex(entries);
   }
 
-  /// 从资源字节加载内置演示字库（不写入索引）。
-  LoadedFont loadBuiltin(Uint8List bytes) => parseBytes(
-        fileName: 'tsig_demo.gfont',
+  /// 从资源字节加载内置字库（不写入索引）。
+  LoadedFont loadBuiltin(Uint8List bytes, {String fileName = 'tsig_demo.gfont'}) => parseBytes(
+        fileName: fileName,
         bytes: bytes,
         builtin: true,
       );

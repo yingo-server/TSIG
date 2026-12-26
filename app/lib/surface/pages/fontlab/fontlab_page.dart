@@ -9,6 +9,7 @@ import '../../controller/workspace_controller.dart';
 import '../../types.dart';
 import '../../view/domain/glyph_view.dart';
 import '../../controller/feedback.dart';
+import 'font_specimen_page.dart';
 import '../../view/foundation/tsig_buttons.dart';
 import '../../view/foundation/tsig_surface.dart';
 import '../../view/inputs/tsig_inputs.dart';
@@ -16,7 +17,6 @@ import '../../view/layout/tsig_layout.dart';
 import '../../view/tokens/tsig_tokens.dart';
 import '../../view/tokens/tsig_tones.dart';
 import '../toolbox/tool_catalog.dart';
-import 'online_font_page.dart';
 
 class FontLabPage extends StatefulWidget {
   const FontLabPage({super.key});
@@ -87,11 +87,11 @@ class _FontLabPageState extends State<FontLabPage> {
                   child: Icon(Icons.font_download_outlined, size: TsigSizes.iconLg, color: Theme.of(context).colorScheme.onTertiaryContainer),
                 ),
                 actions: [
-                  TsigFilledButton(
-                    label: '在线字库',
-                    icon: Icons.cloud_download_outlined,
+                  TsigOutlinedButton(
+                    label: '样张',
+                    icon: Icons.article_outlined,
                     size: TsigButtonSize.small,
-                    onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const OnlineFontPage())),
+                    onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const FontSpecimenPage())),
                   ),
                   TsigOutlinedButton(label: '导入', icon: Icons.file_open_outlined, size: TsigButtonSize.small, onPressed: _importFont),
                 ],

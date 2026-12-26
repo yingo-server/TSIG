@@ -30,4 +30,3 @@ export '../../domain/protocol/tsig_off.dart';
 export '../../domain/protocol/job_streamer.dart' show JobStreamer, StreamMode, JobStats;
 export '../../domain/projects/project_models.dart' show TsigProject;
 export '../../domain/settings/settings_models.dart' show TsigSettings, TsigThemeMode, TsigThemeModeX;
-export '../../domain/online/kvenjoy_api.dart' show KvenjoyApi, KvenjoyFont, KvenjoyException, KvenjoyPage;

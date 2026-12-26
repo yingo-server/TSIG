@@ -1,7 +1,7 @@
 name: tsig
 description: "TSIG · 点石成金 — 写字机全平台创作终端：gfont 字库、GRBL 兼容层、包罗万象的工具箱。"
 publish_to: "none"
-version: 0.2.2+4
+version: 0.2.3+5
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
@@ -17,7 +17,6 @@ dependencies:
   file_selector: ^1.1.0
   shared_preferences: ^2.5.6
   path_provider: ^2.1.5
-  crypto: ^3.0.6
   web_socket_channel: ^3.0.3
   flutter_libserialport: ^0.6.0
   usb_serial: ^0.6.0
@@ -31,7 +30,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/fonts/tsig_demo.gfont
+    - assets/fonts/
     - assets/icons/lawnicons/
     - assets/branding/logo.svg
 

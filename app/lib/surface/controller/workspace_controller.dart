@@ -82,16 +82,32 @@ class WorkspaceController extends ChangeNotifier {
     recompute();
   }
 
+  /// 内置字库：从本机奎享雕刻导出的本地字体 + 演示字库（离线可用）。
+  static const List<({String asset, String fileName})> kBundledFonts = [
+    (asset: 'assets/fonts/kdraw_blood8.gfont', fileName: 'blood8_kvenjoy_blood8.gfont'),
+    (asset: 'assets/fonts/kdraw_ruoguo.gfont', fileName: '如果梦万国库_kvenjoy_如果梦.gfont'),
+    (asset: 'assets/fonts/kdraw_gantry3500.gfont', fileName: '超连笔快写-3500字_null_gantry.gfont'),
+    (asset: 'assets/fonts/kdraw_fangzheng.gfont', fileName: '方正兰亭超细黑体_null_奎享科技.gfont'),
+    (asset: 'assets/fonts/tsig_demo.gfont', fileName: 'tsig_demo.gfont'),
+  ];
+
   Future<void> _loadBuiltinFont() async {
-    try {
-      final data = await rootBundle.load('assets/fonts/tsig_demo.gfont');
-      final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-      final loaded = _domain.fonts.loadBuiltin(bytes);
-      fonts.removeWhere((f) => f.builtin);
-      fonts.insert(0, loaded);
-      selectedFontIndex = 0;
-    } catch (e) {
-      lastError = '内置演示字库加载失败：$e';
+    final loaded = <LoadedFont>[];
+    final failures = <String>[];
+    for (final b in kBundledFonts) {
+      try {
+        final data = await rootBundle.load(b.asset);
+        final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+        loaded.add(_domain.fonts.loadBuiltin(bytes, fileName: b.fileName));
+      } catch (e) {
+        failures.add(b.fileName);
+      }
+    }
+    fonts.removeWhere((f) => f.builtin);
+    fonts.insertAll(0, loaded);
+    if (loaded.isNotEmpty) selectedFontIndex = 0;
+    if (failures.isNotEmpty) {
+      lastError = '内置字库加载失败：${failures.join('、')}';
     }
   }
 

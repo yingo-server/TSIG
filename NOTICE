@@ -34,3 +34,9 @@ This product includes software and assets from third parties:
 
 TSIG is an independent project and is not affiliated with or endorsed by
 Kvenjoy (奎享科技), the KDraw product, or any firmware vendor.
+
+7. Bundled fonts in app/assets/fonts/kdraw_*.gfont
+   Exported by the project owner from the local Kuixiang KDraw installation
+   (gcodeFonts directory) for offline use inside TSIG. Copyright remains with
+   the original font authors / Kvenjoy; not for redistribution outside this
+   local build.
