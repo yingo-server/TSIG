@@ -154,7 +154,7 @@ class DeviceService extends ChangeNotifier {
       phase = DevicePhase.error;
       _log(false, '连接失败：$e');
       final msg = '$e';
-      final needsUserAction = msg.contains('权限') || msg.contains('拒绝') || msg.contains('未发现 USB');
+      final needsUserAction = msg.contains('USB') && (msg.contains('权限') || msg.contains('拒绝') || msg.contains('未发现'));
       if (!needsUserAction) _scheduleReconnect();
       notifyListeners();
     }

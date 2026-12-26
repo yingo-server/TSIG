@@ -10,7 +10,7 @@
 - `flutter_libserialport` 本地 vendor 并修复 `jcenter()`；CI 不再修改 pub cache，不再临时 `flutter create`。
 - TSIG-OFF/1 帧编解码实现：16 字节头、IEEE CRC32、HELLO/JOB_CHUNK/STATUS/ACK/NACK、流式拆帧；8 项单测。
 - 设备服务：RTT 实测、指数退避自动重连（最多 5 次；USB 权限拒绝不重试）、WebSocket 连接 5 秒超时。
-- 测试：35 项本地全部通过（`flutter test`）；`flutter analyze` 0 issues。
+- 测试：40 项本地全部通过（`flutter test`）；`flutter analyze` 0 issues。
 
 
 ### 展示层（MD3E）

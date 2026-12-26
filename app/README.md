@@ -18,7 +18,7 @@ flutter run -d <device>
 
 ```bash
 flutter analyze                 # 0 issues
-flutter test                    # 35 tests
+flutter test                    # 40 tests
 python3 ../tools/layer_audit.py --fatal
 python3 ../tools/surface_audit.py --fatal
 ```
