@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 
@@ -44,6 +43,11 @@ class DeviceService extends ChangeNotifier {
   double lastRttMs = 0;
   int retries = 0;
   final List<DateTime> _ackTimestamps = [];
+  final List<DateTime> _pendingSends = [];
+  bool autoReconnect = true;
+  bool _manualDisconnect = false;
+  int _reconnectAttempts = 0;
+  Timer? _reconnectTimer;
 
   Timer? _handshakeTimer;
   Timer? _statusTimer;
@@ -89,7 +93,10 @@ class DeviceService extends ChangeNotifier {
   }
 
   Future<void> connect(MachineProfile p) async {
-    await disconnect();
+    _manualDisconnect = false;
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
+    await disconnect(keepReconnect: true);
     profile = p;
     _dialect = dialectFor(p.firmware);
     lastError = null;
@@ -112,11 +119,13 @@ class DeviceService extends ChangeNotifier {
       final t = factory(p.transport);
       _transport = t;
       _sub = t.bytes.listen(_onBytes, onError: (Object e) {
-        lastError = '$e';
-        _log(false, '传输错误：$e');
+        lastError = '传输错误：$e';
+        _log(false, lastError!);
         if (phase != DevicePhase.disconnected) {
           phase = DevicePhase.error;
+          statusLine = lastError!;
         }
+        _scheduleReconnect();
         notifyListeners();
       });
       await t.open(config);
@@ -144,11 +153,35 @@ class DeviceService extends ChangeNotifier {
       statusLine = '连接失败';
       phase = DevicePhase.error;
       _log(false, '连接失败：$e');
+      final msg = '$e';
+      final needsUserAction = msg.contains('权限') || msg.contains('拒绝') || msg.contains('未发现 USB');
+      if (!needsUserAction) _scheduleReconnect();
       notifyListeners();
     }
   }
 
+  void _scheduleReconnect() {
+    if (!autoReconnect || _manualDisconnect || _reconnectTimer != null) return;
+    if (profile.transport == TransportKind.mock) return;
+    if (_reconnectAttempts >= 5) {
+      lastError = '${lastError ?? '连接失败'}（已达最大重连次数）';
+      notifyListeners();
+      return;
+    }
+    _reconnectAttempts++;
+    final seconds = (1 << (_reconnectAttempts - 1)).clamp(1, 8);
+    statusLine = '连接异常，$seconds 秒后重连（第 $_reconnectAttempts / 5 次）';
+    notifyListeners();
+    _reconnectTimer = Timer(Duration(seconds: seconds), () async {
+      _reconnectTimer = null;
+      if (_manualDisconnect || isReady || phase == DevicePhase.connecting) return;
+      _log(false, '自动重连：第 $_reconnectAttempts 次');
+      await connect(profile);
+    });
+  }
+
   void _markReady() {
+    _reconnectAttempts = 0;
     if (phase != DevicePhase.handshaking && phase != DevicePhase.connecting) return;
     _handshakeTimer?.cancel();
     _handshakeTimer = null;
@@ -178,7 +211,12 @@ class DeviceService extends ChangeNotifier {
     });
   }
 
-  Future<void> disconnect() async {
+  Future<void> disconnect({bool keepReconnect = false}) async {
+    if (!keepReconnect) {
+      _manualDisconnect = true;
+      _reconnectTimer?.cancel();
+      _reconnectTimer = null;
+    }
     _handshakeTimer?.cancel();
     _handshakeTimer = null;
     _statusTimer?.cancel();
@@ -272,7 +310,11 @@ class DeviceService extends ChangeNotifier {
   }
 
   void _handleAck() {
-    lastRttMs = 0;
+    if (_pendingSends.isNotEmpty) {
+      lastRttMs = DateTime.now().difference(_pendingSends.removeAt(0)).inMicroseconds / 1000.0;
+    } else {
+      lastRttMs = 0;
+    }
     if (phase == DevicePhase.handshaking) {
       _markReady();
     }
@@ -384,6 +426,9 @@ class DeviceService extends ChangeNotifier {
     jobAcked = 0;
     jobFinished = false;
     lastError = null;
+    retries = 0;
+    _pendingSends.clear();
+    _reconnectAttempts = 0;
     phase = DevicePhase.running;
     _jobStart = DateTime.now();
     final mode = _dialect.capabilities.characterCounting
@@ -396,6 +441,8 @@ class DeviceService extends ChangeNotifier {
       lines: lines,
       mode: mode,
       send: (text, line) {
+        _pendingSends.add(DateTime.now());
+        if (_pendingSends.length > 256) _pendingSends.removeAt(0);
         _writeRaw('$text${_dialect.lineEnding}', log: false).catchError((Object e) {
           _log(false, '发送失败：$e');
           lastError = '$e';
@@ -467,6 +514,8 @@ class DeviceService extends ChangeNotifier {
 
   @override
   void dispose() {
+    _manualDisconnect = true;
+    _reconnectTimer?.cancel();
     _handshakeTimer?.cancel();
     _statusTimer?.cancel();
     _sub?.cancel();

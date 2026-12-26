@@ -4,7 +4,6 @@
 /// base/domain 实现。装配根负责把领域层注入交互层，并统一编译主题。
 library;
 
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../base/base_bridge.dart';

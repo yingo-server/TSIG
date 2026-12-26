@@ -12,7 +12,6 @@ on:
       - "CHANGELOG.md"
       - "NOTICE"
       - "LICENSE"
-      - "tools/**"
       - ".github/workflows/decompile.yml"
   pull_request:
   workflow_dispatch:
@@ -38,9 +37,6 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-      - name: Generate platform scaffolding
-        working-directory: app
-        run: flutter create --project-name tsig --org com.tsig --platforms=android,ios,linux,macos,windows .
       - name: Pub get
         working-directory: app
         run: flutter pub get
@@ -99,34 +95,9 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-      - name: Generate platform scaffolding
-        working-directory: app
-        run: flutter create --project-name tsig --org com.tsig --platforms=android,ios,linux,macos,windows .
       - name: Pub get
         working-directory: app
         run: flutter pub get
-      - name: Patch flutter_libserialport Android repository (jcenter removed)
-        if: matrix.platform == 'android'
-        working-directory: app
-        run: |
-          shopt -s nullglob
-          for f in "$HOME/.pub-cache/hosted/pub.dev"/flutter_libserialport-*/android/build.gradle; do
-            sed -i 's/jcenter()/mavenCentral()/g' "$f"
-          done
-      - name: Disable Android release lint (AGP lint JVM bug workaround)
-        if: matrix.platform == 'android'
-        working-directory: app
-        run: |
-          python3 - <<'PY'
-          import os, glob
-          for p in ['android/app/build.gradle.kts', 'android/app/build.gradle']:
-              if os.path.exists(p):
-                  s = open(p).read()
-                  if 'disable' not in s or 'lint {' not in s:
-                      s = s.replace('android {', 'android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }', 1)
-                      open(p, 'w').write(s)
-                  print('patched', p)
-          PY
       - name: Build
         working-directory: app
         shell: bash

@@ -11,7 +11,6 @@ import 'package:provider/provider.dart';
 import '../../../controller/workspace_controller.dart';
 import '../../../types.dart';
 import '../../../view/data/tsig_data.dart';
-import '../../../view/foundation/tsig_buttons.dart';
 import '../../../view/foundation/tsig_surface.dart';
 import '../../../view/inputs/tsig_inputs.dart';
 import '../../../view/tokens/tsig_tokens.dart';
@@ -886,7 +885,8 @@ class _TsigOffToolPageState extends State<TsigOffToolPage> {
   @override
   Widget build(BuildContext context) {
     final payload = Uint8List.fromList(utf8.encode(_controller.text));
-    final frame = _buildFrame(_type, 1, payload);
+    final frame = TsigOffCodec.encode(type: _type, seq: 1, payload: payload, flags: TsigOffFlags.ackReq);
+    final frameCrc = TsigOffCodec.decode(frame).crc;
     final hex = frame.map((b) => b.toRadixString(16).padLeft(2, '0').toUpperCase()).join(' ');
     return TsigToolScaffold(
       title: 'TSIG-OFF 帧预览',
@@ -900,7 +900,7 @@ class _TsigOffToolPageState extends State<TsigOffToolPage> {
             label: '帧类型',
             value: _type,
             items: const [0x01, 0x03, 0x05, 0x07, 0x08, 0x0A, 0x0E, 0x14],
-            labelOf: (v) => '0x${v.toRadixString(16).padLeft(2, '0').toUpperCase()} · ${_typeName(v)}',
+            labelOf: (v) => '0x${v.toRadixString(16).padLeft(2, '0').toUpperCase()} · ${TsigOffType.nameOf(v)}',
             onChanged: (v) => setState(() => _type = v),
           ),
           TsigSpace.vMd,
@@ -917,7 +917,7 @@ class _TsigOffToolPageState extends State<TsigOffToolPage> {
             children: [
               TsigStatCard(label: '帧总长', value: '${frame.length}', unit: 'B', icon: Icons.straighten, tone: TsigTone.primary),
               TsigStatCard(label: '载荷', value: '${payload.length}', unit: 'B', icon: Icons.data_object, tone: TsigTone.secondary),
-              TsigStatCard(label: 'CRC32', value: '0x${_crc32(payload).toRadixString(16).padLeft(8, '0').toUpperCase()}', icon: Icons.fingerprint, tone: TsigTone.tertiary),
+              TsigStatCard(label: 'CRC32', value: '0x${frameCrc.toRadixString(16).padLeft(8, '0').toUpperCase()}', icon: Icons.fingerprint, tone: TsigTone.tertiary),
               TsigStatCard(label: '序号', value: '1', icon: Icons.tag, tone: TsigTone.neutral),
             ],
           ),
@@ -945,62 +945,5 @@ class _TsigOffToolPageState extends State<TsigOffToolPage> {
         ],
       ),
     );
-  }
-
-  String _typeName(int t) {
-    switch (t) {
-      case 0x01:
-        return 'HELLO';
-      case 0x03:
-        return 'PING';
-      case 0x05:
-        return 'STATUS_REQ';
-      case 0x07:
-        return 'JOB_BEGIN';
-      case 0x08:
-        return 'JOB_CHUNK';
-      case 0x0A:
-        return 'JOB_START';
-      case 0x0E:
-        return 'ACK';
-      case 0x14:
-        return 'RAW_LINE';
-      default:
-        return 'UNKNOWN';
-    }
-  }
-
-  Uint8List _buildFrame(int type, int seq, Uint8List payload) {
-    final out = BytesBuilder();
-    out.addByte(0x54);
-    out.addByte(0x53);
-    out.addByte(0x01);
-    out.addByte(type);
-    out.addByte(0x00);
-    out.addByte(0x01);
-    out.addByte((seq >> 8) & 0xFF);
-    out.addByte(seq & 0xFF);
-    out.addByte((payload.length >> 24) & 0xFF);
-    out.addByte((payload.length >> 16) & 0xFF);
-    out.addByte((payload.length >> 8) & 0xFF);
-    out.addByte(payload.length & 0xFF);
-    final crc = _crc32(Uint8List.fromList([type, 0x00, 0x01, (seq >> 8) & 0xFF, seq & 0xFF, (payload.length >> 24) & 0xFF, (payload.length >> 16) & 0xFF, (payload.length >> 8) & 0xFF, payload.length & 0xFF, ...payload]));
-    out.addByte((crc >> 24) & 0xFF);
-    out.addByte((crc >> 16) & 0xFF);
-    out.addByte((crc >> 8) & 0xFF);
-    out.addByte(crc & 0xFF);
-    out.add(payload);
-    return out.toBytes();
-  }
-
-  int _crc32(Uint8List data) {
-    var crc = 0xFFFFFFFF;
-    for (final b in data) {
-      crc ^= b;
-      for (var i = 0; i < 8; i++) {
-        crc = (crc & 1) != 0 ? (crc >> 1) ^ 0xEDB88320 : crc >> 1;
-      }
-    }
-    return (crc ^ 0xFFFFFFFF) & 0xFFFFFFFF;
   }
 }

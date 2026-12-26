@@ -121,7 +121,7 @@ python3 tools/surface_audit.py --fatal
 |---|---|---|
 | 字库 | gfont v3–v8 + `enjoy` 解析、TEA-CBC、ZIP 字形、贝塞尔展平、写回；tfont 随机访问字体 | 单测 + 5 个真实 KDraw 样本（v5/v6，6728–12806 字形） |
 | 排版/路径 | `LayoutEngine`（字号/行距/分栏/分页/格子/抖动）、`PathPlanner`（最近邻排序、抽稀） | 单测 |
-| 协议 | `FirmwareDialect` 契约：GRBL / Marlin / K_AT / EBB / Raw；行解析、字符计数、JobStreamer | 模拟器 + 单测；**缺真机抓包证据** |
+| 协议 | `FirmwareDialect` 契约：GRBL / Marlin / K_AT / EBB / Raw；行解析、字符计数、JobStreamer；TSIG-OFF/1 帧编解码（16B 头、CRC32、JOB_CHUNK/STATUS/ACK/HELLO、流式拆帧） | 模拟器 + 35 项本地单测（含 8 项 TSIG-OFF）；**缺真机抓包与设备端实现证据** |
 | 机器 | `DeviceService` 状态机、握手、状态轮询、点动、暂停/恢复 | 单测 + Mock；真机待验证 |
 | 工程 | `TsigProject` 编码（v1 文本格式）+ JSON 数组存储 | 控制器落盘 |
 | 设置/工作区 | `TsigSettings`、`WorkspaceSnapshot` JSON 存储，坏数据回落默认 | 控制器落盘 |
@@ -140,14 +140,14 @@ python3 tools/surface_audit.py --fatal
 ## 9. 门禁与测试
 
 - CI：`flutter analyze --no-fatal-infos --no-fatal-warnings`、`flutter test`、`python3 tools/layer_audit.py --fatal`、`python3 tools/surface_audit.py --fatal`。
-- 单元测试：gfont/TEA/tfont、排版分页、路径规划、方言编译、行解析、字符计数预算、line-ack 发送。
-- 待补：仓储持久化的内存实现测试、控制器测试、真机协议抓包、硬件在环。
+- 单元测试（35 项，本地全通过）：gfont/TEA/tfont、排版分页、路径规划、方言编译、行解析、字符计数预算、line-ack 发送；TSIG-OFF 帧/CRC/流式拆帧/CHUNK/STATUS/ACK/HELLO；仓储持久化与控制器流程；内核模块拓扑/回滚；MD3E 主题冒烟。
+- 待补：真机协议抓包、硬件在环、Android 真机 USB 权限弹窗与实操验证。
 
 ## 10. 尚待完成（诚实清单）
 
-1. **Android 平台工程与权限**：`android/` 脚手架、INTERNET / USB Host 声明、USB 权限运行时请求与拒绝路径、MethodChannel 或插件配置。
-2. **平台层能力**：存储路径、权限网关、窗口能力的平台实现注入（当前仅平台判定门面）。
-3. **协议证据**：GRBL / Marlin / K_AT / EBB 真机握手与作业抓包；TSIG-OFF 编解码与传输实现；断点续写集成测试。
+1. ~~**Android 平台工程与权限**~~（已落地）：平台工程已入库；`INTERNET`、`ACCESS_NETWORK_STATE`、`USB_HOST` 特性、`device_filter.xml`、`usb_serial` 运行时 USB 权限请求与拒绝提示；macOS 沙盒网络/文件权限；iOS 本地网络说明。
+2. **平台层能力**：存储路径、权限网关、窗口能力的平台实现注入（当前仅平台判定门面 + Android USB 传输）。
+3. **协议会话层**：TSIG-OFF 帧编解码与单测已完成；待补：帧会话状态机（窗口/重传/作业生命周期）与传输层二进制帧接入；真机 GRBL/Marlin/K_AT/EBB 抓包与断点续写集成测试。
 4. **页面流程下沉**：机器权限引导、字库删除确认、工程命名对话框等仍部分留在页面。
 5. **视觉收编与回归**：全局扫描裸色/裸字号/裸圆角；补 Golden/小屏溢出测试；清理重复工具与 200+ 生成式计算器的信息架构。
 6. **42 子代理审计**：3 检 + 3 修 × 7 批，以“实际可用”而不是“能构建”为验收。

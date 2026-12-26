@@ -1,7 +1,6 @@
 /// Extra reference tools and an MD3E component gallery.
 library;
 
-import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -13,11 +12,10 @@ import '../../../controller/feedback.dart';
 import '../../../view/foundation/tsig_buttons.dart';
 import '../../../view/foundation/tsig_surface.dart';
 import '../../../view/inputs/tsig_inputs.dart';
-import '../../../view/layout/tsig_layout.dart';
-import '../../../view/motion/tsig_motion.dart';
 import '../../../view/tokens/tsig_tokens.dart';
 import '../../../view/tokens/tsig_tones.dart';
 import '../tool_registry.dart';
+import '../../../view/motion/tsig_motion.dart';
 
 // ---------------------------------------------------------------------------
 // G-code quick reference
@@ -89,7 +87,6 @@ class JobSummaryToolPage extends StatelessWidget {
     final dialect = dialectFor(state.profile.firmware);
     final lines = dialect.compileToolpath(path, state.profile);
     final bytes = lines.fold<int>(0, (s, l) => s + l.byteLength);
-    final chunks = (bytes / 1024).ceil();
     final est = path.estimateSeconds(state.profile);
     return TsigToolScaffold(
       title: '作业摘要',
@@ -439,7 +436,6 @@ class _ComponentGalleryToolPageState extends State<ComponentGalleryToolPage> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return TsigToolScaffold(
       title: 'MD3E 组件画廊',
       subtitle: 'TSIG 使用的全部 Material 3 Expressive 组件与变体',

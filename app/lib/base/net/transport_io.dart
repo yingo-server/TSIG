@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter_libserialport/flutter_libserialport.dart' as lsp;
 
 import '../../kernel/contracts.dart';
+import 'transport_android.dart';
 
 class TcpTransport implements Transport {
   Socket? _socket;
@@ -142,19 +143,21 @@ class SerialTransport implements Transport {
   }
 }
 
-Transport createPlatformTransport() {
-  switch (config.kind) {
+Transport createPlatformTransport(TransportKind kind) {
+  switch (kind) {
     case TransportKind.tcp:
       return TcpTransport();
     case TransportKind.serial:
+      if (Platform.isAndroid) return AndroidUsbSerialTransport();
       return SerialTransport();
     case TransportKind.mock:
     case TransportKind.websocket:
-      throw TransportException('平台分发错误：${config.kind.name}');
+      throw TransportException('平台分发错误：${kind.name}');
   }
 }
 
 Future<List<String>> listSerialPorts() async {
+  if (Platform.isAndroid) return listAndroidUsbSerialPorts();
   try {
     return lsp.SerialPort.availablePorts;
   } catch (_) {

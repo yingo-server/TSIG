@@ -36,7 +36,7 @@ class TsigCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final roles = TsigTones.of(context, tone);
-    final Color? fill = switch (variant) {
+    final Color fill = switch (variant) {
       TsigCardVariant.filled => Tones.surface(scheme, tone),
       TsigCardVariant.tonal => roles.container,
       TsigCardVariant.outlined => scheme.surface,

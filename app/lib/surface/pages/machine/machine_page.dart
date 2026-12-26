@@ -12,7 +12,6 @@ import '../../controller/feedback.dart';
 import '../../view/foundation/tsig_buttons.dart';
 import '../../view/foundation/tsig_surface.dart';
 import '../../view/inputs/tsig_inputs.dart';
-import '../../view/layout/tsig_layout.dart';
 import '../../view/tokens/tsig_tokens.dart';
 import '../../view/tokens/tsig_tones.dart';
 
@@ -31,7 +30,6 @@ class _MachinePageState extends State<MachinePage> {
   late final TextEditingController _wsPath;
   late final TextEditingController _console;
   double _jogStep = 10;
-  int _consoleTab = 0;
   List<String> _ports = const [];
   bool _portsLoaded = false;
 
@@ -287,8 +285,6 @@ class _MachinePageState extends State<MachinePage> {
   }
 
   Widget _telemetryCard(BuildContext context, DeviceService device) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     return TsigSectionCard(
       title: '状态与遥测',
       subtitle: device.statusLine,

@@ -19,6 +19,7 @@ dependencies:
   path_provider: ^2.1.5
   web_socket_channel: ^3.0.3
   flutter_libserialport: ^0.6.0
+  usb_serial: ^0.6.0
   archive: ^4.7.1
 
 dev_dependencies:
@@ -32,3 +33,9 @@ flutter:
     - assets/fonts/tsig_demo.gfont
     - assets/icons/lawnicons/
     - assets/branding/logo.svg
+
+# 本地修补版：flutter_libserialport 0.6.0 的 Android build.gradle 仍引用已下线的
+# jcenter()；此处 vendor 并改为 mavenCentral()，避免构建时依赖修改 pub cache。
+dependency_overrides:
+  flutter_libserialport:
+    path: third_party/flutter_libserialport

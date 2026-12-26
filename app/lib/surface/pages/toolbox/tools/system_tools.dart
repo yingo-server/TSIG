@@ -2,7 +2,6 @@
 /// calibration and pen presets.
 library;
 
-import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -14,12 +13,11 @@ import '../../../view/catalogs/firmware_catalog.dart';
 import '../../../view/catalogs/shortcut_catalog.dart';
 import '../../../view/data/tsig_data.dart';
 import '../../../controller/feedback.dart';
-import '../../../view/foundation/tsig_buttons.dart';
-import '../../../view/foundation/tsig_surface.dart';
 import '../../../view/inputs/tsig_inputs.dart';
 import '../../../view/tokens/tsig_tokens.dart';
 import '../../../view/tokens/tsig_tones.dart';
 import '../tool_registry.dart';
+import '../../../view/foundation/tsig_surface.dart';
 
 // ---------------------------------------------------------------------------
 // Units
@@ -159,7 +157,7 @@ class _UnitToolPageState extends State<UnitToolPage> {
                   min: 9600,
                   max: 921600,
                   divisions: 4,
-                  format: (v) => v >= 115200 ? '${(v / 1000).toStringAsFixed(0)}k' : '${v.toStringAsFixed(0)}',
+                  format: (v) => v >= 115200 ? '${(v / 1000).toStringAsFixed(0)}k' : v.toStringAsFixed(0),
                   onChanged: (v) => setState(() => _baud = v.round()),
                 ),
                 TsigSpace.vMd,
@@ -616,7 +614,7 @@ class _CalibrationToolPageState extends State<CalibrationToolPage> {
                   min: 20,
                   max: 400,
                   divisions: 76,
-                  format: (v) => '${v.toStringAsFixed(0)}',
+                  format: (v) => v.toStringAsFixed(0),
                   onChanged: (v) => setState(() => _stepsPerMm = v),
                 ),
               ],

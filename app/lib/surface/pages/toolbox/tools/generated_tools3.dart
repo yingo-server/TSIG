@@ -11,9 +11,9 @@ import '../../../view/tokens/tsig_tokens.dart';
 import '../../../view/tokens/tsig_tones.dart';
 import '../tool_registry.dart';
 
-double min_fn(double a, double b) => a < b ? a : b;
-double max_fn(double a, double b) => a > b ? a : b;
-double pow_fn(double a, double b) => pow(a, b).toDouble();
+double minFn(double a, double b) => a < b ? a : b;
+double maxFn(double a, double b) => a > b ? a : b;
+double powFn(double a, double b) => pow(a, b).toDouble();
 
 class PricePerPieceToolPage extends StatefulWidget {
   const PricePerPieceToolPage({super.key});
@@ -430,14 +430,14 @@ class _CompoundGrowthToolPageState extends State<CompoundGrowthToolPage> {
             children: [
               TsigStatCard(
                 label: '本息合计',
-                value: (v0 * pow_fn(1 + v1 / 100, v2)).toStringAsFixed(2),
+                value: (v0 * powFn(1 + v1 / 100, v2)).toStringAsFixed(2),
                 unit: '元',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '收益',
-                value: (v0 * (pow_fn(1 + v1 / 100, v2) - 1)).toStringAsFixed(2),
+                value: (v0 * (powFn(1 + v1 / 100, v2) - 1)).toStringAsFixed(2),
                 unit: '元',
                 icon: Icons.savings_outlined,
                 tone: TsigTone.tertiary,
@@ -515,14 +515,14 @@ class _SaveGoalToolPageState extends State<SaveGoalToolPage> {
             children: [
               TsigStatCard(
                 label: '所需月数',
-                value: (max_fn(0, (v0 - v2) / v1)).toStringAsFixed(1),
+                value: (maxFn(0, (v0 - v2) / v1)).toStringAsFixed(1),
                 unit: '月',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '所需年数',
-                value: (max_fn(0, (v0 - v2) / v1) / 12).toStringAsFixed(2),
+                value: (maxFn(0, (v0 - v2) / v1) / 12).toStringAsFixed(2),
                 unit: '年',
                 icon: Icons.calendar_month_outlined,
                 tone: TsigTone.secondary,
@@ -600,21 +600,21 @@ class _LoanPaymentToolPageState extends State<LoanPaymentToolPage> {
             children: [
               TsigStatCard(
                 label: '月供',
-                value: (v0 * (v1 / 1200) * pow_fn(1 + v1 / 1200, v2 * 12) / (pow_fn(1 + v1 / 1200, v2 * 12) - 1)).toStringAsFixed(2),
+                value: (v0 * (v1 / 1200) * powFn(1 + v1 / 1200, v2 * 12) / (powFn(1 + v1 / 1200, v2 * 12) - 1)).toStringAsFixed(2),
                 unit: '元',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '总还款',
-                value: (v0 * (v1 / 1200) * pow_fn(1 + v1 / 1200, v2 * 12) / (pow_fn(1 + v1 / 1200, v2 * 12) - 1) * v2 * 12).toStringAsFixed(2),
+                value: (v0 * (v1 / 1200) * powFn(1 + v1 / 1200, v2 * 12) / (powFn(1 + v1 / 1200, v2 * 12) - 1) * v2 * 12).toStringAsFixed(2),
                 unit: '元',
                 icon: Icons.payments_outlined,
                 tone: TsigTone.secondary,
               ),
               TsigStatCard(
                 label: '总利息',
-                value: (v0 * (v1 / 1200) * pow_fn(1 + v1 / 1200, v2 * 12) / (pow_fn(1 + v1 / 1200, v2 * 12) - 1) * v2 * 12 - v0).toStringAsFixed(2),
+                value: (v0 * (v1 / 1200) * powFn(1 + v1 / 1200, v2 * 12) / (powFn(1 + v1 / 1200, v2 * 12) - 1) * v2 * 12 - v0).toStringAsFixed(2),
                 unit: '元',
                 icon: Icons.trending_up,
                 tone: TsigTone.tertiary,
@@ -1747,7 +1747,7 @@ class _AspectRatioCalcToolPageState extends State<AspectRatioCalcToolPage> {
                   min: 1,
                   max: 1000000,
                   divisions: 200,
-                  format: (v) => '${v.toStringAsFixed(0)}',
+                  format: (v) => v.toStringAsFixed(0),
                   onChanged: (v) => setState(() => v2 = v),
                 ),
               ],
@@ -2640,7 +2640,7 @@ class _ShippingWeightToolPageState extends State<ShippingWeightToolPage> {
                   min: 1000,
                   max: 12000,
                   divisions: 200,
-                  format: (v) => '${v.toStringAsFixed(0)}',
+                  format: (v) => v.toStringAsFixed(0),
                   onChanged: (v) => setState(() => v3 = v),
                 ),
               ],
@@ -2748,14 +2748,14 @@ class _PostageToolPageState extends State<PostageToolPage> {
             children: [
               TsigStatCard(
                 label: '快递费',
-                value: (v2 + max_fn(0, (v0 - v1) / 0.5) * v3).toStringAsFixed(2),
+                value: (v2 + maxFn(0, (v0 - v1) / 0.5) * v3).toStringAsFixed(2),
                 unit: '元',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '续重次数',
-                value: (max_fn(0, (v0 - v1) / 0.5)).toStringAsFixed(2),
+                value: (maxFn(0, (v0 - v1) / 0.5)).toStringAsFixed(2),
                 unit: '次',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.secondary,
@@ -3254,14 +3254,14 @@ class _HashBitsToolPageState extends State<HashBitsToolPage> {
             children: [
               TsigStatCard(
                 label: '空间大小',
-                value: (pow_fn(2, v1)).toStringAsFixed(0),
+                value: (powFn(2, v1)).toStringAsFixed(0),
                 unit: '',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '碰撞概率近似',
-                value: (v0 * v0 / (2 * pow_fn(2, v1))).toStringAsFixed(4),
+                value: (v0 * v0 / (2 * powFn(2, v1))).toStringAsFixed(4),
                 unit: '',
                 icon: Icons.fingerprint,
                 tone: TsigTone.tertiary,

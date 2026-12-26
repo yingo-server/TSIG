@@ -10,7 +10,6 @@ class MockTransport implements Transport {
   final StreamController<Uint8List> _out = StreamController<Uint8List>.broadcast();
   final List<Timer> _timers = [];
   final StringBuffer _rxLine = StringBuffer();
-  int _budgetLines = 0;
   String _family = 'grbl';
   bool _open = false;
   bool _bannerSent = false;
@@ -34,7 +33,6 @@ class MockTransport implements Transport {
     _y = 0;
     _z = 0;
     _bannerSent = false;
-    _budgetLines = 0;
     // Send the startup banner shortly after open, like a real board.
     _later(80, () {
       if (!_open || _bannerSent) return;

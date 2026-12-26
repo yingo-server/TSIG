@@ -14,7 +14,6 @@ import '../../view/tokens/tsig_tokens.dart';
 import '../../view/tokens/tsig_tones.dart';
 import '../../view/domain/page_preview.dart';
 import '../toolbox/tool_catalog.dart';
-import '../toolbox/tool_registry.dart';
 import '../../view/brand/tsig_brand.dart';
 
 class HomePage extends StatelessWidget {
@@ -335,8 +334,6 @@ class _StudioSnapshot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final layout = state.layout;
     return TsigSectionCard(
       title: '创作台快照',
@@ -368,7 +365,7 @@ class _StudioSnapshot extends StatelessWidget {
               TsigPill('${layout?.pages.length ?? 0} 页', tone: TsigTone.primary),
               TsigPill('${layout?.glyphCount ?? 0} 字形', tone: TsigTone.secondary),
               if ((layout?.missing.length ?? 0) > 0) TsigPill('缺 ${layout!.missing.length} 字', tone: TsigTone.danger),
-              TsigPill('${state.profile.firmware.title}', tone: TsigTone.tertiary),
+              TsigPill(state.profile.firmware.title, tone: TsigTone.tertiary),
             ],
           ),
         ],
@@ -507,7 +504,6 @@ class _WorkflowCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return TsigSectionCard(
       title: '三步开始',
       subtitle: '没有机器也能用 Mock 模拟器跑通整条链路',

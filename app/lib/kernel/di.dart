@@ -1,8 +1,6 @@
 /// L0 内核 · 类型化依赖容器与桥注册表。
 library;
 
-import 'module.dart';
-
 class KernelDi {
   final Map<Type, Object> _services = {};
 

@@ -3,6 +3,7 @@ library;
 
 import 'package:flutter/foundation.dart';
 
+import '../../domain/domain_bridge.dart';
 import '../types.dart';
 import 'workspace_controller.dart';
 

@@ -66,7 +66,6 @@ class TsigFilledButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final roles = tone == null ? null : TsigTones.of(context, tone!);
     final style = FilledButton.styleFrom(
       sizeVariant: size.variant,

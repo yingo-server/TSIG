@@ -2,7 +2,7 @@
 library;
 
 import 'di.dart';
-import 'di.dart';
+export 'di.dart' show KernelDi, KernelBridgeRegistry;
 
 /// 模块层级（依赖只能向下：surface → domain → base → kernel）。
 enum ModuleLayer {

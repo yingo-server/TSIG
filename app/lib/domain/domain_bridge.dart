@@ -34,7 +34,7 @@ class DomainBridge {
 
   /// 领域层自检摘要（启动报告 / 关于页用）。
   Map<String, Object?> get diagnostics => {
-        'fonts': fonts.kv is Object,
+        'fonts': true,
         'projects': true,
         'settings': true,
       };

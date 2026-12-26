@@ -206,14 +206,7 @@ class GFontCodec {
       }
       final Uint8List content;
       final raw = f.content;
-      if (raw is Uint8List) {
-        content = raw;
-      } else if (raw is List<int>) {
-        content = Uint8List.fromList(raw);
-      } else {
-        warnings.add('条目 ${f.name} 内容不可读');
-        continue;
-      }
+      content = raw;
       try {
         final g = _parseGlyph(_Reader(content), readPriority: true, forcedCode: cp);
         if (glyphs.containsKey(cp)) duplicates++;
@@ -286,7 +279,6 @@ class GFontCodec {
         final cp = int.tryParse(base);
         if (cp == null || cp > 0xFFFF) continue;
         final raw = f.content;
-        if (raw is! List<int>) continue;
         try {
           glyphs[cp] = _parseGlyph(_Reader(Uint8List.fromList(raw)), readPriority: true, forcedCode: cp);
         } catch (e) {

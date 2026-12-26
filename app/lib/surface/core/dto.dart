@@ -7,8 +7,8 @@ export '../../domain/font/gfont_codec.dart' show GFontCodec;
 export '../../domain/font/tfont_codec.dart' show TFontCodec;
 export '../../domain/layout/layout_engine.dart'
     show PageSpec, TextSpec, TextAlignH, LayoutResult, LayoutPage, PlacedGlyph, LayoutEngine;
-export '../../domain/layout/path_planner.dart' show Toolpath, StrokePath, PathPoint, PathPlanner;
-export '../../domain/machine/device_service.dart' show DeviceService, DevicePhase, LogEntry;
+export '../../domain/layout/path_planner.dart' show Toolpath, PathPoint, PathPlanner;
+export '../../domain/machine/device_service.dart' show DeviceService, DevicePhase;
 export '../../domain/protocol/machine_models.dart'
     show
         FirmwareFamily,
@@ -22,8 +22,11 @@ export '../../domain/protocol/machine_models.dart'
         MachineProfile,
         MachineProfileTransportX,
         DeviceEvent,
-        DeviceEventKind;
+        DeviceEventKind,
+        LogEntry,
+        CommandLine;
 export '../../domain/protocol/dialects.dart' show FirmwareDialect, dialectFor;
-export '../../domain/protocol/job_streamer.dart' show JobStreamer, StreamMode, CommandLine;
+export '../../domain/protocol/tsig_off.dart';
+export '../../domain/protocol/job_streamer.dart' show JobStreamer, StreamMode, JobStats;
 export '../../domain/projects/project_models.dart' show TsigProject;
 export '../../domain/settings/settings_models.dart' show TsigSettings, TsigThemeMode, TsigThemeModeX;

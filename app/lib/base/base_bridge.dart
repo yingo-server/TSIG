@@ -2,7 +2,6 @@
 library;
 
 import '../kernel/contracts.dart';
-import '../kernel/di.dart';
 import '../kernel/module.dart';
 import 'disk/blob_store.dart';
 import 'disk/kv_store.dart';

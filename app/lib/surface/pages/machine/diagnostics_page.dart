@@ -182,7 +182,6 @@ class DiagnosticsPage extends StatelessWidget {
 
   Widget _healthHeader(BuildContext context, DeviceService device, MachineCapabilities caps, MachineProfile profile) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final ok = device.isReady && device.lastError == null;
     final roles = TsigTones.of(context, ok ? TsigTone.tertiary : (device.lastError != null ? TsigTone.danger : TsigTone.warning));
     return Container(

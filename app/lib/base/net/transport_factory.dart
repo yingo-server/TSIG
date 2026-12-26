@@ -12,7 +12,7 @@ Transport createTransport(TransportKind kind) {
       return WebSocketTransport();
     case TransportKind.tcp:
     case TransportKind.serial:
-      return platform.createPlatformTransport();
+      return platform.createPlatformTransport(kind);
   }
 }
 

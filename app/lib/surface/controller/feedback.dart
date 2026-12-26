@@ -3,10 +3,9 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../foundation/tsig_buttons.dart';
-import '../foundation/tsig_surface.dart';
-import '../tokens/tsig_tokens.dart';
-import '../tokens/tsig_tones.dart';
+import '../view/foundation/tsig_surface.dart';
+import '../view/tokens/tsig_tokens.dart';
+import '../view/tokens/tsig_tones.dart';
 
 void showTsigSnack(
   BuildContext context,
@@ -149,7 +148,7 @@ Future<T?> showTsigSheet<T>(
                         if (subtitle != null) ...[
                           TsigSpace.vXs,
                           Text(
-                            subtitle!,
+                            subtitle,
                             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                           ),
                         ],

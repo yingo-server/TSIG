@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import '../foundation/tsig_surface.dart';
 import '../motion/tsig_motion.dart';
 import '../tokens/tsig_tokens.dart';
-import '../tokens/tsig_tones.dart';
 
 class TsigTextField extends StatelessWidget {
   final String label;

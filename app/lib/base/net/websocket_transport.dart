@@ -27,7 +27,7 @@ class WebSocketTransport implements Transport {
     _label = url;
     try {
       final ch = WebSocketChannel.connect(Uri.parse(url));
-      await ch.ready;
+      await ch.ready.timeout(const Duration(seconds: 5));
       _channel = ch;
       _open = true;
       ch.stream.listen(

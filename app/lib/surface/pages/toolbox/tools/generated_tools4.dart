@@ -1,7 +1,7 @@
 /// AUTO-GENERATED MD3E tools batch 4.
 library;
 
-import 'dart:math' show sin, cos, sqrt, pi;
+import 'dart:math' show sin, cos, sqrt;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -11,11 +11,11 @@ import '../../../view/tokens/tsig_tokens.dart';
 import '../../../view/tokens/tsig_tones.dart';
 import '../tool_registry.dart';
 
-double min_fn(double a, double b) => a < b ? a : b;
-double max_fn(double a, double b) => a > b ? a : b;
-double sin_fn(double x) => sin(x);
-double cos_fn(double x) => cos(x);
-double sqrt_fn(double x) => sqrt(x);
+double minFn(double a, double b) => a < b ? a : b;
+double maxFn(double a, double b) => a > b ? a : b;
+double sinFn(double x) => sin(x);
+double cosFn(double x) => cos(x);
+double sqrtFn(double x) => sqrt(x);
 
 class RectPerimeterToolPage extends StatefulWidget {
   const RectPerimeterToolPage({super.key});
@@ -78,7 +78,7 @@ class _RectPerimeterToolPageState extends State<RectPerimeterToolPage> {
               ),
               TsigStatCard(
                 label: '对角线',
-                value: (sqrt_fn(v0 * v0 + v1 * v1)).toStringAsFixed(1),
+                value: (sqrtFn(v0 * v0 + v1 * v1)).toStringAsFixed(1),
                 unit: 'mm',
                 icon: Icons.straighten,
                 tone: TsigTone.secondary,
@@ -145,14 +145,14 @@ class _RectDiagonalToolPageState extends State<RectDiagonalToolPage> {
             children: [
               TsigStatCard(
                 label: '对角线',
-                value: (sqrt_fn(v0 * v0 + v1 * v1)).toStringAsFixed(1),
+                value: (sqrtFn(v0 * v0 + v1 * v1)).toStringAsFixed(1),
                 unit: 'mm',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '对角线(英寸)',
-                value: (sqrt_fn(v0 * v0 + v1 * v1) / 25.4).toStringAsFixed(2),
+                value: (sqrtFn(v0 * v0 + v1 * v1) / 25.4).toStringAsFixed(2),
                 unit: 'in',
                 icon: Icons.aspect_ratio,
                 tone: TsigTone.tertiary,
@@ -345,7 +345,7 @@ class _EllipsePerimeterToolPageState extends State<EllipsePerimeterToolPage> {
             children: [
               TsigStatCard(
                 label: '近似周长',
-                value: (3.14159265 * (3 * (v0 + v1) - sqrt_fn((3 * v0 + v1) * (v0 + 3 * v1)))).toStringAsFixed(1),
+                value: (3.14159265 * (3 * (v0 + v1) - sqrtFn((3 * v0 + v1) * (v0 + 3 * v1)))).toStringAsFixed(1),
                 unit: 'mm',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
@@ -426,7 +426,7 @@ class _TriangleAreaToolPageState extends State<TriangleAreaToolPage> {
               ),
               TsigStatCard(
                 label: '斜边(等腰近似)',
-                value: (sqrt_fn(v0 * v0 + v1 * v1 * 4) / 2).toStringAsFixed(1),
+                value: (sqrtFn(v0 * v0 + v1 * v1 * 4) / 2).toStringAsFixed(1),
                 unit: 'mm',
                 icon: Icons.straighten,
                 tone: TsigTone.secondary,
@@ -493,14 +493,14 @@ class _PolarToXyToolPageState extends State<PolarToXyToolPage> {
             children: [
               TsigStatCard(
                 label: 'X',
-                value: (v0 * cos_fn(v1 * 3.14159265 / 180)).toStringAsFixed(2),
+                value: (v0 * cosFn(v1 * 3.14159265 / 180)).toStringAsFixed(2),
                 unit: 'mm',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: 'Y',
-                value: (v0 * sin_fn(v1 * 3.14159265 / 180)).toStringAsFixed(2),
+                value: (v0 * sinFn(v1 * 3.14159265 / 180)).toStringAsFixed(2),
                 unit: 'mm',
                 icon: Icons.explore_outlined,
                 tone: TsigTone.secondary,
@@ -695,7 +695,7 @@ class _PaperSheetsToolPageState extends State<PaperSheetsToolPage> {
               ),
               TsigStatCard(
                 label: '最佳张数',
-                value: (max_fn(((v0 / v2).floor() * (v1 / v3).floor()).toDouble(), ((v0 / v3).floor() * (v1 / v2).floor()).toDouble())).toStringAsFixed(0),
+                value: (maxFn(((v0 / v2).floor() * (v1 / v3).floor()).toDouble(), ((v0 / v3).floor() * (v1 / v2).floor()).toDouble())).toStringAsFixed(0),
                 unit: '张',
                 icon: Icons.content_cut,
                 tone: TsigTone.tertiary,
@@ -1863,14 +1863,14 @@ class _FiringKilnToolPageState extends State<FiringKilnToolPage> {
             children: [
               TsigStatCard(
                 label: '升温时间',
-                value: (max_fn(0, (v1 - v0) / v2)).toStringAsFixed(1),
+                value: (maxFn(0, (v1 - v0) / v2)).toStringAsFixed(1),
                 unit: 'min',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '升温时间(小时)',
-                value: (max_fn(0, (v1 - v0) / v2) / 60).toStringAsFixed(2),
+                value: (maxFn(0, (v1 - v0) / v2) / 60).toStringAsFixed(2),
                 unit: 'h',
                 icon: Icons.schedule,
                 tone: TsigTone.tertiary,
@@ -2033,14 +2033,14 @@ class _JobEtaToolPageState extends State<JobEtaToolPage> {
             children: [
               TsigStatCard(
                 label: '剩余时间',
-                value: (v2 / max_fn(1, v1) * (v0 - v1)).toStringAsFixed(1),
+                value: (v2 / maxFn(1, v1) * (v0 - v1)).toStringAsFixed(1),
                 unit: 's',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '剩余时间(分钟)',
-                value: (v2 / max_fn(1, v1) * (v0 - v1) / 60).toStringAsFixed(2),
+                value: (v2 / maxFn(1, v1) * (v0 - v1) / 60).toStringAsFixed(2),
                 unit: 'min',
                 icon: Icons.schedule,
                 tone: TsigTone.tertiary,

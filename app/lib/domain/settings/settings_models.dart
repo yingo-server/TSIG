@@ -55,17 +55,26 @@ class TsigSettings {
       };
 
   factory TsigSettings.fromJson(Map<String, dynamic> j) {
-    final modeName = j['themeMode'] as String?;
+    final modeName = j['themeMode'];
+    final seedRaw = j['seedId'];
+    final contrastRaw = j['contrastLevel'];
+    final scaleRaw = j['textScale'];
+    final reduceRaw = j['reduceMotion'];
+    final autoRaw = j['autoSave'];
     return TsigSettings(
-      themeMode: TsigThemeMode.values.firstWhere(
-        (e) => e.name == modeName,
-        orElse: () => TsigThemeMode.system,
-      ),
-      seedId: const ['gold', 'ink', 'jade', 'cinnabar'].contains(j['seedId']) ? j['seedId'] as String : 'gold',
-      contrastLevel: ((j['contrastLevel'] as num?)?.toDouble() ?? 0).clamp(0.0, 1.0).toDouble(),
-      textScale: ((j['textScale'] as num?)?.toDouble() ?? 1.0).clamp(0.85, 1.4).toDouble(),
-      reduceMotion: j['reduceMotion'] as bool? ?? false,
-      autoSave: j['autoSave'] as bool? ?? true,
+      themeMode: modeName is String
+          ? TsigThemeMode.values.firstWhere(
+              (e) => e.name == modeName,
+              orElse: () => TsigThemeMode.system,
+            )
+          : TsigThemeMode.system,
+      seedId: seedRaw is String && const ['gold', 'ink', 'jade', 'cinnabar'].contains(seedRaw)
+          ? seedRaw
+          : 'gold',
+      contrastLevel: contrastRaw is num ? contrastRaw.toDouble().clamp(0.0, 1.0).toDouble() : 0,
+      textScale: scaleRaw is num ? scaleRaw.toDouble().clamp(0.85, 1.4).toDouble() : 1.0,
+      reduceMotion: reduceRaw is bool ? reduceRaw : false,
+      autoSave: autoRaw is bool ? autoRaw : true,
     );
   }
 }

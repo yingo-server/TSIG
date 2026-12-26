@@ -14,11 +14,9 @@ import 'settings/settings_page.dart';
 import 'studio/studio_page.dart';
 import 'toolbox/toolbox_page.dart';
 import '../view/foundation/tsig_surface.dart';
-import '../view/layout/tsig_layout.dart';
 import '../view/tokens/tsig_tokens.dart';
 import '../view/tokens/tsig_tones.dart';
 import '../view/brand/tsig_brand.dart';
-import '../view/theme.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({super.key});

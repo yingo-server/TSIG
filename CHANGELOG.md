@@ -2,6 +2,17 @@
 
 ## v0.1.0 · Unreleased — MD3E 重制
 
+### 架构 v2（2026-12-25）
+- OGL 风格五层：`kernel / platform / base / domain / surface`，每层一座桥（BaseBridge / DomainBridge / SurfaceBridge）与模块生命周期（拓扑 boot、重复/缺依赖/成环校验、启动失败逆序回滚）。
+- L3 四子层：`view / controller / core / pages`，`surface/types.dart` 与 `core/dto.dart` 类型门面；新增门禁 `tools/layer_audit.py`、`tools/surface_audit.py`（CI 强制）。
+- 持久化打通：设置、工作区、工程、字库索引与二进制；设置页/工程页全部真实控件；坏数据宽容回落并记录。
+- 平台工程入库：`android/ ios/ linux/ macos/ windows/`；Android 清单（INTERNET / ACCESS_NETWORK_STATE / USB Host / device_filter）、Android USB 串口 `usb_serial`（运行时权限请求与拒绝提示）、macOS 沙盒权限、iOS 本地网络说明。
+- `flutter_libserialport` 本地 vendor 并修复 `jcenter()`；CI 不再修改 pub cache，不再临时 `flutter create`。
+- TSIG-OFF/1 帧编解码实现：16 字节头、IEEE CRC32、HELLO/JOB_CHUNK/STATUS/ACK/NACK、流式拆帧；8 项单测。
+- 设备服务：RTT 实测、指数退避自动重连（最多 5 次；USB 权限拒绝不重试）、WebSocket 连接 5 秒超时。
+- 测试：35 项本地全部通过（`flutter test`）；`flutter analyze` 0 issues。
+
+
 ### 展示层（MD3E）
 - 依赖迁移 `material_ui`，`Typography.material2025`、`StyleVariant.material3Expressive`（全部按钮族/FAB/IconButton）、`ColorScheme.fromSeed(DynamicSchemeVariant.expressive)`。
 - 新增 `lib/ui/` 设计系统 10 个子层：tokens、motion、foundation、inputs、feedback、layout、data、components、charts、domain（约 4,500 行）。

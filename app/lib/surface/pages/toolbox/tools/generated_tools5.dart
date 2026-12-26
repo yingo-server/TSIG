@@ -1,7 +1,7 @@
 /// AUTO-GENERATED MD3E tools batch 5.
 library;
 
-import 'dart:math' show sin, cos, tan, sqrt, pow, pi;
+import 'dart:math' show tan, sqrt, pow;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -11,11 +11,11 @@ import '../../../view/tokens/tsig_tokens.dart';
 import '../../../view/tokens/tsig_tones.dart';
 import '../tool_registry.dart';
 
-double min_fn(double a, double b) => a < b ? a : b;
-double max_fn(double a, double b) => a > b ? a : b;
-double sqrt_fn(double x) => sqrt(x);
-double tan_fn(double x) => tan(x);
-double pow_fn(double a, double b) => pow(a, b).toDouble();
+double minFn(double a, double b) => a < b ? a : b;
+double maxFn(double a, double b) => a > b ? a : b;
+double sqrtFn(double x) => sqrt(x);
+double tanFn(double x) => tan(x);
+double powFn(double a, double b) => pow(a, b).toDouble();
 
 class SpacingTotalToolPage extends StatefulWidget {
   const SpacingTotalToolPage({super.key});
@@ -373,7 +373,7 @@ class _GridCellToolPageState extends State<GridCellToolPage> {
               ),
               TsigStatCard(
                 label: '格内字号建议',
-                value: (min_fn(v0 / v2, v1 / v3) * 0.78).toStringAsFixed(1),
+                value: (minFn(v0 / v2, v1 / v3) * 0.78).toStringAsFixed(1),
                 unit: 'mm',
                 icon: Icons.text_fields,
                 tone: TsigTone.tertiary,
@@ -1379,7 +1379,7 @@ class _CpuLoadToolPageState extends State<CpuLoadToolPage> {
             children: [
               TsigStatCard(
                 label: '占用率',
-                value: (min_fn(100, v0 / v1 * 100)).toStringAsFixed(1),
+                value: (minFn(100, v0 / v1 * 100)).toStringAsFixed(1),
                 unit: '%',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
@@ -1738,14 +1738,14 @@ class _FontSizeViewToolPageState extends State<FontSizeViewToolPage> {
             children: [
               TsigStatCard(
                 label: '可读字高',
-                value: (v0 * tan_fn(v1 * 3.14159265 / 180)).toStringAsFixed(2),
+                value: (v0 * tanFn(v1 * 3.14159265 / 180)).toStringAsFixed(2),
                 unit: 'mm',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '建议字号',
-                value: (v0 * tan_fn(v1 * 3.14159265 / 180) * 1.5).toStringAsFixed(2),
+                value: (v0 * tanFn(v1 * 3.14159265 / 180) * 1.5).toStringAsFixed(2),
                 unit: 'mm',
                 icon: Icons.text_fields,
                 tone: TsigTone.tertiary,
@@ -1823,14 +1823,14 @@ class _LeaderLengthToolPageState extends State<LeaderLengthToolPage> {
             children: [
               TsigStatCard(
                 label: '单条长度',
-                value: (sqrt_fn(v0 * v0 + v1 * v1)).toStringAsFixed(1),
+                value: (sqrtFn(v0 * v0 + v1 * v1)).toStringAsFixed(1),
                 unit: 'mm',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '总长度',
-                value: (sqrt_fn(v0 * v0 + v1 * v1) * v2).toStringAsFixed(1),
+                value: (sqrtFn(v0 * v0 + v1 * v1) * v2).toStringAsFixed(1),
                 unit: 'mm',
                 icon: Icons.timeline,
                 tone: TsigTone.tertiary,
@@ -2096,14 +2096,14 @@ class _LightSpacingToolPageState extends State<LightSpacingToolPage> {
             children: [
               TsigStatCard(
                 label: '照射直径',
-                value: (2 * v0 * tan_fn(v1 * 3.14159265 / 360)).toStringAsFixed(0),
+                value: (2 * v0 * tanFn(v1 * 3.14159265 / 360)).toStringAsFixed(0),
                 unit: 'mm',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '建议间距',
-                value: (v0 * tan_fn(v1 * 3.14159265 / 360)).toStringAsFixed(0),
+                value: (v0 * tanFn(v1 * 3.14159265 / 360)).toStringAsFixed(0),
                 unit: 'mm',
                 icon: Icons.light_mode_outlined,
                 tone: TsigTone.tertiary,
@@ -2233,14 +2233,14 @@ class _IsoNoiseToolPageState extends State<IsoNoiseToolPage> {
             children: [
               TsigStatCard(
                 label: '亮度倍数',
-                value: (pow_fn(2, v0)).toStringAsFixed(2),
+                value: (powFn(2, v0)).toStringAsFixed(2),
                 unit: '×',
                 icon: Icons.calculate_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '百分比',
-                value: (pow_fn(2, v0) * 100).toStringAsFixed(0),
+                value: (powFn(2, v0) * 100).toStringAsFixed(0),
                 unit: '%',
                 icon: Icons.exposure_outlined,
                 tone: TsigTone.tertiary,
@@ -2599,7 +2599,7 @@ class _BrightnessToolPageState extends State<BrightnessToolPage> {
                   min: 0,
                   max: 255,
                   divisions: 200,
-                  format: (v) => '${v.toStringAsFixed(0)}',
+                  format: (v) => v.toStringAsFixed(0),
                   onChanged: (v) => setState(() => v0 = v),
                 ),
                 TsigSpace.vSm,
@@ -2609,7 +2609,7 @@ class _BrightnessToolPageState extends State<BrightnessToolPage> {
                   min: 0,
                   max: 255,
                   divisions: 200,
-                  format: (v) => '${v.toStringAsFixed(0)}',
+                  format: (v) => v.toStringAsFixed(0),
                   onChanged: (v) => setState(() => v1 = v),
                 ),
               ],

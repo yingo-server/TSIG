@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import '../motion/tsig_motion.dart';
 import '../tokens/tsig_tokens.dart';
 import '../tokens/tsig_tones.dart';
-import '../foundation/tsig_buttons.dart';
 import '../foundation/tsig_surface.dart';
 
 /// A pill-style filter selector with an optional "all" entry.

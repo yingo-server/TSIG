@@ -1,7 +1,7 @@
 /// AUTO-GENERATED MD3E tools batch 2 (calculators, references, checklists).
 library;
 
-import 'dart:math' show sin, cos, tan, pi, sqrt;
+import 'dart:math' show sin, cos, tan, pi;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -12,11 +12,11 @@ import '../../../view/tokens/tsig_tokens.dart';
 import '../../../view/tokens/tsig_tones.dart';
 import '../tool_registry.dart';
 
-double min_fn(double a, double b) => a < b ? a : b;
-double max_fn(double a, double b) => a > b ? a : b;
-double sin_fn(double x) => sin(x);
-double tan_fn(double x) => tan(x);
-double cos_fn(double x) => cos(x);
+double minFn(double a, double b) => a < b ? a : b;
+double maxFn(double a, double b) => a > b ? a : b;
+double sinFn(double x) => sin(x);
+double tanFn(double x) => tan(x);
+double cosFn(double x) => cos(x);
 
 class TotalCharWidthToolPage extends StatefulWidget {
   const TotalCharWidthToolPage({super.key});
@@ -1111,14 +1111,14 @@ class _LightExposureToolPageState extends State<LightExposureToolPage> {
             children: [
               TsigStatCard(
                 label: '最小距离',
-                value: (v0 / (2 * tan_fn(v1 * pi / 360))).toStringAsFixed(1),
+                value: (v0 / (2 * tanFn(v1 * pi / 360))).toStringAsFixed(1),
                 unit: 'mm',
                 icon: Icons.light_mode_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '建议距离',
-                value: (v0 / (2 * tan_fn(v1 * pi / 360)) * 1.2).toStringAsFixed(1),
+                value: (v0 / (2 * tanFn(v1 * pi / 360)) * 1.2).toStringAsFixed(1),
                 unit: 'mm',
                 icon: Icons.straighten,
                 tone: TsigTone.secondary,
@@ -1765,7 +1765,7 @@ class _UsbLengthToolPageState extends State<UsbLengthToolPage> {
             children: [
               TsigStatCard(
                 label: '建议线长',
-                value: (max_fn(0.3, 3 - v1 * 0.6) * (1 - min_fn(0.6, v0 / 1000000))).toStringAsFixed(1),
+                value: (maxFn(0.3, 3 - v1 * 0.6) * (1 - minFn(0.6, v0 / 1000000))).toStringAsFixed(1),
                 unit: 'm',
                 icon: Icons.usb,
                 tone: TsigTone.primary,
@@ -2016,7 +2016,7 @@ class _SolveRateToolPageState extends State<SolveRateToolPage> {
               ),
               TsigStatCard(
                 label: '剩余',
-                value: (max_fn(0, v0 - v1)).toStringAsFixed(0),
+                value: (maxFn(0, v0 - v1)).toStringAsFixed(0),
                 unit: '项',
                 icon: Icons.pending_outlined,
                 tone: TsigTone.secondary,
@@ -2807,14 +2807,14 @@ class _FontCoverageToolPageState extends State<FontCoverageToolPage> {
             children: [
               TsigStatCard(
                 label: '覆盖率',
-                value: (min_fn(1, v1 / v0) * 100).toStringAsFixed(1),
+                value: (minFn(1, v1 / v0) * 100).toStringAsFixed(1),
                 unit: '%',
                 icon: Icons.fact_check_outlined,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '缺字预估',
-                value: (max_fn(0, v0 - v1)).toStringAsFixed(0),
+                value: (maxFn(0, v0 - v1)).toStringAsFixed(0),
                 unit: '字',
                 icon: Icons.report_problem_outlined,
                 tone: TsigTone.secondary,
@@ -3199,7 +3199,7 @@ class _InkBlendToolPageState extends State<InkBlendToolPage> {
                   min: 0,
                   max: 255,
                   divisions: 200,
-                  format: (v) => '${v.toStringAsFixed(0)}',
+                  format: (v) => v.toStringAsFixed(0),
                   onChanged: (v) => setState(() => v1 = v),
                 ),
                 TsigSpace.vSm,
@@ -3209,7 +3209,7 @@ class _InkBlendToolPageState extends State<InkBlendToolPage> {
                   min: 0,
                   max: 255,
                   divisions: 200,
-                  format: (v) => '${v.toStringAsFixed(0)}',
+                  format: (v) => v.toStringAsFixed(0),
                   onChanged: (v) => setState(() => v2 = v),
                 ),
               ],
@@ -3712,14 +3712,14 @@ class _MaintenanceToolPageState extends State<MaintenanceToolPage> {
             children: [
               TsigStatCard(
                 label: '剩余次数',
-                value: (max_fn(0, v1 - v2)).toStringAsFixed(0),
+                value: (maxFn(0, v1 - v2)).toStringAsFixed(0),
                 unit: '次',
                 icon: Icons.build_outlined,
                 tone: TsigTone.tertiary,
               ),
               TsigStatCard(
                 label: '剩余天数',
-                value: (max_fn(0, v1 - v2) / v0).toStringAsFixed(1),
+                value: (maxFn(0, v1 - v2) / v0).toStringAsFixed(1),
                 unit: '天',
                 icon: Icons.calendar_month_outlined,
                 tone: TsigTone.secondary,

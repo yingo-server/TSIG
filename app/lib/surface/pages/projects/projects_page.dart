@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 import '../../controller/projects_controller.dart';
 import '../../controller/workspace_controller.dart';
 import '../../types.dart';
-import '../../view/catalogs/paper_catalog.dart';
 import '../../controller/feedback.dart';
 import '../../view/foundation/tsig_buttons.dart';
 import '../../view/foundation/tsig_surface.dart';
@@ -157,9 +156,9 @@ class _ProjectsPageState extends State<ProjectsPage> {
       destructive: true,
       icon: Icons.delete_outline,
     );
-    if (ok == true && mounted) {
+    if (ok == true && context.mounted) {
       await context.read<ProjectsController>().delete(project.id);
-      if (!mounted) return;
+      if (!context.mounted) return;
       showTsigSnack(context, '已删除：${project.name}');
     }
   }

@@ -17,7 +17,6 @@ import '../../view/tokens/tsig_tokens.dart';
 import '../../view/tokens/tsig_tones.dart';
 import '../toolbox/tool_catalog.dart';
 import 'font_specimen_page.dart';
-import '../toolbox/tool_registry.dart';
 
 class FontLabPage extends StatefulWidget {
   const FontLabPage({super.key});

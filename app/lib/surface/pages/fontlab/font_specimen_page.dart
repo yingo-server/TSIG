@@ -8,16 +8,14 @@ import '../../controller/workspace_controller.dart';
 import '../../types.dart';
 import '../../view/charts/tsig_charts.dart';
 import '../../view/components/tsig_advanced.dart';
-import '../../view/data/tsig_data.dart';
 import '../../view/domain/glyph_view.dart';
 import '../../view/foundation/tsig_buttons.dart';
 import '../../view/foundation/tsig_surface.dart';
 import '../../view/inputs/tsig_inputs.dart';
-import '../../view/layout/tsig_layout.dart';
-import '../../view/tokens/tsig_tokens.dart';
 import '../../view/tokens/tsig_tones.dart';
 import '../toolbox/tool_catalog.dart';
 import '../toolbox/tool_registry.dart';
+import '../../view/tokens/tsig_tokens.dart';
 
 class FontSpecimenPage extends StatefulWidget {
   const FontSpecimenPage({super.key});

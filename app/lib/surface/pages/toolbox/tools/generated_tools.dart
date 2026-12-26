@@ -13,8 +13,8 @@ import '../../../view/tokens/tsig_tokens.dart';
 import '../../../view/tokens/tsig_tones.dart';
 import '../tool_registry.dart';
 
-double min_fn(double a, double b) => a < b ? a : b;
-double sin_fn(double x) => sin(x);
+double minFn(double a, double b) => a < b ? a : b;
+double sinFn(double x) => sin(x);
 
 class StepsDistanceToolPage extends StatefulWidget {
   const StepsDistanceToolPage({super.key});
@@ -931,7 +931,7 @@ class _ScaleFitToolPageState extends State<ScaleFitToolPage> {
               ),
               TsigStatCard(
                 label: '等比比例',
-                value: (min_fn(_pw / _cw, _ph / _ch) * 100).toStringAsFixed(1),
+                value: (minFn(_pw / _cw, _ph / _ch) * 100).toStringAsFixed(1),
                 unit: '%',
                 icon: Icons.fit_screen,
                 tone: TsigTone.tertiary,
@@ -1032,21 +1032,21 @@ class _RotateFitToolPageState extends State<RotateFitToolPage> {
             children: [
               TsigStatCard(
                 label: '不旋转比例',
-                value: (min_fn(_pw / _cw, _ph / _ch)).toStringAsFixed(2),
+                value: (minFn(_pw / _cw, _ph / _ch)).toStringAsFixed(2),
                 unit: '×',
                 icon: Icons.crop_portrait,
                 tone: TsigTone.primary,
               ),
               TsigStatCard(
                 label: '旋转 90° 比例',
-                value: (min_fn(_pw / _ch, _ph / _cw)).toStringAsFixed(2),
+                value: (minFn(_pw / _ch, _ph / _cw)).toStringAsFixed(2),
                 unit: '×',
                 icon: Icons.rotate_90_degrees_cw,
                 tone: TsigTone.secondary,
               ),
               TsigStatCard(
                 label: '是否更适合旋转',
-                value: (min_fn(_pw / _ch, _ph / _cw) > min_fn(_pw / _cw, _ph / _ch) ? 1 : 0).toStringAsFixed(0),
+                value: (minFn(_pw / _ch, _ph / _cw) > minFn(_pw / _cw, _ph / _ch) ? 1 : 0).toStringAsFixed(0),
                 unit: '',
                 icon: Icons.compare,
                 tone: TsigTone.tertiary,
@@ -1752,7 +1752,7 @@ class _ArcLengthToolPageState extends State<ArcLengthToolPage> {
               ),
               TsigStatCard(
                 label: '弦长',
-                value: (2 * _r * sin_fn(_deg * 3.14159265 / 360)).toStringAsFixed(2),
+                value: (2 * _r * sinFn(_deg * 3.14159265 / 360)).toStringAsFixed(2),
                 unit: 'mm',
                 icon: Icons.straighten,
                 tone: TsigTone.tertiary,

@@ -1,7 +1,6 @@
 /// L0 内核 · 引导（拓扑排序、注册、启动、报告）。
 library;
 
-import 'di.dart';
 import 'module.dart';
 
 class Kernel {

@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 import '../../../controller/workspace_controller.dart';
 import '../../../view/catalogs/paper_catalog.dart';
 import '../../../controller/feedback.dart';
-import '../../../view/foundation/tsig_buttons.dart';
 import '../../../view/foundation/tsig_surface.dart';
 import '../../../view/inputs/tsig_inputs.dart';
 import '../../../view/tokens/tsig_tokens.dart';

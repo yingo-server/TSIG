@@ -14,7 +14,6 @@ import '../../controller/feedback.dart';
 import '../../view/foundation/tsig_buttons.dart';
 import '../../view/foundation/tsig_surface.dart';
 import '../../view/inputs/tsig_inputs.dart';
-import '../../view/layout/tsig_layout.dart';
 import '../../view/tokens/tsig_tokens.dart';
 import '../../view/tokens/tsig_tones.dart';
 import '../machine/machine_page.dart';
@@ -316,7 +315,6 @@ class _StudioPageState extends State<StudioPage> {
   }
 
   Widget _fontPanel(BuildContext context, WorkspaceController state) {
-    final theme = Theme.of(context);
     final selected = state.selectedFont;
     return Column(
       children: [

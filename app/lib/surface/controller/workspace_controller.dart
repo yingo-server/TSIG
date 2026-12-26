@@ -5,11 +5,11 @@
 library;
 
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../../domain/domain_bridge.dart';
 import '../types.dart';
 
 class WorkspaceController extends ChangeNotifier {

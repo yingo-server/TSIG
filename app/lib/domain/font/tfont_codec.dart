@@ -117,7 +117,6 @@ class TFontCodec {
       final g = font.glyphs[cp]!;
       final b = BytesBuilder();
       void s16(num n) { final v = n.toInt(); b.add([(v >> 8) & 0xff, v & 0xff]); }
-      void s32(int v) => b.add([(v >> 24) & 0xff, (v >> 16) & 0xff, (v >> 8) & 0xff, v & 0xff]);
       s16(g.advance.clamp(-32768, 32767));
       s16(g.strokes.length);
       for (final st in g.strokes) {

@@ -615,7 +615,7 @@ u32 crc32Uncompressed
 bytes data[length]
 ```
 
-`STATUS` 载荷（v1 固定 40 字节，避免 JSON 开销）：
+`STATUS` 载荷（v1 实际布局 32 字节；文档早期写作 40 字节，接收端读取前 32 字节并忽略可选 8 字节尾部保留区）：
 
 ```text
 u8  state       (0=idle,1=homing,2=ready,3=running,4=paused,5=error,6=alarm,7=uploading)
@@ -815,7 +815,7 @@ RUN <jobId>
 | `app/lib/core/protocol/dialects/` | 方言实现（§6） |
 | `app/lib/core/protocol/line_protocol.dart` | 行解析与事件（§4.2） |
 | `app/lib/core/protocol/job_streamer.dart` | 字符计数/窗口/检查点（§7） |
-| `app/lib/core/protocol/tsig_off.dart` | TSIG-OFF 帧（§8） |
+| `app/lib/domain/protocol/tsig_off.dart` | TSIG-OFF 帧编解码（§8，已实现并单测） |
 | `app/lib/core/transport/` | Serial/TCP/UDP/WebSocket/Mock（§3） |
 | `app/lib/core/gfont/` | gfont 解析（§9、gfont 规范） |
 | `tools/sim_device.py` | Python 参考仿真器（供外部实现做一致性测试） |
