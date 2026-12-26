@@ -41,6 +41,9 @@ abstract class FirmwareDialect {
   String? errorHint(int code) => null;
 
   List<String> realtimeQuery() => const ['?'];
+
+  /// 急停指令：单字节为实时字符（原样发送），其余按行发送。
+  List<String> emergencyStopLines(MachineProfile profile) => const ['!'];
 }
 
 class GrblDialect implements FirmwareDialect {
@@ -80,6 +83,9 @@ class GrblDialect implements FirmwareDialect {
 
   @override
   List<String> realtimeQuery() => const ['?'];
+
+  @override
+  List<String> emergencyStopLines(MachineProfile profile) => const ['!', '\x18'];
 
   List<String> _penUp(MachineProfile p) {
     final pen = p.pen;
@@ -249,6 +255,9 @@ class MarlinDialect extends FirmwareDialect {
   @override
   List<String> handshakeLines(MachineProfile profile) => ['M115'];
 
+  @override
+  List<String> emergencyStopLines(MachineProfile profile) => const ['M410', 'M112'];
+
   List<String> penUpLines(MachineProfile p) {
     final pen = p.pen;
     switch (pen.kind) {
@@ -402,6 +411,9 @@ class EbbDialect extends FirmwareDialect {
   List<String> handshakeLines(MachineProfile profile) => ['V', 'QS'];
 
   @override
+  List<String> emergencyStopLines(MachineProfile profile) => const ['ES'];
+
+  @override
   List<String> applySettings(MachineProfile profile) => [
         'SC,4,${profile.pen.upValue.round()}',
         'SC,5,${profile.pen.downValue.round()}',
@@ -503,6 +515,9 @@ class RawDialect extends GrblDialect {
 
   @override
   List<String> handshakeLines(MachineProfile profile) => ['\r\n'];
+
+  @override
+  List<String> emergencyStopLines(MachineProfile profile) => const ['!'];
 }
 
 FirmwareDialect dialectFor(FirmwareFamily family) {

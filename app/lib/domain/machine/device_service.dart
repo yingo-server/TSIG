@@ -502,6 +502,32 @@ class DeviceService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// 全局急停：立即中止本地作业队列并向固件发送停机指令；不再自动重连。
+  Future<void> emergencyStop() async {
+    _manualDisconnect = true;
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
+    _handshakeTimer?.cancel();
+    _handshakeTimer = null;
+    _streamer?.abort('急停');
+    _streamer = null;
+    final t = _transport;
+    if (t != null && t.isOpen) {
+      for (final raw in _dialect.emergencyStopLines(profile)) {
+        try {
+          final data = raw.length == 1 ? raw : '$raw${_dialect.lineEnding}';
+          await t.write(Uint8List.fromList(utf8.encode(data)));
+        } catch (_) {}
+      }
+    }
+    lastError = '已急停';
+    statusLine = '已急停';
+    machineState = '急停';
+    phase = DevicePhase.error;
+    _log(false, '急停');
+    notifyListeners();
+  }
+
   void stopJob() {
     final s = _streamer;
     if (s == null) return;
