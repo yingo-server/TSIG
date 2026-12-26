@@ -77,8 +77,8 @@ class _FontLabPageState extends State<FontLabPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               TsigPageHeader(
-                title: '字库工坊',
-                subtitle: '${state.fonts.length} 个已加载字库 · gfont v3–v8 + enjoy · tfont',
+                title: '字库',
+                subtitle: '${state.fonts.length} 字库 · ${selected?.font.length ?? 0} 字',
                 leading: Container(
                   width: 52,
                   height: 52,

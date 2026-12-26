@@ -122,7 +122,8 @@ class _OnlineFontPageState extends State<OnlineFontPage> {
     final state = context.read<WorkspaceController>();
     try {
       final bytes = await _api.downloadFont(font);
-      final name = '${font.name}_${font.author}.gfont';
+      final safe = '${font.name}_${font.author}'.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_');
+      final name = '$safe.gfont';
       final ok = await state.importFont(name, bytes);
       if (!mounted) return;
       if (ok) {
