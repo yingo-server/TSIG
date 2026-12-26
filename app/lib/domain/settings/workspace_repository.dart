@@ -43,7 +43,7 @@ class WorkspaceRepository {
       final m = Map<String, dynamic>.from(j);
       final profileRaw = m['profile'];
       return WorkspaceSnapshot(
-        text: m['text'] as String? ?? '点石成金\nTransmuting Stone into Gold',
+        text: m['text'] as String? ?? '点石成金\nTSIG · 点石成金',
         page: m['page'] is Map ? PageSpec.fromJson(Map<String, dynamic>.from(m['page'] as Map)) : const PageSpec(),
         textSpec: m['textSpec'] is Map ? TextSpec.fromJson(Map<String, dynamic>.from(m['textSpec'] as Map)) : const TextSpec(fontSizeMm: 14, lineSpacingMm: 4),
         optimizeOrder: m['optimizeOrder'] as bool? ?? false,

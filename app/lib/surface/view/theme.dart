@@ -32,7 +32,7 @@ ThemeData buildTsigTheme({
       ColorScheme.fromSeed(
         seedColor: kTsigSeeds[seedId] ?? kTsigSeeds['gold']!,
         brightness: brightness,
-        dynamicSchemeVariant: DynamicSchemeVariant.expressive,
+        dynamicSchemeVariant: DynamicSchemeVariant.tonalSpot,
         contrastLevel: contrastLevel,
       );
 

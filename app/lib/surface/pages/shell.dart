@@ -101,24 +101,31 @@ class _AppShellState extends State<AppShell> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return AppBar(
-      titleSpacing: TsigSpace.lg,
+      titleSpacing: TsigSpace.md,
+      toolbarHeight: 56,
       title: Row(
         children: [
-          const BrandMark(size: 34),
-          TsigSpace.hMd,
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'TSIG',
-                style: theme.textTheme.titleLargeEmphasized?.copyWith(letterSpacing: 1.6),
-              ),
-              Text(
-                '点石成金 · Transmuting Stone into Gold',
-                style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant, letterSpacing: 0.4),
-              ),
-            ],
+          const BrandMark(size: 28),
+          TsigSpace.hSm,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'TSIG',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMediumEmphasized?.copyWith(letterSpacing: 1.2),
+                ),
+                Text(
+                  '点石成金',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant, letterSpacing: 0.4),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -148,16 +155,19 @@ class _AppShellState extends State<AppShell> {
           },
         ),
         IconButton(
+          visualDensity: VisualDensity.compact,
           tooltip: '快速前往',
           onPressed: () => _openQuickSwitcher(context, state),
           icon: const Icon(Icons.search),
         ),
         IconButton(
+          visualDensity: VisualDensity.compact,
           tooltip: '设置',
           onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsPage())),
           icon: const Icon(Icons.settings_outlined),
         ),
         IconButton(
+          visualDensity: VisualDensity.compact,
           tooltip: '更多与关于',
           onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MorePage())),
           icon: const Icon(Icons.more_horiz),

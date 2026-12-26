@@ -49,7 +49,9 @@ class TsigTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final field = TextField(
       controller: controller,
       onChanged: onChanged,
       onSubmitted: onSubmitted,
@@ -61,14 +63,33 @@ class TsigTextField extends StatelessWidget {
       keyboardType: keyboardType,
       textInputAction: textInputAction,
       autofocus: autofocus,
+      style: theme.textTheme.bodyMedium,
       decoration: InputDecoration(
-        labelText: label,
         hintText: hint,
         helperText: helper,
         errorText: errorText,
         prefixIcon: prefixIcon == null ? null : Icon(prefixIcon, size: TsigSizes.iconSm),
         suffixIcon: suffix,
       ),
+    );
+    if (label.trim().isEmpty) return field;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // 固定标签在输入框上方：不依赖浮动标签动画，长文本/大字号不会压边或裁切。
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: errorText != null ? scheme.error : scheme.onSurfaceVariant,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        TsigSpace.vXs,
+        field,
+      ],
     );
   }
 }

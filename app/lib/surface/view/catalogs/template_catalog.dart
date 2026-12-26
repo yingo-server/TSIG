@@ -38,7 +38,7 @@ class TsigTemplate {
 const List<String> kTsigTemplateCategories = ['全部', '演示', '书法', '信札', '请柬', '奖状', '练字', '卡片', '办公', '商业'];
 
 const List<TsigTemplate> kTsigTemplates = [
-  TsigTemplate('t001', '点石成金 · 演示', '演示', '点石成金\nTransmuting Stone into Gold', 210, 297, 14, 4, 0, 0, 0, '品牌主文案'),
+  TsigTemplate('t001', '点石成金 · 演示', '演示', '点石成金\nTSIG · 点石成金', 210, 297, 14, 4, 0, 0, 0, '品牌主文案'),
   TsigTemplate('t002', '斗方 · 福', '书法', '福', 40, 40, 26, 0, 1, 1, 1, '单字斗方，居中'),
   TsigTemplate('t003', '春联 · 七言上联', '书法', '春风得意马蹄疾', 24, 120, 13, 0, 0, 0, 1, '竖排单联'),
   TsigTemplate('t004', '春联 · 七言下联', '书法', '一日看尽长安花', 24, 120, 13, 0, 0, 0, 1, '竖排单联'),
@@ -87,7 +87,7 @@ const List<TsigTemplate> kTsigTemplates = [
   TsigTemplate('t047', '节气 · 二十四节气', '书法', '春雨惊春清谷天\n夏满芒夏暑相连\n秋处露秋寒霜降\n冬雪雪冬小大寒', 210, 297, 14, 8, 0, 0, 1, 'A4'),
   TsigTemplate('t048', '国学 · 三字经', '书法', '人之初 性本善\n性相近 习相远', 210, 297, 14, 8, 0, 0, 1, 'A4'),
   TsigTemplate('t049', '禅语 · 心经', '书法', '观自在菩萨\n行深般若波罗蜜多时', 140, 210, 11, 5, 0, 0, 1, '竖版'),
-  TsigTemplate('t050', '品牌 · Slogan', '演示', '点石成金\nTransmuting Stone into Gold', 140, 100, 10, 4, 0, 0, 1, '横版'),
+  TsigTemplate('t050', '品牌 · Slogan', '演示', '点石成金\nTSIG · 点石成金', 140, 100, 10, 4, 0, 0, 1, '横版'),
   TsigTemplate('t051', '欢迎牌', '商业', '欢迎光临', 100, 50, 20, 0, 0, 0, 1, ''),
   TsigTemplate('t052', '提示牌 · 请勿打扰', '商业', '请勿打扰', 100, 50, 16, 0, 0, 0, 1, ''),
   TsigTemplate('t053', '产品标签', '商业', '品名：\n规格：\n日期：', 70, 40, 6, 2, 0, 0, 0, ''),

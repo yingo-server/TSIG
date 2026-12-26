@@ -1,7 +1,7 @@
 name: tsig
 description: "TSIG · 点石成金 — 写字机全平台创作终端：gfont 字库、GRBL 兼容层、包罗万象的工具箱。"
 publish_to: "none"
-version: 0.1.0+1
+version: 0.2.1+3
 
 environment:
   sdk: ">=3.5.0 <4.0.0"

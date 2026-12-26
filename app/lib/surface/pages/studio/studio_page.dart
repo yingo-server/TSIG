@@ -135,33 +135,51 @@ class _StudioPageState extends State<StudioPage> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          width: 52,
-          height: 52,
-          decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: TsigShapes.rLg),
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: TsigShapes.rMd),
           alignment: Alignment.center,
-          child: Icon(Icons.brush_outlined, size: TsigSizes.iconLg, color: scheme.onPrimaryContainer),
+          child: Icon(Icons.brush_outlined, size: 20, color: scheme.onPrimaryContainer),
         ),
         TsigSpace.hMd,
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Text('创作台', style: theme.textTheme.headlineSmallEmphasized),
+              Text('创作台', maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleLargeEmphasized),
               TsigSpace.vXxs,
               Text(
                 '${state.selectedFont?.displayName ?? '未选择字体'} · ${state.text.runes.length} 字符 · ${state.layout?.pages.length ?? 0} 页',
-                style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
               ),
             ],
           ),
         ),
-        TsigButtonBar(children: [
-          TsigIconAction(icon: Icons.palette_outlined, tooltip: '切换字体', tonal: true, onPressed: _importFont),
-          TsigIconAction(icon: Icons.play_arrow, tooltip: '开始书写', filled: true, onPressed: () => _startJob(context, state)),
-        ]),
+        TsigSpace.hSm,
+        IconButton.outlined(
+          tooltip: '导入字库',
+          onPressed: _importFont,
+          icon: const Icon(Icons.file_open_outlined, size: 18),
+          visualDensity: VisualDensity.compact,
+          constraints: const BoxConstraints.tightFor(width: 40, height: 40),
+          padding: EdgeInsets.zero,
+        ),
+        TsigSpace.hSm,
+        FilledButton.icon(
+          onPressed: () => _startJob(context, state),
+          icon: const Icon(Icons.play_arrow, size: 18),
+          label: const Text('书写'),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(0, 40),
+            padding: const EdgeInsets.symmetric(horizontal: TsigSpace.md),
+            visualDensity: VisualDensity.compact,
+          ),
+        ),
       ],
     );
   }
@@ -178,7 +196,7 @@ class _StudioPageState extends State<StudioPage> {
       children: [
         TsigTextField(
           label: '书写内容',
-          hint: '输入要写的文字，支持换行',
+          hint: '输入文字',
           controller: _textCtrl,
           maxLines: 4,
           minLines: 2,
@@ -190,22 +208,32 @@ class _StudioPageState extends State<StudioPage> {
           onChanged: (v) => context.read<WorkspaceController>().setText(v),
         ),
         TsigSpace.vSm,
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
+        SizedBox(
+          height: 34,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
             children: [
-              TsigPill('快捷文案', tone: TsigTone.neutral),
-              TsigSpace.hSm,
-              for (final t in kTsigTemplates.take(6)) ...[
-                ActionChip(
-                  label: Text(t.name, overflow: TextOverflow.ellipsis),
-                  onPressed: () {
-                    _textCtrl.text = t.text;
-                    context.read<WorkspaceController>().setText(t.text);
-                  },
+              Padding(
+                padding: const EdgeInsets.only(right: TsigSpace.sm),
+                child: Center(
+                  child: Text('快捷文案', style: theme.textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant)),
                 ),
-                TsigSpace.hSm,
-              ],
+              ),
+              for (final t in kTsigTemplates.take(8))
+                Padding(
+                  padding: const EdgeInsets.only(right: TsigSpace.xs),
+                  child: ActionChip(
+                    label: Text(t.name.split('·').first.trim(), maxLines: 1, style: theme.textTheme.labelMedium),
+                    visualDensity: VisualDensity.compact,
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    labelPadding: const EdgeInsets.symmetric(horizontal: 6),
+                    onPressed: () {
+                      _textCtrl.text = t.text;
+                      context.read<WorkspaceController>().setText(t.text);
+                    },
+                  ),
+                ),
             ],
           ),
         ),
@@ -244,15 +272,15 @@ class _StudioPageState extends State<StudioPage> {
                 const TsigEmptyState(
                   compact: true,
                   icon: Icons.brush_outlined,
-                  title: '输入文字开始排版',
-                  body: '排版会按当前字体、字号、行距与页面尺寸自动分页。',
+                  title: '暂无内容',
+                  body: '输入文字',
                 )
               else
                 InteractiveViewer(
                   minScale: 0.6,
                   maxScale: 3,
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxHeight: 560),
+                    constraints: const BoxConstraints(maxHeight: 380),
                     child: PagePreview(
                       result: layout,
                       pageIndex: idx,
@@ -271,7 +299,7 @@ class _StudioPageState extends State<StudioPage> {
                   if (path != null) ...[
                     TsigPill('走笔 ${path.drawLengthMm.toStringAsFixed(0)} mm', tone: TsigTone.tertiary),
                     TsigPill('空走 ${path.travelLengthMm.toStringAsFixed(0)} mm', tone: TsigTone.secondary),
-                    TsigPill('约 ${path.estimateSeconds(state.profile).toStringAsFixed(0)} s', tone: TsigTone.primary),
+                    TsigPill('用时 ${path.estimateSeconds(state.profile).toStringAsFixed(0)} s', tone: TsigTone.primary),
                   ],
                   if ((layout?.missing.length ?? 0) > 0) TsigPill('缺字 ${layout!.missing.length}', tone: TsigTone.danger),
                 ],
@@ -283,9 +311,9 @@ class _StudioPageState extends State<StudioPage> {
           TsigSpace.vMd,
           TsigBanner(
             tone: TsigTone.warning,
-            title: '当前字体缺少字符',
+            title: '缺少字符',
             message: layout!.missing.take(30).map(String.fromCharCode).join(' ') + (layout.missing.length > 30 ? ' …' : ''),
-            action: TextButton(onPressed: () => showTsigMessageDialog(context, title: '缺字处理', content: const Text('到字库工坊导入补字库，或在创作台切换其他字体。')), child: const Text('怎么办')),
+            action: TextButton(onPressed: () => showTsigMessageDialog(context, title: '缺字处理', content: const Text('到字库工坊导入补字库，或在创作台切换其他字体。')), child: const Text('处理')),
           ),
         ],
       ],
@@ -320,7 +348,6 @@ class _StudioPageState extends State<StudioPage> {
       children: [
         TsigSectionCard(
           title: '字体',
-          subtitle: '主字体决定排版基准字号与字形',
           trailing: TsigIconAction(icon: Icons.file_open_outlined, tooltip: '导入字库', onPressed: _importFont, size: TsigButtonSize.small),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -345,7 +372,7 @@ class _StudioPageState extends State<StudioPage> {
                       ('版本', 'v${selected.font.meta.version} · ${selected.font.meta.container}'),
                       ('作者', selected.font.meta.author.isEmpty ? '—' : selected.font.meta.author),
                       ('类型', selected.font.meta.typeName),
-                      ('boundary', '${selected.font.meta.boundary}'),
+                      ('边界', '${selected.font.meta.boundary}'),
                     ],
                   ),
                   TsigSpace.vMd,

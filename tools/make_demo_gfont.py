@@ -108,7 +108,7 @@ def main(out_path: str):
     header += utf("TSIG 演示字库")
     header += utf("TSIG")
     header += utf("点石成金 · Transmuting Stone into Gold")
-    header += struct.pack(">I", 1000)  # boundary
+    header += struct.pack(">I", 600)  # boundary（缩放到适合手机预览的字面大小）
     header += struct.pack(">I", len(GLYPHS))
     header += utf("")  # password (v2+)
     header += struct.pack(">H", 0)  # unknown raw (v4+)

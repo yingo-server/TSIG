@@ -29,7 +29,7 @@ void main() {
     expect(demo.meta.vendor, 'tsig');
     expect(demo.meta.name, 'TSIG 演示字库');
     expect(demo.meta.author, 'TSIG');
-    expect(demo.meta.boundary, 1000);
+    expect(demo.meta.boundary, 600);
     expect(demo.length, 10);
     expect(demo.meta.declaredGlyphs, 10);
     final dian = demo.glyphs[0x70B9]!;

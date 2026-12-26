@@ -156,7 +156,7 @@ class SettingsPage extends StatelessWidget {
             label: '恢复演示文本',
             icon: Icons.restart_alt,
             onPressed: () {
-              workspace.setText('点石成金\nTransmuting Stone into Gold');
+              workspace.setText('点石成金\nTSIG · 点石成金');
               showTsigSnack(context, '已恢复演示文本');
             },
           ),

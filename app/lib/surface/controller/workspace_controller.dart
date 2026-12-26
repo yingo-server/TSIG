@@ -19,7 +19,7 @@ class WorkspaceController extends ChangeNotifier {
   final List<LoadedFont> fonts = [];
   int selectedFontIndex = 0;
 
-  String text = '点石成金\nTransmuting Stone into Gold';
+  String text = '点石成金\nTSIG · 点石成金';
   PageSpec page = const PageSpec();
   TextSpec textSpec = const TextSpec(fontSizeMm: 14, lineSpacingMm: 4);
   bool optimizeOrder = false;
